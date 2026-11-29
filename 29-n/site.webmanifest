@@ -1,0 +1,21 @@
+{
+  "name": "Brújula 29-N · Afinidad Programática",
+  "short_name": "Brújula 29-N",
+  "description": "Cuestionario interactivo de afinidad programática para las elecciones generales en España del 29 de noviembre de 2026.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f6f8",
+  "theme_color": "#ffe600",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

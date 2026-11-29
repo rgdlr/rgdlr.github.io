@@ -619,6 +619,16 @@ function renderComparison() {
   els.partySummary.innerHTML = `<strong>${party.name} (${affinity !== null ? affinity.toFixed(1) + "%" : "—"}):</strong> ${party.summary}`;
   els.axisComparison.innerHTML = "";
 
+  const headerRow = document.createElement("div");
+  headerRow.className = "axis-row axis-row-head";
+  headerRow.innerHTML = `
+    <div>EJE</div>
+    <div class="axis-cell-center">TÚ</div>
+    <div class="axis-cell-center">${party.name.toUpperCase()}</div>
+    <div class="axis-cell-right">ESTADO</div>
+  `;
+  els.axisComparison.appendChild(headerRow);
+
   QUESTIONS.forEach((q, idx) => {
     const u = state.answers[idx];
     const p = party.positions[idx];
@@ -644,11 +654,9 @@ function renderComparison() {
     row.style.animationDelay = `${idx * 22}ms`;
     row.innerHTML = `
       <div class="axis-name">${q.id}. ${q.axis}${state.priorities[idx] ? " ★" : ""}</div>
-      <div class="axis-pills">
-        <span class="pill pill-u">TÚ:${u !== null ? u : "—"}</span>
-        <span class="pill pill-p">P:${p}</span>
-        <span class="diff-tag ${badgeClass}">${badgeText}</span>
-      </div>
+      <div class="axis-cell-center"><span class="pill pill-u">${u !== null ? u : "—"}</span></div>
+      <div class="axis-cell-center"><span class="pill pill-p">${p}</span></div>
+      <div class="axis-cell-right"><span class="diff-tag ${badgeClass}">${badgeText}</span></div>
     `;
     els.axisComparison.appendChild(row);
   });

@@ -3,7 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Brújula 29-N · Afinidad Programática</title>
+  <title>Brújula 29-N · Afinidad Programática (Elecciones España 2026)</title>
+  <meta name="description" content="Cuestionario interactivo paso a paso para calcular tu afinidad programática con los principales partidos de España en las elecciones generales del 29-N de 2026." />
+  <meta name="theme-color" content="#ffe600" />
+
+  <link rel="canonical" href="https://rgdlr.github.io/29-n/" />
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rgdlr.github.io/29-n/" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Brújula 29-N" />
+  <meta property="og:title" content="Brújula 29-N · Descubre tu afinidad programática" />
+  <meta property="og:description" content="Responde de 12 a 16 ejes clave con prioridad ×2 y visualiza tu coincidencia con los programas de las elecciones generales del 29 de noviembre de 2026." />
+  <meta property="og:image" content="https://rgdlr.github.io/29-n/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brújula 29-N — Elecciones Generales España 2026" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Brújula 29-N · Descubre tu afinidad programática" />
+  <meta name="twitter:description" content="Calcula en minutos tu afinidad con los programas electorales del 29-N en España y consulta tus diferencias clave." />
+  <meta name="twitter:image" content="https://rgdlr.github.io/29-n/og-image.png" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -129,9 +158,16 @@
         </section>
 
         <!-- 2. Diferencias más marcadas con el partido más afín -->
-        <section id="divergences-section" class="results-section" aria-labelledby="divergences-heading">
+        <section id="divergences-section" class="results-section divergences-section" aria-labelledby="divergences-heading">
           <div class="section-head">
-            <h2 id="divergences-heading">DIFERENCIAS MÁS MARCADAS</h2>
+            <h2 id="divergences-heading" class="warning-heading">
+              <svg class="warning-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2.5L22 20.5H2L12 2.5Z" fill="#ffe600" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M12 9.5V14.5" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12" cy="17.5" r="1" fill="#111111"/>
+              </svg>
+              <span>DIFERENCIAS MÁS MARCADAS</span>
+            </h2>
             <span id="divergences-party-label" class="mono-label">CON TU MAYOR COINCIDENCIA</span>
           </div>
           <p class="divergences-intro">
