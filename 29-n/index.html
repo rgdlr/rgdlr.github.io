@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Brújula 29-N · Afinidad Programática</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <!-- First-visit Brief Intro Dialog (sessionStorage) -->
+  <div id="intro-dialog" class="menu-backdrop intro-backdrop hidden" role="dialog" aria-modal="true" aria-label="Instrucciones">
+    <div class="menu-sheet intro-sheet">
+      <div class="menu-sheet-head">
+        <span class="acid-tag">ANTES DE EMPEZAR</span>
+        <button id="btn-close-intro" class="menu-close" type="button" aria-label="Cerrar instrucciones">✕</button>
+      </div>
+      <ul class="intro-list">
+        <li>Valora del <strong>1 al 5</strong> cada afirmación para calcular tu afinidad programática.</li>
+        <li>Si un tema es clave para ti, pulsa <span class="intro-pill">×2</span> a la derecha de la opción que elijas (o <kbd>P</kbd> + número) para que <strong>cuente el doble</strong>.</li>
+      </ul>
+      <button id="btn-start-intro" class="nav-btn nav-acid intro-cta" type="button">
+        Empezar <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal floating menu trigger (no header bar) -->
+  <button id="btn-menu" class="floating-menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-popup">
+    <span id="step-counter" class="menu-counter">01/12</span>
+    <span class="menu-dots" aria-hidden="true">•••</span>
+  </button>
+
+  <!-- Mobile-first Popup Menu -->
+  <div id="menu-popup" class="menu-backdrop hidden" role="dialog" aria-modal="true" aria-label="Opciones">
+    <div class="menu-sheet">
+      <div class="menu-sheet-head">
+        <span class="mono-label">BRÚJULA // 29-N 2026</span>
+        <button id="btn-close-menu" class="menu-close" type="button" aria-label="Cerrar menú">✕</button>
+      </div>
+      <div class="menu-actions">
+        <button id="menu-jump-results" class="menu-item" type="button">
+          <span>Ver gráfico de resultados</span>
+          <span class="mono-label">→</span>
+        </button>
+        <button id="menu-back-steps" class="menu-item hidden" type="button">
+          <span>Volver al cuestionario</span>
+          <span class="mono-label">←</span>
+        </button>
+        <button id="menu-reset" class="menu-item menu-item-danger" type="button">
+          <span>Reiniciar respuestas</span>
+          <span class="mono-label">↺</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+    <!-- Full-screen Typeform Step View (no card, no header) -->
+    <section id="step-view" class="step-view" aria-live="polite">
+      <div id="step-content" class="step-content">
+        <div class="step-eyebrow">
+          <span id="step-number" class="step-pill">EJE 01/12 · VIVIENDA</span>
+        </div>
+
+        <h1 id="question-text" class="question-text"></h1>
+
+        <div id="options-grid" class="options-grid" role="radiogroup" aria-labelledby="question-text"></div>
+      </div>
+    </section>
+
+    <!-- Optional Checkpoint View after Step 12 -->
+    <section id="checkpoint-view" class="step-view hidden" aria-live="polite">
+      <div class="step-content entering">
+        <div class="step-eyebrow">
+          <span class="step-pill">12/12 COMPLETADO</span>
+        </div>
+        <h1 class="question-text checkpoint-title">
+          ¿Quieres ver ya tu resultado o afinarlo con 4 preguntas más?
+        </h1>
+        <p class="checkpoint-desc">
+          Las 4 preguntas extra cubren <strong>energía nuclear</strong>, <strong>defensa y UE</strong>,
+          <strong>pensiones y familia</strong> y <strong>mundo rural</strong>.
+        </p>
+        <div class="checkpoint-actions">
+          <button id="btn-go-results-now" class="option-btn selected checkpoint-btn" type="button">
+            <span class="option-left">
+              <span class="option-key">→</span>
+              <span>Ver mi resultado ahora</span>
+            </span>
+          </button>
+          <button id="btn-refine-extra" class="option-btn checkpoint-btn" type="button">
+            <span class="option-left">
+              <span class="option-key">+4</span>
+              <span>Afinar con 4 preguntas más</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-screen Results View (Minimalist + Y2K Acid Graphics, no cards) -->
+    <section id="results-view" class="results-view hidden" aria-labelledby="results-title">
+      <div class="results-topbar-row">
+        <span id="answered-badge" class="acid-tag">RESULTADO // 29-N 2026</span>
+      </div>
+
+      <div id="empty-notice" class="empty-notice hidden">
+        Aún no has respondido ninguna pregunta. Selecciona al menos una opción para calcular tu afinidad.
+      </div>
+
+      <div id="results-body" class="results-flow">
+        <!-- 1. Hero: Partido con mayor afinidad matemática -->
+        <section class="hero-match" aria-labelledby="results-title">
+          <div class="hero-match-meta">
+            <span class="mono-label">MAYOR COINCIDENCIA MATEMÁTICA SEGÚN TUS RESPUESTAS</span>
+            <svg class="acid-star" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 0L16.2 11.8L28 14L16.2 16.2L14 28L11.8 16.2L0 14L11.8 11.8L14 0Z" fill="#ffe600" stroke="#111111" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hero-match-main">
+            <h1 id="results-title" class="hero-party-name">—</h1>
+            <div id="hero-party-pct" class="hero-party-pct">0.0%</div>
+          </div>
+          <p id="hero-party-desc" class="hero-party-desc"></p>
+        </section>
+
+        <!-- 2. Diferencias más marcadas con el partido más afín -->
+        <section id="divergences-section" class="results-section" aria-labelledby="divergences-heading">
+          <div class="section-head">
+            <h2 id="divergences-heading">DIFERENCIAS MÁS MARCADAS</h2>
+            <span id="divergences-party-label" class="mono-label">CON TU MAYOR COINCIDENCIA</span>
+          </div>
+          <p class="divergences-intro">
+            Puntos donde tu postura se aleja más de las propuestas documentadas de esta formación:
+          </p>
+          <div id="divergences-list" class="divergences-list"></div>
+        </section>
+
+        <!-- 3. Gráfico de afinidad por partido (desplegable) -->
+        <section class="results-section" aria-labelledby="chart-heading">
+          <details class="details-accordion">
+            <summary class="accordion-summary">
+              <span id="chart-heading" class="accordion-title">AFINIDAD POR PARTIDO (0–100%)</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="accordion-body">
+              <div id="bars-list" class="bars-list"></div>
+              <p class="methodology-note">
+                <strong>METODOLOGÍA:</strong> Distancia media ponderada sobre los ejes respondidos
+                <code>100 × (1 − media_ponderada(|tú − partido|) / 4)</code>.
+                En partidos centrados en ejes concretos (como <strong>SALF</strong> o <strong>PACMA</strong>),
+                los temas sin propuesta detallada en las fuentes consultadas se codifican como neutrales (<code>3</code>).
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- 4. Detalle por eje (desplegable) -->
+        <section class="results-section" aria-labelledby="detail-heading">
+          <details id="axis-details-accordion" class="details-accordion">
+            <summary class="accordion-summary">
+              <span id="detail-heading" class="accordion-title">DETALLE POR EJE (INFO AÑADIDA)</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="accordion-body">
+              <div class="detail-controls">
+                <span class="mono-label">PARTIDO:</span>
+                <select id="party-select" class="acid-select" aria-label="Seleccionar partido"></select>
+              </div>
+              <p id="party-summary" class="party-summary"></p>
+              <div id="axis-comparison" class="axis-comparison"></div>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <footer class="sources-footer">
+        <strong>FUENTES:</strong> Programas y resúmenes informativos de
+        <a href="https://www.lamoncloa.gob.es" target="_blank" rel="noopener noreferrer">La Moncloa</a>,
+        <a href="https://www.juntaelectoralcentral.es" target="_blank" rel="noopener noreferrer">Junta Electoral Central</a>,
+        <a href="https://elpais.com" target="_blank" rel="noopener noreferrer">El País</a>,
+        <a href="https://www.20minutos.es" target="_blank" rel="noopener noreferrer">20minutos</a>,
+        <a href="https://www.heraldo.es" target="_blank" rel="noopener noreferrer">Heraldo</a>,
+        <a href="https://www.eleconomista.es" target="_blank" rel="noopener noreferrer">El Economista</a>,
+        <a href="https://www.29nov.es" target="_blank" rel="noopener noreferrer">29nov.es</a>,
+        <a href="https://www.voxespana.es" target="_blank" rel="noopener noreferrer">Vox</a>,
+        <a href="https://pacma.es" target="_blank" rel="noopener noreferrer">PACMA</a> y
+        <a href="https://www.vozpopuli.com" target="_blank" rel="noopener noreferrer">Vozpópuli</a>.
+        Herramienta informativa sin recomendaciones de voto.
+      </footer>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Navigation & Controls -->
+  <nav id="bottom-bar" class="bottom-bar" aria-label="Navegación">
+    <div id="bottom-step-controls" class="bottom-inner">
+      <button id="btn-prev" class="nav-btn nav-prev" type="button">
+        <span>←</span> Anterior
+      </button>
+      <button id="btn-next" class="nav-btn nav-next" type="button">
+        Siguiente <span>→</span>
+      </button>
+    </div>
+
+    <div id="bottom-results-controls" class="bottom-inner hidden">
+      <button id="btn-back-to-steps" class="nav-btn nav-prev" type="button">
+        ← Editar
+      </button>
+      <button id="btn-download-svg" class="nav-btn nav-acid" type="button">
+        Descargar SVG ↓
+      </button>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
