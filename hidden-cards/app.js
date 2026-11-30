@@ -1,39 +1,59 @@
 (function () {
   'use strict';
 
-  const { SUITS, COLORS, SUIT_MAP, COLOR_MAP, createGame } = window.GameEngine;
+  const { SUIT_MAP, COLOR_MAP, createGame } = window.GameEngine;
 
   const CATEGORY_LABELS = {
     extremos: 'Menor / Mayor',
-    palos: 'Palos',
+    letras: 'Letras',
+    palos: 'Figuras',
     colores: 'Colores',
     aritmetica: 'Aritmética',
     distribucion: 'Distribución'
   };
 
+  const INK_MAP = {
+    rojo: '#e02424',
+    azul: '#007aff',
+    verde: '#16a34a',
+    dorado: '#d97706'
+  };
+
   const state = {
     game: null,
+    started: false,
+    won: false,
+    difficulty: 'normal',
     selected: new Set(),
     discarded: new Set(),
     checkedClues: new Set(),
     revealedClues: [],
     extraHintsUsed: 0,
     attempts: [],
-    won: false,
     streak: 0,
-    sortBy: 'num',
-    clickMode: 'select'
+    clickMode: 'select',
+    splitPct: 34,
+    userDraggedSplit: false,
+    menuOpen: false,
+    elapsedSeconds: 0,
+    timerId: null
   };
 
-  // DOM refs
   const els = {
+    splitContainer: document.getElementById('split-container'),
+    splitResizer: document.getElementById('split-resizer'),
+    startOverlay: document.getElementById('start-overlay'),
+    btnStartGame: document.getElementById('btn-start-game'),
+    btnStartHelp: document.getElementById('btn-start-help'),
+    timerPill: document.querySelector('.timer-pill'),
+    timerDisplay: document.getElementById('timer-display'),
     streakCount: document.getElementById('streak-count'),
     difficultySelect: document.getElementById('difficulty-select'),
     btnNewGame: document.getElementById('btn-new-game'),
     btnHelp: document.getElementById('btn-help'),
-    suitStats: document.getElementById('suit-stats'),
-    colorStats: document.getElementById('color-stats'),
-    cluesCountBadge: document.getElementById('clues-count-badge'),
+    btnMenuToggle: document.getElementById('btn-menu-toggle'),
+    menuPopover: document.getElementById('menu-popover'),
+    cluesScroll: document.querySelector('.clues-scroll'),
     cluesList: document.getElementById('clues-list'),
     btnExtraHint: document.getElementById('btn-extra-hint'),
     extraHintsLeft: document.getElementById('extra-hints-left'),
@@ -41,79 +61,129 @@
     attemptsList: document.getElementById('attempts-list'),
     cardsGrid: document.getElementById('cards-grid'),
     selectedCount: document.getElementById('selected-count'),
-    selectedSlots: document.getElementById('selected-slots'),
     btnClearDiscards: document.getElementById('btn-clear-discards'),
     btnClearSelection: document.getElementById('btn-clear-selection'),
     btnSubmit: document.getElementById('btn-submit'),
     feedbackBanner: document.getElementById('feedback-banner'),
     helpModal: document.getElementById('help-modal'),
     btnCloseHelp: document.getElementById('btn-close-help'),
-    btnOkHelp: document.getElementById('btn-ok-help'),
-    btnToggleClues: document.getElementById('btn-toggle-clues'),
-    cluesBody: document.getElementById('clues-body')
+    btnOkHelp: document.getElementById('btn-ok-help')
   };
 
-  function startNewGame() {
-    const diff = els.difficultySelect.value;
-    state.game = createGame(diff);
+  function formatTime(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }
+
+  function stopTimer() {
+    if (state.timerId !== null) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    els.timerPill.classList.remove('running');
+  }
+
+  function resetTimer() {
+    stopTimer();
+    state.elapsedSeconds = 0;
+    els.timerDisplay.textContent = '00:00';
+  }
+
+  function startTimer() {
+    stopTimer();
+    els.timerPill.classList.add('running');
+    state.timerId = setInterval(() => {
+      state.elapsedSeconds++;
+      els.timerDisplay.textContent = formatTime(state.elapsedSeconds);
+    }, 1000);
+  }
+
+  function setMenuOpen(open) {
+    state.menuOpen = open;
+    els.menuPopover.classList.toggle('hidden', !open);
+    els.btnMenuToggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const rect = els.btnMenuToggle.getBoundingClientRect();
+      els.menuPopover.style.top = `${Math.round(rect.bottom + 6)}px`;
+      els.menuPopover.style.right = `${Math.max(10, Math.round(window.innerWidth - rect.right))}px`;
+    }
+  }
+
+  function applySplitPct(pct) {
+    const clamped = Math.max(18, Math.min(78, pct));
+    state.splitPct = clamped;
+    document.documentElement.style.setProperty('--split-clues', `${clamped}%`);
+  }
+
+  function computeInitialCluesPct() {
+    if (window.innerWidth >= 900) return 36;
+    const containerH = els.splitContainer.clientHeight;
+    const gridH = els.cardsGrid.scrollHeight;
+    const resizerH = els.splitResizer.offsetHeight || 20;
+    if (!containerH || !gridH) return 34;
+    const remainingH = containerH - gridH - resizerH - 8;
+    const pct = (remainingH / containerH) * 100;
+    return Math.max(20, Math.min(55, pct));
+  }
+
+  function syncDifficultyUI(diff) {
+    state.difficulty = diff;
+    els.difficultySelect.value = diff;
+    document.querySelectorAll('.diff-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-diff') === diff);
+    });
+  }
+
+  function prepareNewGame() {
+    state.game = createGame(state.difficulty);
+    state.started = false;
+    state.won = false;
     state.selected.clear();
     state.discarded.clear();
     state.checkedClues.clear();
     state.revealedClues = state.game.clues.slice();
     state.extraHintsUsed = 0;
     state.attempts = [];
-    state.won = false;
 
+    resetTimer();
+    setMenuOpen(false);
+    state.userDraggedSplit = false;
+
+    els.splitContainer.classList.add('locked');
+    els.startOverlay.classList.remove('hidden');
     els.feedbackBanner.className = 'feedback-banner hidden';
     els.feedbackBanner.innerHTML = '';
 
     renderAll();
+    requestAnimationFrame(() => {
+      if (!state.userDraggedSplit) applySplitPct(computeInitialCluesPct());
+    });
+  }
+
+  function beginGame() {
+    if (state.started) return;
+    state.started = true;
+    els.splitContainer.classList.remove('locked');
+    els.startOverlay.classList.add('hidden');
+    startTimer();
+    renderAll();
+    requestAnimationFrame(() => {
+      if (!state.userDraggedSplit) applySplitPct(computeInitialCluesPct());
+    });
   }
 
   function renderAll() {
-    renderBoardStats();
     renderClues();
     renderAttempts();
     renderCards();
     renderSelectionDock();
     els.streakCount.textContent = String(state.streak);
-  }
-
-  function renderBoardStats() {
-    const { suitCounts, colorCounts, topSuit, topColor } = state.game.boardStats;
-
-    els.suitStats.innerHTML = '';
-    for (const s of SUITS) {
-      const chip = document.createElement('span');
-      chip.className = 'stat-chip' + (topSuit === s.id ? ' is-top' : '');
-      chip.innerHTML = `<span>${s.symbol}</span><span>${s.name}: <strong>${suitCounts[s.id]}</strong></span>`;
-      if (topSuit === s.id) {
-        const tag = document.createElement('span');
-        tag.className = 'top-tag';
-        tag.textContent = 'Más';
-        chip.appendChild(tag);
-      }
-      els.suitStats.appendChild(chip);
-    }
-
-    els.colorStats.innerHTML = '';
-    for (const c of COLORS) {
-      const chip = document.createElement('span');
-      chip.className = 'stat-chip' + (topColor === c.id ? ' is-top' : '');
-      chip.innerHTML = `<span class="color-dot dot-${c.id}"></span><span>${c.name}: <strong>${colorCounts[c.id]}</strong></span>`;
-      if (topColor === c.id) {
-        const tag = document.createElement('span');
-        tag.className = 'top-tag';
-        tag.textContent = 'Más';
-        chip.appendChild(tag);
-      }
-      els.colorStats.appendChild(chip);
-    }
+    els.btnClearDiscards.disabled = !state.started || state.won;
   }
 
   function renderClues() {
     els.cluesList.innerHTML = '';
-    els.cluesCountBadge.textContent = `${state.revealedClues.length} pistas`;
 
     state.revealedClues.forEach((clue) => {
       const li = document.createElement('li');
@@ -157,16 +227,20 @@
     const maxExtra = Math.min(3, state.game.extraHints.length);
     const left = Math.max(0, maxExtra - state.extraHintsUsed);
     els.extraHintsLeft.textContent = String(left);
-    els.btnExtraHint.disabled = state.won || left === 0;
+    els.btnExtraHint.disabled = !state.started || state.won || left === 0;
   }
 
   function renderAttempts() {
-    if (state.attempts.length === 0) {
-      els.attemptsSection.classList.add('hidden');
-      return;
-    }
     els.attemptsSection.classList.remove('hidden');
     els.attemptsList.innerHTML = '';
+
+    if (state.attempts.length === 0) {
+      const emptyLi = document.createElement('li');
+      emptyLi.className = 'attempt-empty';
+      emptyLi.textContent = 'Aún no has realizado ninguna jugada.';
+      els.attemptsList.appendChild(emptyLi);
+      return;
+    }
 
     state.attempts
       .slice()
@@ -177,7 +251,7 @@
         const cardsLabel = att.indices
           .map((i) => {
             const c = state.game.deck[i];
-            return `${c.num}${SUIT_MAP[c.suit].symbol}`;
+            return `${c.num}${c.letter}${SUIT_MAP[c.suit].symbol}`;
           })
           .join(' · ');
         li.innerHTML = `<span>#${state.attempts.length - idx}: ${cardsLabel}</span><span class="attempt-hits">${att.hits}/4 aciertos</span>`;
@@ -185,26 +259,11 @@
       });
   }
 
-  function getSortedDeck() {
-    const copy = state.game.deck.slice();
-    if (state.sortBy === 'suit') {
-      const suitOrder = { picas: 0, corazones: 1, treboles: 2, diamantes: 3 };
-      copy.sort((a, b) => suitOrder[a.suit] - suitOrder[b.suit] || a.num - b.num);
-    } else if (state.sortBy === 'color') {
-      const colorOrder = { rojo: 0, azul: 1, verde: 2, dorado: 3 };
-      copy.sort((a, b) => colorOrder[a.color] - colorOrder[b.color] || a.num - b.num);
-    } else {
-      copy.sort((a, b) => a.num - b.num);
-    }
-    return copy;
-  }
-
   function renderCards() {
     els.cardsGrid.innerHTML = '';
-    const sorted = getSortedDeck();
     const secretSet = new Set(state.game.secretIndices);
 
-    sorted.forEach((card) => {
+    state.game.deck.forEach((card) => {
       const suitInfo = SUIT_MAP[card.suit];
       const colorInfo = COLOR_MAP[card.color];
 
@@ -215,20 +274,14 @@
       if (state.won && secretSet.has(card.index)) el.classList.add('revealed-win');
 
       el.innerHTML = `
-        <div class="card-top">
-          <span class="card-num">${card.num}</span>
-          <span class="card-color-tag">${colorInfo.name}</span>
-        </div>
-        <div class="card-suit-center" aria-hidden="true">${suitInfo.symbol}</div>
-        <div class="card-bottom">
-          <span>${suitInfo.name}</span>
-          <span>#${card.num}</span>
-        </div>
+        <span class="card-cell card-num">${card.num}</span>
+        <span class="card-cell card-suit" aria-hidden="true">${suitInfo.symbol}</span>
+        <span class="card-cell card-letter">${card.letter}</span>
       `;
 
       el.setAttribute(
         'aria-label',
-        `Carta ${card.num} de ${suitInfo.name}, color ${colorInfo.name}`
+        `Carta ${card.num}, letra ${card.letter}, ${suitInfo.name}, color ${colorInfo.name}`
       );
 
       el.addEventListener('click', () => handleCardClick(card.index));
@@ -242,7 +295,7 @@
   }
 
   function handleCardClick(index) {
-    if (state.won) return;
+    if (!state.started || state.won) return;
 
     if (state.clickMode === 'discard') {
       toggleDiscard(index);
@@ -261,7 +314,7 @@
   }
 
   function toggleDiscard(index) {
-    if (state.won) return;
+    if (!state.started || state.won) return;
     if (state.discarded.has(index)) {
       state.discarded.delete(index);
     } else {
@@ -273,37 +326,14 @@
   }
 
   function renderSelectionDock() {
-    const picked = Array.from(state.selected).sort((a, b) => a - b);
-    els.selectedCount.textContent = String(picked.length);
-    els.selectedSlots.innerHTML = '';
-
-    for (let i = 0; i < 4; i++) {
-      const slot = document.createElement('span');
-      if (i < picked.length) {
-        const card = state.game.deck[picked[i]];
-        const inkMap = {
-          rojo: '#c81e2b',
-          azul: '#1d4ed8',
-          verde: '#047857',
-          dorado: '#b45309'
-        };
-        slot.className = 'slot-pill filled';
-        slot.textContent = `${card.num} ${SUIT_MAP[card.suit].symbol}`;
-        slot.style.borderColor = inkMap[card.color] || COLOR_MAP[card.color].hex;
-        slot.style.color = inkMap[card.color] || '#111827';
-      } else {
-        slot.className = 'slot-pill';
-        slot.textContent = '—';
-      }
-      els.selectedSlots.appendChild(slot);
-    }
-
-    els.btnSubmit.disabled = state.won || picked.length !== 4;
-    els.btnClearSelection.disabled = state.won || picked.length === 0;
+    const count = state.selected.size;
+    els.selectedCount.textContent = String(count);
+    els.btnSubmit.disabled = !state.started || state.won || count !== 4;
+    els.btnClearSelection.disabled = !state.started || state.won || count === 0;
   }
 
   function submitGuess() {
-    if (state.won || state.selected.size !== 4) return;
+    if (!state.started || state.won || state.selected.size !== 4) return;
 
     const picked = Array.from(state.selected).sort((a, b) => a - b);
     const secretSet = new Set(state.game.secretIndices);
@@ -313,14 +343,19 @@
 
     if (hits === 4) {
       state.won = true;
+      stopTimer();
       state.streak++;
       els.streakCount.textContent = String(state.streak);
       els.feedbackBanner.className = 'feedback-banner success';
+      const elapsedStr = formatTime(state.elapsedSeconds);
       els.feedbackBanner.innerHTML = `
-        <span>¡Mesa resuelta! Has encontrado las 4 cartas ocultas en ${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'}.</span>
-        <button id="btn-play-again" class="btn btn-gold" type="button">Jugar otra</button>
+        <span>¡Correcto! ${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'} · Tiempo: ${elapsedStr}</span>
+        <button id="btn-play-again" class="btn-pill-primary" type="button">Jugar otra</button>
       `;
-      document.getElementById('btn-play-again').addEventListener('click', startNewGame);
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        prepareNewGame();
+        beginGame();
+      });
       renderCards();
       renderSelectionDock();
       renderClues();
@@ -330,10 +365,14 @@
       els.feedbackBanner.textContent = `Has acertado ${hits} de las 4 cartas ocultas. ¡Sigue deduciendo!`;
       renderAttempts();
     }
+
+    if (els.cluesScroll) {
+      els.cluesScroll.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function giveExtraHint() {
-    if (state.won) return;
+    if (!state.started || state.won) return;
     const idx = state.extraHintsUsed;
     if (idx >= state.game.extraHints.length || idx >= 3) return;
     state.revealedClues.push(state.game.extraHints[idx]);
@@ -341,30 +380,107 @@
     renderClues();
   }
 
+  // Split View Dragging (Pointer Events para móvil y escritorio)
+  function initSplitResizer() {
+    let dragging = false;
+
+    els.splitResizer.addEventListener('pointerdown', (e) => {
+      if (!state.started) return;
+      dragging = true;
+      els.splitResizer.classList.add('dragging');
+      els.splitResizer.setPointerCapture(e.pointerId);
+    });
+
+    els.splitResizer.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      state.userDraggedSplit = true;
+      const rect = els.splitContainer.getBoundingClientRect();
+      const isHorizontal = window.innerWidth >= 900;
+
+      let pct;
+      if (isHorizontal) {
+        // En desktop: Pistas a la izquierda, Cartas a la derecha
+        const fromLeft = e.clientX - rect.left;
+        pct = (fromLeft / rect.width) * 100;
+      } else {
+        // En móvil: Pistas arriba, Cartas abajo
+        const fromTop = e.clientY - rect.top;
+        pct = (fromTop / rect.height) * 100;
+      }
+      applySplitPct(pct);
+    });
+
+    const stopDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      els.splitResizer.classList.remove('dragging');
+    };
+
+    els.splitResizer.addEventListener('pointerup', stopDrag);
+    els.splitResizer.addEventListener('pointercancel', stopDrag);
+
+    // Doble toque / doble clic en el divisor restaura el espacio restante inicial
+    els.splitResizer.addEventListener('dblclick', () => {
+      state.userDraggedSplit = false;
+      applySplitPct(computeInitialCluesPct());
+    });
+
+    // Accesibilidad teclado
+    els.splitResizer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        applySplitPct(state.splitPct - 5);
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        applySplitPct(state.splitPct + 5);
+      }
+    });
+  }
+
   // Event listeners
-  els.btnNewGame.addEventListener('click', startNewGame);
-  els.difficultySelect.addEventListener('change', startNewGame);
+  els.btnStartGame.addEventListener('click', beginGame);
+
+  document.querySelectorAll('.diff-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const diff = btn.getAttribute('data-diff');
+      syncDifficultyUI(diff);
+      prepareNewGame();
+    });
+  });
+
+  els.difficultySelect.addEventListener('change', () => {
+    syncDifficultyUI(els.difficultySelect.value);
+    prepareNewGame();
+  });
+
+  els.btnNewGame.addEventListener('click', prepareNewGame);
   els.btnSubmit.addEventListener('click', submitGuess);
   els.btnExtraHint.addEventListener('click', giveExtraHint);
 
+  els.btnMenuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!state.menuOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (state.menuOpen && !els.menuPopover.contains(e.target) && e.target !== els.btnMenuToggle) {
+      setMenuOpen(false);
+    }
+  });
+
   els.btnClearSelection.addEventListener('click', () => {
+    if (!state.started || state.won) return;
     state.selected.clear();
+    setMenuOpen(false);
     renderCards();
     renderSelectionDock();
   });
 
   els.btnClearDiscards.addEventListener('click', () => {
+    if (!state.started || state.won) return;
     state.discarded.clear();
+    setMenuOpen(false);
     renderCards();
-  });
-
-  document.querySelectorAll('[data-sort]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-sort]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.sortBy = btn.getAttribute('data-sort');
-      renderCards();
-    });
   });
 
   document.querySelectorAll('[data-mode]').forEach((btn) => {
@@ -375,22 +491,25 @@
     });
   });
 
-  // Colapsar pistas en móvil
-  els.btnToggleClues.addEventListener('click', () => {
-    const collapsed = els.cluesBody.classList.toggle('collapsed');
-    els.btnToggleClues.textContent = collapsed ? 'Mostrar' : 'Ocultar';
-    els.btnToggleClues.setAttribute('aria-expanded', String(!collapsed));
-  });
-
-  // Modal Cómo Jugar
   const closeHelp = () => els.helpModal.classList.add('hidden');
-  els.btnHelp.addEventListener('click', () => els.helpModal.classList.remove('hidden'));
+  els.btnHelp.addEventListener('click', () => {
+    setMenuOpen(false);
+    els.helpModal.classList.remove('hidden');
+  });
+  els.btnStartHelp.addEventListener('click', () => {
+    els.helpModal.classList.remove('hidden');
+  });
   els.btnCloseHelp.addEventListener('click', closeHelp);
   els.btnOkHelp.addEventListener('click', closeHelp);
   els.helpModal.addEventListener('click', (e) => {
     if (e.target === els.helpModal) closeHelp();
   });
 
-  // Iniciar primera partida
-  startNewGame();
+  window.addEventListener('resize', () => {
+    if (!state.userDraggedSplit) applySplitPct(computeInitialCluesPct());
+  });
+
+  initSplitResizer();
+  syncDifficultyUI('normal');
+  prepareNewGame();
 })();

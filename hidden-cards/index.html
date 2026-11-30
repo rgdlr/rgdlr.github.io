@@ -3,135 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>24 Cartas Ocultas — Casino Royale</title>
+  <title>26 Cartas Ocultas</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="casino-table">
-    <header class="top-bar">
-      <div class="brand">
-        <div class="casino-chip" aria-hidden="true">
-          <span>24</span>
-        </div>
-        <div class="brand-text">
-          <h1>24 Cartas Ocultas</h1>
-          <p class="subtitle">Mesa VIP de deducción</p>
-        </div>
-      </div>
-
-      <div class="top-controls">
-        <div class="stat-pill" title="Racha de victorias">
-          <span class="chip-dot"></span>
-          <span class="stat-label">Racha</span>
-          <strong id="streak-count">0</strong>
-        </div>
-
-        <label class="select-wrap" for="difficulty-select">
-          <span class="sr-only">Dificultad</span>
-          <select id="difficulty-select" aria-label="Dificultad">
-            <option value="facil">Fácil</option>
-            <option value="normal" selected>Normal</option>
-            <option value="dificil">Difícil</option>
-          </select>
-        </label>
-
-        <button id="btn-help" class="btn btn-ghost btn-icon-sm" type="button" aria-label="Cómo jugar" title="Cómo jugar">
-          ?
-        </button>
-        <button id="btn-new-game" class="btn btn-gold" type="button">Nueva</button>
-      </div>
-    </header>
-
-    <!-- Resumen de la mesa actual -->
-    <section class="board-stats-bar" aria-label="Distribución actual de la mesa">
-      <div class="stats-group">
-        <span class="stats-label">Palos</span>
-        <div id="suit-stats" class="stats-chips"></div>
-      </div>
-      <div class="stats-divider" aria-hidden="true"></div>
-      <div class="stats-group">
-        <span class="stats-label">Colores</span>
-        <div id="color-stats" class="stats-chips"></div>
-      </div>
-    </section>
-
-    <main class="main-layout">
+  <div class="app-viewport">
+    <!-- Split View Redimensionable (Pistas arriba/izquierda + Divisor + Cartas abajo/derecha) -->
+    <main id="split-container" class="split-container locked">
       <!-- Panel de Pistas -->
-      <aside class="clues-panel" id="clues-panel">
-        <div class="panel-header" id="clues-toggle-header">
-          <div class="panel-title-wrap">
-            <h2>Pistas de la mesa</h2>
-            <span id="clues-count-badge" class="badge">0 pistas</span>
+      <aside id="clues-pane" class="split-pane clues-pane" aria-label="Pistas de la partida">
+        <div class="clues-header">
+          <div class="ios-segmented" role="group" aria-label="Modo de toque">
+            <button class="seg-btn active" data-mode="select" type="button">Elegir</button>
+            <button class="seg-btn" data-mode="discard" type="button">Descartar</button>
           </div>
-          <button id="btn-toggle-clues" class="btn-collapse" type="button" aria-expanded="true" aria-controls="clues-body">
-            Ocultar
-          </button>
+
+          <div class="clues-header-tools">
+            <div class="timer-pill" title="Tiempo transcurrido">
+              <span class="timer-dot" aria-hidden="true"></span>
+              <strong id="timer-display" class="tabular">00:00</strong>
+            </div>
+
+            <button id="btn-menu-toggle" class="btn-circle-tool" type="button" aria-label="Más opciones" aria-expanded="false" aria-controls="menu-popover">
+              •••
+            </button>
+          </div>
         </div>
 
-        <div id="clues-body" class="clues-body">
-          <p class="panel-hint">
-            Toca una pista para marcarla como comprobada.
-          </p>
+        <div class="pane-scroll clues-scroll">
+          <!-- Feedback de jugada / victoria encima de la primera pista -->
+          <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
 
           <ul id="clues-list" class="clues-list"></ul>
 
-          <div class="clues-actions">
-            <button id="btn-extra-hint" class="btn btn-secondary btn-full" type="button">
+          <!-- Botón de nuevas pistas siempre debajo de la última pista -->
+          <div class="clues-extra-wrap">
+            <button id="btn-extra-hint" class="btn-soft btn-full" type="button">
               Pedir pista extra (<span id="extra-hints-left">0</span>)
             </button>
           </div>
 
-          <div id="attempts-section" class="attempts-section hidden">
-            <h3>Historial de jugadas</h3>
+          <div id="attempts-section" class="attempts-section">
+            <h3>Jugadas anteriores</h3>
             <ul id="attempts-list" class="attempts-list"></ul>
           </div>
         </div>
       </aside>
 
-      <!-- Paño Principal con las 24 Cartas -->
-      <section class="table-panel">
-        <div class="table-toolbar">
-          <div class="toolbar-group">
-            <span class="toolbar-label">Orden</span>
-            <div class="segmented" role="group" aria-label="Ordenar cartas">
-              <button class="seg-btn active" data-sort="num" type="button">1–24</button>
-              <button class="seg-btn" data-sort="suit" type="button">Palo</button>
-              <button class="seg-btn" data-sort="color" type="button">Color</button>
-            </div>
-          </div>
+      <!-- Divisor arrastrable estilo Apple Split View -->
+      <div
+        id="split-resizer"
+        class="split-resizer"
+        role="separator"
+        aria-label="Ajustar tamaño entre pistas y cartas"
+        tabindex="0"
+      >
+        <div class="resizer-grip" aria-hidden="true"></div>
+      </div>
 
-          <div class="toolbar-group">
-            <span class="toolbar-label">Toque</span>
-            <div class="segmented" role="group" aria-label="Modo de toque">
-              <button class="seg-btn active" data-mode="select" type="button">Elegir</button>
-              <button class="seg-btn" data-mode="discard" type="button">Descartar</button>
-            </div>
-          </div>
+      <!-- Panel de 26 Cartas -->
+      <section id="cards-pane" class="split-pane cards-pane" aria-label="Tablero de 26 cartas">
+        <div class="pane-scroll">
+          <div id="cards-grid" class="cards-grid"></div>
         </div>
-
-        <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
-
-        <div id="cards-grid" class="cards-grid" aria-label="Mesa de 24 cartas"></div>
       </section>
+
+      <!-- Pantalla de inicio previa al cronómetro -->
+      <div id="start-overlay" class="start-overlay" role="region" aria-label="Iniciar partida">
+        <div class="start-card">
+          <div class="start-brand">
+            <div class="app-icon" aria-hidden="true">26</div>
+            <h1>Cartas Ocultas</h1>
+          </div>
+          <p class="start-desc">
+            26 cartas dinámicas (1–26 · A–Z · 4 figuras · 4 colores). Deduce las 4 ocultas usando las pistas.
+          </p>
+
+          <div class="start-difficulty">
+            <span class="start-diff-label">Dificultad</span>
+            <div class="ios-segmented" role="group" aria-label="Elegir dificultad">
+              <button class="seg-btn diff-btn" data-diff="facil" type="button">Fácil</button>
+              <button class="seg-btn diff-btn active" data-diff="normal" type="button">Normal</button>
+              <button class="seg-btn diff-btn" data-diff="dificil" type="button">Difícil</button>
+            </div>
+          </div>
+
+          <button id="btn-start-help" class="btn-soft btn-full" type="button">
+            Cómo jugar
+          </button>
+          <button id="btn-start-game" class="btn-cta btn-start" type="button">
+            Iniciar partida
+          </button>
+        </div>
+      </div>
     </main>
   </div>
 
-  <!-- Barra inferior fija (Mobile-First Thumb Zone) -->
-  <footer class="selection-dock" aria-label="Tu jugada actual">
-    <div class="dock-inner">
-      <div class="dock-slots">
-        <span class="dock-label">Jugada (<span id="selected-count">0</span>/4)</span>
-        <div id="selected-slots" class="selected-slots"></div>
-      </div>
-      <div class="dock-actions">
-        <button id="btn-clear-discards" class="btn btn-ghost btn-sm" type="button" title="Restaurar descartes">
-          Restaurar
-        </button>
-        <button id="btn-clear-selection" class="btn btn-ghost btn-sm" type="button">
+  <!-- Popover Menú de Opciones (desde botón ••• en cabecera de pistas) -->
+  <div id="menu-popover" class="menu-popover hidden" role="menu" aria-label="Opciones de partida">
+    <div class="menu-stats-row">
+      <span>Racha actual</span>
+      <strong>★ <span id="streak-count">0</span></strong>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-diff-row">
+      <span>Dificultad</span>
+      <select id="difficulty-select" class="ios-select-inline" aria-label="Dificultad">
+        <option value="facil">Fácil</option>
+        <option value="normal" selected>Normal</option>
+        <option value="dificil">Difícil</option>
+      </select>
+    </div>
+    <button id="btn-new-game" class="menu-item menu-item-primary" type="button" role="menuitem">
+      <span>Nueva partida</span>
+    </button>
+    <button id="btn-help" class="menu-item" type="button" role="menuitem">
+      <span>Cómo jugar</span>
+    </button>
+  </div>
+
+  <!-- Floating Sticky Dock (3 Botones en 1 Línea) -->
+  <footer class="bottom-dock-wrap" aria-label="Acciones de jugada">
+    <div class="bottom-dock">
+      <div class="dock-row-single">
+        <button id="btn-clear-selection" class="btn-ghost-sm" type="button">
           Limpiar
         </button>
-        <button id="btn-submit" class="btn btn-gold-cta" type="button" disabled>
-          Comprobar
+        <button id="btn-clear-discards" class="btn-ghost-sm" type="button">
+          Restaurar
+        </button>
+        <button id="btn-submit" class="btn-cta" type="button" disabled>
+          Comprobar (<span id="selected-count">0</span>/4)
         </button>
       </div>
     </div>
@@ -139,26 +141,22 @@
 
   <!-- Modal Cómo Jugar -->
   <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
-    <div class="modal-card">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2 id="help-title">Reglas de la Mesa</h2>
-        <button id="btn-close-help" class="icon-close" type="button" aria-label="Cerrar">&times;</button>
+        <h2 id="help-title">Cómo jugar</h2>
+        <button id="btn-close-help" class="btn-circle-muted" type="button" aria-label="Cerrar">&times;</button>
       </div>
       <div class="modal-body">
         <ul>
-          <li><strong>Mesa dinámica:</strong> Cada partida reparte 24 cartas del <strong>1 al 24</strong> con <strong>4 palos</strong> (♠ ♥ ♣ ♦) y <strong>4 colores</strong> (Rojo, Azul, Verde, Dorado) en cantidades distintas.</li>
-          <li><strong>Objetivo:</strong> Descubre las <strong>4 cartas ocultas</strong> usando las pistas lógicas de la mesa.</li>
-          <li><strong>Controles táctiles y ratón:</strong>
-            <ul>
-              <li>Usa el selector <strong>Elegir / Descartar</strong> (o <strong>clic derecho</strong> en PC) para tachar cartas descartadas.</li>
-              <li>Toca las pistas para marcarlas como verificadas.</li>
-            </ul>
-          </li>
-          <li><strong>Feedback por jugada:</strong> Si fallas, la banca te dirá <strong>cuántas de tus 4 cartas</strong> están entre las ocultas.</li>
+          <li><strong>26 cartas dinámicas:</strong> Números del <strong>1 al 26</strong>, letras de la <strong>A a la Z</strong>, <strong>4 figuras</strong> (♠ ♥ ♣ ♦) y <strong>4 colores</strong> (Rojo, Azul, Verde, Dorado).</li>
+          <li><strong>Pantalla dividida:</strong> Arrastra la barra central para dar más espacio a las pistas o a las cartas.</li>
+          <li><strong>Cronómetro:</strong> Pulsa <strong>Iniciar partida</strong> para revelar las cartas y comenzar a contar el tiempo.</li>
+          <li><strong>Controles:</strong> Elige hasta 4 cartas o cambia a modo <strong>Descartar</strong> (también clic derecho en ordenador). Toca una carta en la barra inferior para quitarla.</li>
         </ul>
       </div>
       <div class="modal-footer">
-        <button id="btn-ok-help" class="btn btn-gold" type="button">A jugar</button>
+        <button id="btn-ok-help" class="btn-cta btn-full" type="button">Entendido</button>
       </div>
     </div>
   </div>
