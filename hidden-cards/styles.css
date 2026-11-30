@@ -668,7 +668,7 @@ body {
 
 .bottom-dock {
   pointer-events: auto;
-  max-width: 560px;
+  max-width: 1100px;
   margin: 0 auto;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(20px);
@@ -911,16 +911,33 @@ body {
   }
 
   .game-card {
-    min-height: 56px;
-    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 108px;
+    padding: 10px 8px;
   }
 
-  .card-cell {
-    font-size: 1.06rem;
+  .card-num {
+    font-size: 1.28rem;
   }
 
   .card-suit {
-    font-size: 1.42rem;
+    font-size: 1.7rem;
+  }
+
+  .card-letter {
+    font-size: 0.98rem;
+  }
+
+  .bottom-dock-wrap {
+    padding: 0 20px 10px;
+  }
+
+  .bottom-dock {
+    max-width: 1080px;
   }
 
   .modal-backdrop {
