@@ -79,12 +79,25 @@
             26 cartas dinámicas (1–26 · A–Z · 4 figuras · 4 colores). Deduce las 4 ocultas usando las pistas.
           </p>
 
+          <div id="challenge-banner" class="challenge-banner hidden"></div>
+
           <div class="start-difficulty">
             <span class="start-diff-label">Dificultad</span>
             <div class="ios-segmented" role="group" aria-label="Elegir dificultad">
               <button class="seg-btn diff-btn" data-diff="facil" type="button">Fácil</button>
               <button class="seg-btn diff-btn active" data-diff="normal" type="button">Normal</button>
               <button class="seg-btn diff-btn" data-diff="dificil" type="button">Difícil</button>
+            </div>
+          </div>
+
+          <div class="start-seed-row">
+            <div class="start-seed-info">
+              <span class="start-diff-label">Código</span>
+              <strong id="start-seed-label" class="seed-code">#------</strong>
+            </div>
+            <div class="start-seed-actions">
+              <button id="btn-reseed" class="btn-ghost-xs" type="button" title="Generar nuevo código de partida" aria-label="Generar nuevo código">↻</button>
+              <button id="btn-start-share" class="btn-soft-sm" type="button">Compartir</button>
             </div>
           </div>
 
@@ -105,6 +118,10 @@
       <span>Racha actual</span>
       <strong>★ <span id="streak-count">0</span></strong>
     </div>
+    <div class="menu-stats-row">
+      <span>Código</span>
+      <strong id="game-seed-label" class="seed-code">#------</strong>
+    </div>
     <div class="menu-divider"></div>
     <div class="menu-diff-row">
       <span>Dificultad</span>
@@ -114,7 +131,10 @@
         <option value="dificil">Difícil</option>
       </select>
     </div>
-    <button id="btn-new-game" class="menu-item menu-item-primary" type="button" role="menuitem">
+    <button id="btn-share-game" class="menu-item menu-item-primary" type="button" role="menuitem">
+      <span>Compartir partida</span>
+    </button>
+    <button id="btn-new-game" class="menu-item" type="button" role="menuitem">
       <span>Nueva partida</span>
     </button>
     <button id="btn-help" class="menu-item" type="button" role="menuitem">
@@ -161,6 +181,27 @@
     </div>
   </div>
 
+  <!-- Modal Compartir con QR -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="share-title">Compartir partida</h2>
+        <button id="btn-close-share" class="btn-circle-muted" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body share-modal-body">
+        <p id="share-subtitle" class="share-subtitle">Escanea este código QR para jugar exactamente las mismas cartas y pistas.</p>
+        <div id="qr-container" class="qr-box" aria-label="Código QR de la partida"></div>
+        <div id="share-code-pill" class="share-code-pill">#------</div>
+      </div>
+      <div class="modal-footer share-footer">
+        <button id="btn-copy-link" class="btn-soft btn-full" type="button">Copiar enlace</button>
+        <button id="btn-native-share" class="btn-cta btn-full hidden" type="button">Enviar enlace</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="qr.js"></script>
   <script src="engine.js"></script>
   <script src="app.js"></script>
 </body>

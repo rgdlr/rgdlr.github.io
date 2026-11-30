@@ -58,3 +58,15 @@ console.log(`OK: 120 partidas verificadas en ${elapsed} ms (${(elapsed / 120).to
 console.log(`Promedio de pistas por partida: ${(totalClues / 120).toFixed(2)}`);
 console.log(`Distribuciones distintas de figuras observadas: ${suitSignatures.size}`);
 console.log(`Distribuciones distintas de colores observadas: ${colorSignatures.size}`);
+
+// Verificar determinismo por semilla (partidas compartidas entre 2 personas)
+const g1 = Engine.createGame('normal', 'DUELO1');
+const g2 = Engine.createGame('normal', 'DUELO1');
+assert.deepStrictEqual(g1.deck, g2.deck, 'Misma semilla debe generar el mismo mazo');
+assert.deepStrictEqual(g1.secretIndices, g2.secretIndices, 'Misma semilla debe generar las mismas 4 cartas secretas');
+assert.deepStrictEqual(
+  g1.clues.map((c) => c.text),
+  g2.clues.map((c) => c.text),
+  'Misma semilla debe generar exactamente las mismas pistas'
+);
+console.log('OK: Determinismo por semilla verificado.');

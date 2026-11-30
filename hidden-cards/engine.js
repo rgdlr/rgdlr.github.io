@@ -41,10 +41,39 @@
     }
   }
 
-  function shuffle(arr) {
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function createRng(seedStr) {
+    let a = hashSeed(seedStr) || 1;
+    return function () {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function generateSeed() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = '';
+    for (let i = 0; i < 6; i++) {
+      out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+
+  function shuffle(arr, rng = Math.random) {
     const copy = arr.slice();
     for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rng() * (i + 1));
       const tmp = copy[i];
       copy[i] = copy[j];
       copy[j] = tmp;
@@ -56,18 +85,18 @@
    * Genera una partición aleatoria de 26 en 4 categorías,
    * garantizando mínimo 2 cartas por categoría y variedad entre partidas.
    */
-  function generateDynamicCounts() {
+  function generateDynamicCounts(rng = Math.random) {
     const counts = [2, 2, 2, 2];
     let remaining = TOTAL_CARDS - 8; // 18 restantes
     const weights = [
-      Math.random() + 0.25,
-      Math.random() + 0.25,
-      Math.random() + 0.25,
-      Math.random() + 0.25
+      rng() + 0.25,
+      rng() + 0.25,
+      rng() + 0.25,
+      rng() + 0.25
     ];
     const totalW = weights.reduce((s, w) => s + w, 0);
     while (remaining > 0) {
-      let r = Math.random() * totalW;
+      let r = rng() * totalW;
       let idx = 0;
       for (let i = 0; i < 4; i++) {
         r -= weights[i];
@@ -85,9 +114,9 @@
   /**
    * Genera la mesa dinámica de 26 cartas numeradas del 1 al 26 con letras A..Z.
    */
-  function generateDeck() {
-    const suitCounts = generateDynamicCounts();
-    const colorCounts = generateDynamicCounts();
+  function generateDeck(rng = Math.random) {
+    const suitCounts = generateDynamicCounts(rng);
+    const colorCounts = generateDynamicCounts(rng);
 
     const suitPool = [];
     SUITS.forEach((s, i) => {
@@ -99,9 +128,9 @@
       for (let k = 0; k < colorCounts[i]; k++) colorPool.push(c.id);
     });
 
-    const shuffledSuits = shuffle(suitPool);
-    const shuffledColors = shuffle(colorPool);
-    const shuffledLetters = shuffle(LETTERS);
+    const shuffledSuits = shuffle(suitPool, rng);
+    const shuffledColors = shuffle(colorPool, rng);
+    const shuffledLetters = shuffle(LETTERS, rng);
 
     const deck = [];
     for (let i = 0; i < TOTAL_CARDS; i++) {
@@ -630,12 +659,12 @@
   /**
    * Selecciona un conjunto diverso de pistas que garantizan una ÚNICA solución.
    */
-  function selectUniqueClues(deck, secretIndices, boardStats, difficulty = 'normal') {
+  function selectUniqueClues(deck, secretIndices, boardStats, difficulty = 'normal', rng = Math.random) {
     const allClues = buildCandidateClues(deck, secretIndices, boardStats);
     const chosen = [];
     const usedCategories = new Set();
     let remaining = ALL_COMBOS.slice();
-    const pool = shuffle(allClues);
+    const pool = shuffle(allClues, rng);
 
     let safety = 0;
     while (remaining.length > 1 && safety < 25) {
@@ -667,7 +696,7 @@
           }
         }
 
-        score += Math.random() * 0.8;
+        score += rng() * 0.8;
 
         if (score > bestScore) {
           bestScore = score;
@@ -714,12 +743,15 @@
   /**
    * Crea una nueva partida completa de 26 cartas.
    */
-  function createGame(difficulty = 'normal') {
-    const deck = generateDeck();
+  function createGame(difficulty = 'normal', customSeed = null) {
+    const seed = (customSeed && String(customSeed).trim().toUpperCase()) || generateSeed();
+    const rng = createRng(`${difficulty}:${seed}`);
+
+    const deck = generateDeck(rng);
     const boardStats = getBoardStats(deck);
 
     const allIndices = Array.from({ length: TOTAL_CARDS }, (_, i) => i);
-    const secretIndices = shuffle(allIndices)
+    const secretIndices = shuffle(allIndices, rng)
       .slice(0, 4)
       .sort((a, b) => a - b);
 
@@ -727,10 +759,12 @@
       deck,
       secretIndices,
       boardStats,
-      difficulty
+      difficulty,
+      rng
     );
 
     return {
+      seed,
       totalCards: TOTAL_CARDS,
       difficulty,
       deck,
@@ -750,6 +784,7 @@
     SUIT_MAP,
     COLOR_MAP,
     ALL_COMBOS,
+    generateSeed,
     createGame,
     countSolutions,
     getMatchingCombos

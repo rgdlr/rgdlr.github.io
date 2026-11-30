@@ -36,19 +36,26 @@
     userDraggedSplit: false,
     menuOpen: false,
     elapsedSeconds: 0,
-    timerId: null
+    timerId: null,
+    challenge: null
   };
 
   const els = {
     splitContainer: document.getElementById('split-container'),
     splitResizer: document.getElementById('split-resizer'),
     startOverlay: document.getElementById('start-overlay'),
+    challengeBanner: document.getElementById('challenge-banner'),
     btnStartGame: document.getElementById('btn-start-game'),
     btnStartHelp: document.getElementById('btn-start-help'),
+    startSeedLabel: document.getElementById('start-seed-label'),
+    btnReseed: document.getElementById('btn-reseed'),
+    btnStartShare: document.getElementById('btn-start-share'),
     timerPill: document.querySelector('.timer-pill'),
     timerDisplay: document.getElementById('timer-display'),
     streakCount: document.getElementById('streak-count'),
+    gameSeedLabel: document.getElementById('game-seed-label'),
     difficultySelect: document.getElementById('difficulty-select'),
+    btnShareGame: document.getElementById('btn-share-game'),
     btnNewGame: document.getElementById('btn-new-game'),
     btnHelp: document.getElementById('btn-help'),
     btnMenuToggle: document.getElementById('btn-menu-toggle'),
@@ -67,7 +74,14 @@
     feedbackBanner: document.getElementById('feedback-banner'),
     helpModal: document.getElementById('help-modal'),
     btnCloseHelp: document.getElementById('btn-close-help'),
-    btnOkHelp: document.getElementById('btn-ok-help')
+    btnOkHelp: document.getElementById('btn-ok-help'),
+    shareModal: document.getElementById('share-modal'),
+    btnCloseShare: document.getElementById('btn-close-share'),
+    qrContainer: document.getElementById('qr-container'),
+    shareCodePill: document.getElementById('share-code-pill'),
+    shareSubtitle: document.getElementById('share-subtitle'),
+    btnCopyLink: document.getElementById('btn-copy-link'),
+    btnNativeShare: document.getElementById('btn-native-share')
   };
 
   function formatTime(totalSec) {
@@ -135,10 +149,75 @@
     });
   }
 
-  function prepareNewGame() {
-    state.game = createGame(state.difficulty);
+  function buildShareUrl(includeResult = false) {
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('seed', state.game.seed);
+    url.searchParams.set('d', state.difficulty);
+    if (includeResult && state.won) {
+      url.searchParams.set('t', String(state.elapsedSeconds));
+      url.searchParams.set('a', String(state.attempts.length));
+    }
+    return url.toString();
+  }
+
+  function openShareModal() {
+    setMenuOpen(false);
+    const shareUrl = buildShareUrl(state.won);
+    els.qrContainer.innerHTML = window.QRCode.toSVG(shareUrl, 210);
+    els.shareCodePill.textContent = state.won
+      ? `#${state.game.seed} · ${formatTime(state.elapsedSeconds)} (${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'})`
+      : `#${state.game.seed}`;
+    els.shareSubtitle.textContent = state.won
+      ? 'Escanea el QR para que otra persona intente batir tu marca en esta misma partida.'
+      : 'Escanea este código QR para jugar exactamente las mismas cartas y pistas.';
+    els.btnNativeShare.classList.toggle('hidden', !navigator.share);
+    els.btnCopyLink.textContent = 'Copiar enlace';
+    els.shareModal.classList.remove('hidden');
+  }
+
+  async function copyShareLink() {
+    const shareUrl = buildShareUrl(state.won);
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      els.btnCopyLink.textContent = '¡Enlace copiado!';
+      setTimeout(() => {
+        els.btnCopyLink.textContent = 'Copiar enlace';
+      }, 1800);
+    } catch (_) {
+      window.prompt('Copia este enlace para compartir la partida:', shareUrl);
+    }
+  }
+
+  async function nativeShareLink() {
+    if (!navigator.share) return;
+    const shareUrl = buildShareUrl(state.won);
+    const title = '26 Cartas Ocultas';
+    const text = state.won
+      ? `¿Puedes superar mi marca? ${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'} en ${formatTime(state.elapsedSeconds)} (Partida #${state.game.seed}):`
+      : `Juega conmigo esta misma partida de 26 Cartas Ocultas (#${state.game.seed}):`;
+    try {
+      await navigator.share({ title, text, url: shareUrl });
+    } catch (err) {
+      if (err && err.name !== 'AbortError') copyShareLink();
+    }
+  }
+
+  function updateChallengeBanner() {
+    if (!state.challenge || state.challenge.refTime === null || state.challenge.refAttempts === null) {
+      els.challengeBanner.classList.add('hidden');
+      els.challengeBanner.textContent = '';
+      return;
+    }
+    els.challengeBanner.classList.remove('hidden');
+    els.challengeBanner.textContent = `Meta a batir: ${formatTime(state.challenge.refTime)} (${state.challenge.refAttempts} ${state.challenge.refAttempts === 1 ? 'jugada' : 'jugadas'})`;
+  }
+
+  function prepareNewGame(customSeed = null, challengeInfo = null) {
+    state.game = createGame(state.difficulty, customSeed);
     state.started = false;
     state.won = false;
+    state.challenge = challengeInfo;
     state.selected.clear();
     state.discarded.clear();
     state.checkedClues.clear();
@@ -149,7 +228,18 @@
     resetTimer();
     setMenuOpen(false);
     state.userDraggedSplit = false;
+    updateChallengeBanner();
 
+    if (!challengeInfo && window.history && window.history.replaceState) {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.search = '';
+      cleanUrl.searchParams.set('seed', state.game.seed);
+      cleanUrl.searchParams.set('d', state.difficulty);
+      window.history.replaceState(null, '', cleanUrl.toString());
+    }
+
+    els.gameSeedLabel.textContent = `#${state.game.seed}`;
+    els.startSeedLabel.textContent = `#${state.game.seed}`;
     els.splitContainer.classList.add('locked');
     els.startOverlay.classList.remove('hidden');
     els.feedbackBanner.className = 'feedback-banner hidden';
@@ -348,10 +438,21 @@
       els.streakCount.textContent = String(state.streak);
       els.feedbackBanner.className = 'feedback-banner success';
       const elapsedStr = formatTime(state.elapsedSeconds);
+      let duelText = '';
+      if (state.challenge && state.challenge.refTime !== null) {
+        const diff = state.elapsedSeconds - state.challenge.refTime;
+        if (diff < 0) duelText = ` · ¡Superaste el reto por ${Math.abs(diff)}s!`;
+        else if (diff === 0) duelText = ' · ¡Empate exacto en tiempo!';
+        else duelText = ` · El reto era ${formatTime(state.challenge.refTime)}`;
+      }
       els.feedbackBanner.innerHTML = `
-        <span>¡Correcto! ${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'} · Tiempo: ${elapsedStr}</span>
-        <button id="btn-play-again" class="btn-pill-primary" type="button">Jugar otra</button>
+        <span>¡Correcto! ${state.attempts.length} ${state.attempts.length === 1 ? 'jugada' : 'jugadas'} · ${elapsedStr}${duelText}</span>
+        <div class="victory-actions">
+          <button id="btn-share-win" class="btn-soft" type="button">Compartir reto</button>
+          <button id="btn-play-again" class="btn-pill-primary" type="button">Jugar otra</button>
+        </div>
       `;
+      document.getElementById('btn-share-win').addEventListener('click', openShareModal);
       document.getElementById('btn-play-again').addEventListener('click', () => {
         prepareNewGame();
         beginGame();
@@ -439,6 +540,8 @@
 
   // Event listeners
   els.btnStartGame.addEventListener('click', beginGame);
+  els.btnReseed.addEventListener('click', () => prepareNewGame());
+  els.btnStartShare.addEventListener('click', openShareModal);
 
   document.querySelectorAll('.diff-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -453,7 +556,8 @@
     prepareNewGame();
   });
 
-  els.btnNewGame.addEventListener('click', prepareNewGame);
+  els.btnShareGame.addEventListener('click', openShareModal);
+  els.btnNewGame.addEventListener('click', () => prepareNewGame());
   els.btnSubmit.addEventListener('click', submitGuess);
   els.btnExtraHint.addEventListener('click', giveExtraHint);
 
@@ -491,6 +595,14 @@
     });
   });
 
+  const closeShare = () => els.shareModal.classList.add('hidden');
+  els.btnCloseShare.addEventListener('click', closeShare);
+  els.shareModal.addEventListener('click', (e) => {
+    if (e.target === els.shareModal) closeShare();
+  });
+  els.btnCopyLink.addEventListener('click', copyShareLink);
+  els.btnNativeShare.addEventListener('click', nativeShareLink);
+
   const closeHelp = () => els.helpModal.classList.add('hidden');
   els.btnHelp.addEventListener('click', () => {
     setMenuOpen(false);
@@ -509,7 +621,26 @@
     if (!state.userDraggedSplit) applySplitPct(computeInitialCluesPct());
   });
 
+  function initFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const seedParam = params.get('seed');
+    const diffParam = params.get('d');
+    const validDiff = ['facil', 'normal', 'dificil'].includes(diffParam) ? diffParam : 'normal';
+    syncDifficultyUI(validDiff);
+
+    if (seedParam && seedParam.trim().length > 0) {
+      const refT = params.has('t') ? Number(params.get('t')) : null;
+      const refA = params.has('a') ? Number(params.get('a')) : null;
+      const challenge = {
+        refTime: Number.isFinite(refT) ? refT : null,
+        refAttempts: Number.isFinite(refA) ? refA : null
+      };
+      prepareNewGame(seedParam.trim().toUpperCase(), challenge);
+    } else {
+      prepareNewGame();
+    }
+  }
+
   initSplitResizer();
-  syncDifficultyUI('normal');
-  prepareNewGame();
+  initFromUrl();
 })();
