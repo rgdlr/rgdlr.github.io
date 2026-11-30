@@ -669,9 +669,7 @@
     let safety = 0;
     while (remaining.length > 1 && safety < 25) {
       safety++;
-      let bestClue = null;
-      let bestScore = -Infinity;
-      let bestNext = null;
+      const scored = [];
 
       for (const clue of pool) {
         if (chosen.some((c) => c.id === clue.id)) continue;
@@ -682,41 +680,44 @@
         if (eliminated === 0) continue;
 
         const infoRatio = eliminated / remaining.length;
-        let score = infoRatio * 10;
+        let score = infoRatio * 4.5;
 
         if (!usedCategories.has(clue.category)) score += 3.5;
-        if (clue.priority) score += 2.0;
+        if (clue.priority) score += 1.4;
+
+        const isDirectValue =
+          clue.id === 'sum_exact' || clue.id === 'min_exact' || clue.id === 'max_exact';
+        if (difficulty !== 'facil' && isDirectValue && chosen.length < 2) {
+          score -= 2.2;
+        }
 
         if (difficulty === 'dificil') {
           score += clue.difficultyWeight * 1.4;
           if (next.length === 1 && chosen.length < 4) score -= 2.5;
-        } else if (difficulty === 'facil') {
-          if (clue.id === 'min_exact' || clue.id === 'max_exact' || clue.id === 'sum_exact') {
-            score += 1.5;
-          }
+        } else if (difficulty === 'facil' && isDirectValue) {
+          score += 1.5;
         }
 
-        score += rng() * 0.8;
-
-        if (score > bestScore) {
-          bestScore = score;
-          bestClue = clue;
-          bestNext = next;
-        }
+        score += rng() * 3.2;
+        scored.push({ clue, next, score });
       }
 
-      if (!bestClue) {
+      let picked = null;
+      if (scored.length > 0) {
+        scored.sort((a, b) => b.score - a.score);
+        const topK = Math.min(3, scored.length);
+        picked = scored[Math.floor(rng() * topK)];
+      } else {
         const fb = pool.find(
           (c) => !chosen.some((ch) => ch.id === c.id) && remaining.filter(c.test).length < remaining.length
         );
         if (!fb) break;
-        bestClue = fb;
-        bestNext = remaining.filter(fb.test);
+        picked = { clue: fb, next: remaining.filter(fb.test) };
       }
 
-      chosen.push(bestClue);
-      usedCategories.add(bestClue.category);
-      remaining = bestNext;
+      chosen.push(picked.clue);
+      usedCategories.add(picked.clue.category);
+      remaining = picked.next;
     }
 
     // Poda de redundancia
