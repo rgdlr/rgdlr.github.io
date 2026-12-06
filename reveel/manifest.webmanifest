@@ -1,0 +1,16 @@
+{
+  "name": "Reveel",
+  "short_name": "Reveel",
+  "description": "Rasca el fotograma en 3D y adivina la película.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

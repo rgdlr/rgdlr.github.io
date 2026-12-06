@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario</title>
+    <style>
+        :root {
+            --color: #111;
+            --background-color: #eee;
+        }
+
+        body {
+            color: var(--color);
+            background-color: var(--background-color);
+            font-family: system-ui;
+            overflow: hidden;
+        }
+
+        *, *::after, *::before {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        svg {
+            stroke: var(--color);
+        }
+
+        .alert {
+            background-color: #f0bc10;
+            color: #111;
+            font-size: small;
+            padding-block: 1rem;
+        }
+
+        .alert__text {
+            margin-inline: auto;
+            max-width: 50rem;
+            padding-inline: 1rem;
+        }
+
+        .calendar {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            margin-inline: auto;
+            max-width: 50rem;
+            min-width: fit-content;
+            overflow-x: hidden;
+            padding-inline: 0.5rem;
+        }
+
+        .calendar__next-office-day,
+        .calendar__total-office-days,
+        .calendar__extra-office-days,
+        .calendar__legend {
+            background-color: #5552;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: space-between;
+            padding: 0.5rem 0.7rem;
+        }
+
+        .calendar__title {
+            font-weight: bold;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .calendar__select {
+            all: unset;
+            background-color: #5552;
+            box-sizing: border-box;
+            padding: 0.7rem;
+            text-align: center;
+            width: 100%;
+            transition: background-color 250ms ease;
+        }
+
+        .calendar__select:hover {
+            background-color: #5555;
+        }
+
+        .calendar__select > * {
+            all: unset;
+            background-color: #eee;
+        }
+
+        /* .calendar__extra-office-days, */
+        .calendar__next-office-day {
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar__dot-line {
+            border-bottom: 0.1rem dotted var(--color);
+            flex-grow: 1;
+            margin-bottom: 0.25rem;
+            opacity: 0.25;
+        }
+
+        .calendar__months {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 0.5rem;
+            user-select: none;
+            width: 100%;
+        }
+
+        .calendar__month {
+            background-color: #5552;
+            font-weight: bold;
+            grid-column: span 7;
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .calendar__weekday {
+            background-color: #5551;
+            font-weight: bold;
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .calendar__day {
+            min-height: 36px;
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .calendar__day--office,
+        .calendar__day--non-working,
+        .calendar__day--today {
+            position: relative;
+        }
+
+        .calendar__day--office,
+        .calendar__legend-color--office {
+            background-color: #ee5959;
+        }
+
+        .calendar__day--non-working,
+        .calendar__legend-color--non-working {
+            background-color: #46a728;
+        }
+
+        .calendar__day--today,
+        .calendar__legend-color--today {
+            background-color: #4646da;
+        }
+
+        .calendar__day--office.calendar__day--non-working,
+        .calendar__day--office.calendar__day--non-working::after {
+            background: linear-gradient(to right, #ee5959, #46a728);
+        }
+
+        .calendar__day--office.calendar__day--today,
+        .calendar__day--office.calendar__day--today::after {
+            background: linear-gradient(to right, #ee5959, #4646da);
+        }
+
+        .calendar__day--non-working.calendar__day--today,
+        .calendar__day--non-working.calendar__day--today::after {
+            background: linear-gradient(to right, #46a728, #4646da);
+        }
+
+        .calendar__day.calendar__day--office.calendar__day--non-working.calendar__day--today,
+        .calendar__day.calendar__day--office.calendar__day--non-working.calendar__day--today::after {
+            background: linear-gradient(to right, #ee5959, #46a728, #4646da);
+        }
+
+        .calendar__day--office::after,
+        .calendar__day--non-working::after,
+        .calendar__day--today::after {
+            align-items: center;
+            background-color: inherit;
+            display: flex;
+            font-size: 0.7rem;
+            inset: 0;
+            justify-content: center;
+            opacity: 0;
+            padding: 0.5rem;
+            position: absolute;
+            scale: 0 1;
+            transition: opacity 250ms ease, translate 250ms ease, scale 250ms ease;
+            translate: 0;
+        }
+
+        .calendar__day--office::after {
+            content: "Oficina";
+        }
+
+        .calendar__day--non-working::after {
+            content: attr(title);
+            inset: 0 -100%;
+            z-index: 1;
+        }
+
+        .calendar__day--today::after {
+            content: "Hoy";
+        }
+
+        .calendar__day--office:focus::after,
+        .calendar__day--office:hover::after,
+        .calendar__day--non-working:focus::after,
+        .calendar__day--non-working:hover::after,
+        .calendar__day--today:focus::after,
+        .calendar__day--today:hover::after {
+            opacity: 1;
+            scale: 1 1;
+            visibility: visible;
+        }
+
+        .calendar__day--non-working.calendar__day--lun:focus::after,
+        .calendar__day--non-working.calendar__day--lun:hover::after {
+            translate: 33.33%;
+        }
+
+        .calendar__day--non-working.calendar__day--dom:focus::after,
+        .calendar__day--non-working.calendar__day--dom:hover::after {
+            translate: -33.33%;
+        }
+
+        .calendar__day--sáb:not(.calendar__day--non-working):not(.calendar__day--today),
+        .calendar__day--dom:not(.calendar__day--non-working):not(.calendar__day--today) {
+            color: #46a72880;
+        }
+
+        .calendar__legend {
+            gap: 1rem;
+            justify-content: right;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar__legend-item {
+            align-items: center;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar__legend-color {
+            height: 0.75rem;
+            width: 0.75rem;
+        }
+
+        .calendar__nav {
+            align-items: center;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: space-between;
+        }
+
+        .calendar__buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar__button {
+            align-items: center;
+            aspect-ratio: 1;
+            background-color: #5552;
+            border: none;
+            color: inherit;
+            display: flex;
+            justify-content: center;
+            min-height: 2.5rem;
+        }
+
+        .calendar__button:focus,
+        .calendar__button:hover {
+            background-color: #5551;
+        }
+
+        .calendar__button--today {
+            flex-grow: 1;
+            font-weight: bold;
+            height: 0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color: #eee;
+                --background-color: #111;
+            }
+            .calendar__day--office,
+            .calendar__legend-color--office {
+                background-color: #da4f4f;
+            }
+            .calendar__day--non-working,
+            .calendar__legend-color--non-working {
+                background-color: #359119;
+            }
+            .calendar__day--today,
+            .calendar__legend-color--today {
+                background-color: #4646da;
+            }
+            .calendar__select > * {
+                background-color: #111;
+            }
+        }
+
+        .animate-prev-in {
+            animation: animatePrevIn 225ms forwards;
+        }
+
+        @keyframes animatePrevIn {
+            from {
+                opacity: 0.25;
+                translate: -50%;
+            }
+            to {
+                opacity: 1;
+                translate: 0;
+            }
+        }
+
+        .animate-prev-out {
+            animation: animatePrevOut 25ms forwards;
+        }
+
+        @keyframes animatePrevOut {
+            from {
+                opacity: 1;
+                translate: 0;
+            }
+            to {
+                opacity: 0.25;
+                translate: 50%;
+            }
+        }
+
+        .animate-next-in {
+            animation: animateNextIn 225ms forwards;
+        }
+
+        @keyframes animateNextIn {
+            from {
+                opacity: 0.25;
+                translate: 50%;
+            }
+            to {
+                opacity: 1;
+                translate: 0;
+            }
+        }
+
+        .animate-next-out {
+            animation: animateNextOut 25ms forwards;
+        }
+
+        @keyframes animateNextOut {
+            from {
+                opacity: 1;
+                translate: 0;
+            }
+            to {
+                opacity: 0.25;
+                translate: -50%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="alert">
+        <p class="alert__text">
+            <svg fill="currentColor" viewBox="0 0 478.125 478.125" width="10"><g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g> <g> <g> <g> <circle cx="239.904" cy="314.721" r="35.878"></circle> <path d="M256.657,127.525h-31.9c-10.557,0-19.125,8.645-19.125,19.125v101.975c0,10.48,8.645,19.125,19.125,19.125h31.9 c10.48,0,19.125-8.645,19.125-19.125V146.65C275.782,136.17,267.138,127.525,256.657,127.525z"></path> <path d="M239.062,0C106.947,0,0,106.947,0,239.062s106.947,239.062,239.062,239.062c132.115,0,239.062-106.947,239.062-239.062 S371.178,0,239.062,0z M239.292,409.734c-94.171,0-170.595-76.348-170.595-170.596c0-94.248,76.347-170.595,170.595-170.595 s170.595,76.347,170.595,170.595C409.887,333.387,333.464,409.734,239.292,409.734z"></path> </g> </g> </g> </g></svg>
+            <strong>AVISO</strong> Actualmente, el calendario no se encuentra en mantenimiento debido a diferencias en criterios empresariales. Rogamos disculpen los posibles inconvenientes y agradecemos su comprensión.
+        </p>
+    </div>
+    <div class="calendar">
+        <div class="calendar__title">
+            <select name="" class="calendar__select">
+                <option value="hazte-pull" class="calendar__option">HaztePull</option>
+                <option value="kaizen" class="calendar__option">Kaizen</option>
+                <option value="oh-my-code" class="calendar__option">OhMyCode</option>
+            </select>
+        </div>
+        <div class="calendar__next-office-day">
+            <span>Día siguiente</span>
+            <span class="calendar__dot-line"></span>
+            <strong class="calendar__next-office-day-date"></strong>
+        </div>
+        <div class="calendar__total-office-days hidden">
+            <span>Días totales</span>
+            <span class="calendar__dot-line"></span>
+            <strong class="calendar__total-office-days-number"></strong>
+        </div>
+        <div class="calendar__extra-office-days hidden">
+            <span>Días extra</span>
+            <span class="calendar__dot-line"></span>
+            <strong class="calendar__extra-office-days-number">...</strong>
+        </div>
+        <div class="calendar__months"></div>
+        <ul class="calendar__legend">
+            <li class="calendar__legend-item">
+                <div class="calendar__legend-color calendar__legend-color--today"></div> Hoy
+            </li>
+            <li class="calendar__legend-item">
+                <div class="calendar__legend-color calendar__legend-color--office"></div> Oficina
+            </li>
+            <li class="calendar__legend-item">
+                <div class="calendar__legend-color calendar__legend-color--non-working"></div> No laboral
+            </li>
+        </ul>
+        <nav class="calendar__nav">
+            <div class="calendar__buttons">
+                <button class="calendar__button calendar__button--prev-year">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-left"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+                </button>
+                <button class="calendar__button calendar__button--prev-month">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+            </div>
+            <button class="calendar__button calendar__button--today">Hoy</button>
+            <div class="calendar__buttons">
+                <button class="calendar__button calendar__button--next-month">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="calendar__button calendar__button--next-year">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-right"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+    <script>
+        const teamPatterns = {
+            "hazte-pull": [[0,0,0,1,0,0,0], [0,0,0,1,1,0,0], [0,0,0,1,1,0,0]],
+            "kaizen": [[0,1,0,0,1,0,0], [1,1,0,0,0,0,0], [0,1,0,0,0,0,0]],
+            "oh-my-code": [[1,0,1,0,0,0,0], [1,0,1,0,0,0,0], [0,0,1,0,0,0,0]]
+        };
+
+        const calendarSelectTeam = document.querySelector(".calendar__select");
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        const months = [
+            { name: 'Enero', days: 31 },
+            { name: 'Febrero', days: 28 },
+            { name: 'Marzo', days: 31 },
+            { name: 'Abril', days: 30 },
+            { name: 'Mayo', days: 31 },
+            { name: 'Junio', days: 30 },
+            { name: 'Julio', days: 31 },
+            { name: 'Agosto', days: 31 },
+            { name: 'Septiembre', days: 30 },
+            { name: 'Octubre', days: 31 },
+            { name: 'Noviembre', days: 30 },
+            { name: 'Diciembre', days: 31 }
+        ];
+
+        function getTeamPattern() {
+            const teamSearchParams = new URLSearchParams(location.search).get("team");
+            if (teamSearchParams) {
+                calendarSelectTeam.value = teamSearchParams;
+            }
+            return teamPatterns[calendarSelectTeam.value];
+        }
+
+        function formatNumberDigits(number, digits = 2) {
+            return number.toString().padStart(digits, '0');
+        }
+
+        function getWeekNumber(date) {
+            date = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+            const weekNumber = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+            return weekNumber;
+        }
+
+        function getOfficeDays(weekNumber, year, pattern) {
+            const weekBase = 1;
+            const yearBase = 2025;
+
+            if (year < yearBase || (year === yearBase && weekNumber < weekBase)) {
+                return [];
+            }
+
+            let weeksFromBase;
+            if (year > yearBase || (year === yearBase && weekNumber >= weekBase)) {
+                weeksFromBase = (year - yearBase) * 52 + (weekNumber - weekBase);
+            } else {
+                weeksFromBase = (year - yearBase) * 52 + (weekNumber - weekBase);
+                if (weeksFromBase < 0) {
+                    weeksFromBase = (year - yearBase) * 52 + (weekNumber - weekBase);
+                }
+            }
+
+            const patternWeekIndex = ((weeksFromBase % pattern.length) + pattern.length) % pattern.length;
+            const weekPattern = pattern[patternWeekIndex];
+
+            const officeDays = [];
+            const daysOfWeek = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+            
+            weekPattern.forEach((isOfficeDay, index) => {
+                if (isOfficeDay === 1) {
+                    officeDays.push(daysOfWeek[index]);
+                }
+            });
+
+            return officeDays;
+        }
+
+        async function getNonWorkingDays({ countryIsoCode = "ES", languageIsoCode = "ES", validFrom = `${new Date().getFullYear()}-01-01`, validTo = `${new Date().getFullYear()}-12-31`, subdivisionCode = "ES-MD" }) {
+            const api = new URL("https://openholidaysapi.org/PublicHolidays");
+            api.searchParams.append("countryIsoCode", countryIsoCode);
+            api.searchParams.append("languageIsoCode", languageIsoCode);
+            api.searchParams.append("validFrom", validFrom);
+            api.searchParams.append("validTo", validTo);
+            api.searchParams.append("subdivisionCode", subdivisionCode);
+
+            const response = await fetch(api, { method: 'GET', cache: 'force-cache' });
+            const data = response.json();
+            return data;
+        }
+
+        function renderCalendar() {
+            const calendarElement = document.querySelector('.calendar__months');
+            calendarElement.innerHTML = '';
+
+            const month = months[currentMonth];
+            const monthYearLabel = document.createElement('div');
+            monthYearLabel.className = 'calendar__month';
+            monthYearLabel.innerText = `${month.name} ${currentYear}`;
+            calendarElement.appendChild(monthYearLabel);
+
+            const dayHeaders = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+            dayHeaders.forEach(header => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar__weekday';
+                dayHeader.innerText = header;
+                calendarElement.appendChild(dayHeader);
+            });
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = month.days;
+
+            const startDay = (firstDay === 0 ? 6 : firstDay - 1);
+            const days = Array(startDay).fill(null);
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                days.push(day);
+            }
+
+            const totalDays = days.length;
+            const daysNeeded = 42 - totalDays;
+
+            for (let i = 0; i < daysNeeded; i++) {
+                days.push(null);
+            }
+
+            const today = new Date();
+            const todayDay = today.getDate();
+            const todayMonth = today.getMonth();
+            const todayYear = today.getFullYear();
+            const teamPattern = getTeamPattern();
+
+            days.forEach((day, i) => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar__day';
+                dayElement.classList.add(`calendar__day--${dayHeaders[i % 7].toLocaleLowerCase()}`);
+
+                if (day) {
+                    dayElement.innerText = day;
+                    dayElement.classList.add(`calendar__day--${formatNumberDigits(day)}`);
+                    const date = new Date(currentYear, currentMonth, day);
+                    const weekNumber = getWeekNumber(date);
+                    const officeDays = getOfficeDays(weekNumber, currentYear, teamPattern);
+                    const dayOfWeek = date.toLocaleDateString('es-ES', { weekday: 'long' });
+                    if (officeDays.includes(dayOfWeek)) {
+                        dayElement.classList.add('calendar__day--office');
+                        dayElement.setAttribute('tabindex', '0');
+                    }
+                    if (day === todayDay && currentMonth === todayMonth && currentYear === todayYear) {
+                        dayElement.classList.add('calendar__day--today');
+                        dayElement.setAttribute('tabindex', '0');
+                    }
+                }
+                calendarElement.appendChild(dayElement);
+            });
+
+            getNonWorkingDays({
+                validFrom: `${currentYear}-${formatNumberDigits(currentMonth + 1)}-01`,
+                validTo: `${currentYear}-${formatNumberDigits(currentMonth + 1)}-${months[currentMonth].days}`,
+            }).then((data) => {
+                data.forEach(({ startDate, endDate, name }) => {
+                    const DATE_DAY = 2;
+                    const startDay = startDate.split("-")[DATE_DAY];
+                    const endDay = endDate.split("-")[DATE_DAY];
+                    for (let day = startDay; Number(day) <= Number(endDay); day++) {
+                        const dayElement = document.querySelector(`.calendar__day--${day}`);
+                        dayElement?.classList?.add?.('calendar__day--non-working');
+                        dayElement.setAttribute('tabindex', '0');   
+                        dayElement?.setAttribute("title", name[0].text);
+                    }
+                });
+            });
+        }
+
+        function getNextOfficeDay(date = new Date()) {
+            const teamPattern = getTeamPattern();
+            const weekNumber = getWeekNumber(date);
+            const officeDays = getOfficeDays(weekNumber, date.getFullYear(), teamPattern);
+            const dayOfWeek = date.toLocaleDateString('es-ES', { weekday: 'long' });
+            if (officeDays.includes(dayOfWeek)) {
+                return date;
+            }
+            date.setDate(date.getDate() + 1);
+            return getNextOfficeDay(date);
+        }
+
+        function renderNextOfficeDay() {
+            const nextOfficeDayElement = document.querySelector('.calendar__next-office-day-date');
+            const nextOfficeDay = getNextOfficeDay();
+            nextOfficeDayElement.innerText = nextOfficeDay.toLocaleDateString('es-ES', { weekday: 'long', day: '2-digit', month: '2-digit' }).replace(',', '');
+        }
+
+        function renderTotalOfficeDays() {
+            const teamPattern = getTeamPattern();
+            const totalOfficeDaysElement = document.querySelector('.calendar__total-office-days-number');
+            const today = new Date();
+            let totalOfficeDays = 0;
+            let currentDate = new Date(2024, 8, 1);
+            while (currentDate <= today) {
+                const weekNumber = getWeekNumber(currentDate);
+                const year = currentDate.getFullYear();
+                const officeDays = getOfficeDays(weekNumber, year, teamPattern);
+                const dayOfWeek = currentDate.toLocaleDateString('es-ES', { weekday: 'long' });
+                if (officeDays.includes(dayOfWeek)) {
+                    totalOfficeDays++;
+                }
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            totalOfficeDaysElement.innerText = totalOfficeDays;
+        }
+
+        function animateCalendar(navigation, callback) {
+            const calendarElement = document.querySelector('.calendar__months');
+            if (navigation === "prev") {
+                calendarElement.classList.add('animate-prev-out');
+                calendarElement.addEventListener('animationend', function handleAnimationEnd() {
+                    calendarElement.classList.remove('animate-prev-out');
+                    callback();
+                    calendarElement.classList.add('animate-prev-in');
+                    calendarElement.addEventListener('animationend', function handleAnimateInEnd() {
+                        calendarElement.classList.remove('animate-prev-in');
+                        calendarElement.removeEventListener('animationend', handleAnimateInEnd);
+                    });
+                    calendarElement.removeEventListener('animationend', handleAnimationEnd);
+                });
+            }
+            if (navigation === "next") {
+                calendarElement.classList.add('animate-next-out');
+                calendarElement.addEventListener('animationend', function handleAnimationEnd() {
+                    calendarElement.classList.remove('animate-next-out');
+                    callback();
+                    calendarElement.classList.add('animate-next-in');
+                    calendarElement.addEventListener('animationend', function handleAnimateInEnd() {
+                        calendarElement.classList.remove('animate-next-in');
+                        calendarElement.removeEventListener('animationend', handleAnimateInEnd);
+                    });
+                    calendarElement.removeEventListener('animationend', handleAnimationEnd);
+                });
+            }
+        }
+
+        function goToCurrentMonth() {
+            const month = new Date().getMonth();
+            const year = new Date().getFullYear();
+            const isPrev = new Date(year, month) < new Date(currentYear, currentMonth);
+            if (month !== currentMonth || year !== currentYear) {
+                animateCalendar(isPrev ? "prev" : "next", () => {
+                    currentMonth = month;
+                    currentYear = year;
+                    renderCalendar();
+                });
+            } else {
+                document.querySelector('.calendar__day--today').focus();
+            }
+        }
+
+        function prevYear() {
+            animateCalendar("prev", () => {
+                currentYear--;
+                renderCalendar();
+            });
+        }
+
+        function prevMonth() {
+            animateCalendar("prev", () => {
+                if (currentMonth > 0) {
+                    currentMonth--;
+                } else {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar();
+            });
+        }
+
+        function nextMonth() {
+            animateCalendar("next", () => {
+                if (currentMonth < 11) {
+                    currentMonth++;
+                } else {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar();
+            });
+        }
+
+        function nextYear() {
+            animateCalendar("next", () => {
+                currentYear++;
+                renderCalendar();
+            });
+        }
+
+        function addButtonNavigationEventListeners () {
+            const prevYearElement = document.querySelector('.calendar__button--prev-year');
+            const prevMonthElement = document.querySelector('.calendar__button--prev-month');
+            const nextMonthElement = document.querySelector('.calendar__button--next-month');
+            const nextYearElement = document.querySelector('.calendar__button--next-year');
+            const todayElement = document.querySelector('.calendar__button--today');
+
+            function navigateListener(navigation, time) {
+                const navigateYear = navigation === "prev" ? prevYear : nextYear;
+                const navigateMonth = navigation === "prev" ? prevMonth : nextMonth;
+                const navigate = time === "year" ? navigateYear : navigateMonth;
+                return ["click", navigate];
+            }
+
+            prevYearElement.addEventListener(...navigateListener("prev", "year"));
+            nextMonthElement.addEventListener(...navigateListener("next", "month"));
+            prevMonthElement.addEventListener(...navigateListener("prev", "month"));
+            nextYearElement.addEventListener(...navigateListener("next", "year"));
+            todayElement.addEventListener("click", goToCurrentMonth);
+
+            const removeZoomOnDblClickListener = ["dblclick", function removeZoomOnDblClick (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }];
+
+            prevYearElement.addEventListener(...removeZoomOnDblClickListener);
+            prevMonthElement.addEventListener(...removeZoomOnDblClickListener);
+            nextMonthElement.addEventListener(...removeZoomOnDblClickListener);
+            nextYearElement.addEventListener(...removeZoomOnDblClickListener);
+        }
+
+        function addSwipeNavigationEventListeners() {
+            const calendarElement = document.querySelector('.calendar__months');
+
+            let startX = 0;
+            let endX = 0;
+            let isMouseDown = false;
+
+            function handleGesture() {
+                if (endX < startX - 50) {
+                    nextMonth();
+                }
+
+                if (endX > startX + 50) {
+                    prevMonth();
+                }
+            }
+
+            calendarElement.addEventListener('touchstart', (event) => {
+                startX = event.changedTouches[0].screenX;
+            });
+
+            calendarElement.addEventListener('touchend', (event) => {
+                endX = event.changedTouches[0].screenX;
+                handleGesture();
+            });
+
+            calendarElement.addEventListener('mousedown', (event) => {
+                startX = event.screenX;
+                isMouseDown = true;
+            });
+
+            calendarElement.addEventListener('mousemove', (event) => {
+                if (isMouseDown) {
+                    endX = event.screenX;
+                }
+            });
+
+            calendarElement.addEventListener('mouseup', (event) => {
+                if (isMouseDown) {
+                    endX = event.screenX;
+                    handleGesture();
+                    isMouseDown = false;
+                }
+            });
+
+            calendarElement.addEventListener('mouseleave', () => {
+                isMouseDown = false;
+            });
+        }
+
+        renderCalendar();
+        renderNextOfficeDay();
+        renderTotalOfficeDays();
+
+        addButtonNavigationEventListeners();
+        addSwipeNavigationEventListeners();
+
+        calendarSelectTeam.addEventListener("change", (event) => {
+            const teamUrl = new URLSearchParams(location.search);
+            teamUrl.set("team", event.target.value);
+            history.replaceState(null, null, `?${teamUrl.toString()}`);
+            renderCalendar();
+            renderNextOfficeDay();
+            renderTotalOfficeDays();
+        });
+    </script>
+</body>
+
+</html>

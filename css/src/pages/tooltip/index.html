@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tooltip</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="../../js/index.js" defer></script>
+  </head>
+  <body>
+    <template data-import="/css/src/components/header.html"></template>
+    <main class="main">
+      <h1 class="main-title">Tooltip</h1>
+      <div class="main-content">
+        <section class="tooltips">
+          <span class="tooltip tooltip--top" tabindex="0">
+            <div class="tooltip-content">tooltip</div>
+            <span>top</span>
+          </span>
+          <span class="tooltip tooltip--right" tabindex="0">
+            <div class="tooltip-content">tooltip</div>
+            <span>right</span>
+          </span>
+          <span class="tooltip tooltip--bottom" tabindex="0">
+            <div class="tooltip-content">tooltip</div>
+            <span>bottom</span>
+          </span>
+          <span class="tooltip tooltip--left" tabindex="0">
+            <div class="tooltip-content">tooltip</div>
+            <span>left</span>
+          </span>
+          <hr>
+          <a class="tooltip tooltip--top" href="mailto:rodrigrtic@gmail.com" target="_blank">
+            <div class="tooltip-content">Email</div>
+            <span>@</span>
+          </a>
+          <a
+            class="tooltip tooltip--bottom"
+            href="https://www.linkedin.com/in/rgdlr"
+            target="_blank"
+          >
+            <div class="tooltip-content">Linkedin</div>
+            <span>in</span>
+          </a>
+        </section>
+      </div>
+    </main>
+    <template data-import="/css/src/components/footer.html"></template>
+  </body>
+</html>
