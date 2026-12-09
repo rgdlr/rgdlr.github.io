@@ -38,9 +38,15 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <style>html,body{color:#1d1d1f;background:#fff;height:100%;margin:0;overflow:hidden}@media (prefers-color-scheme:dark){html,body{color:#f5f5f7;background:#000}}[hidden]{display:none!important}</style>
-    <script type="module" crossorigin src="./assets/index-q2f8wpHf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D4FSyN7p.css">
+    <style>html,body{color:#1d1d1f;background:#fff;height:100%;margin:0;overflow:hidden}@media (prefers-color-scheme:dark){html:not([data-theme=light]),html:not([data-theme=light]) body{color:#f5f5f7;background:#000}}html[data-theme=dark],html[data-theme=dark] body{color:#f5f5f7;background:#000}[hidden]{display:none!important}</style>
+    <script>
+      try {
+        var t = localStorage.getItem('2048_3d_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-CNdFz7Km.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-rFDrCqPS.css">
   </head>
   <body>
     <div class="app-shell">
@@ -126,18 +132,7 @@
         </div>
 
         <div class="menu-section">
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="language">Idioma</span>
-            <div class="mode-switch" id="lang-switch" role="tablist" aria-label="Idioma de la interfaz">
-              <button type="button" class="mode-option is-active" data-lang="es" role="tab" aria-selected="true">
-                ES
-              </button>
-              <button type="button" class="mode-option" data-lang="en" role="tab" aria-selected="false">
-                EN
-              </button>
-            </div>
-          </div>
-
+          <span class="menu-group-title" data-i18n="groupGame">Juego</span>
           <div class="menu-row">
             <span class="menu-label" data-i18n="board">Tablero</span>
             <div class="mode-switch" id="board-switch" role="tablist" aria-label="Tipo de tablero">
@@ -161,25 +156,9 @@
               </button>
             </div>
           </div>
-
-          <div class="menu-row">
-            <span class="menu-label" data-i18n="sound">Sonido</span>
-            <button
-              type="button"
-              class="ios-switch is-on"
-              id="sound-switch"
-              role="switch"
-              aria-checked="true"
-              aria-label="Alternar sonido"
-            >
-              <span class="ios-switch-thumb"></span>
-            </button>
-          </div>
         </div>
 
-        <div class="menu-divider"></div>
-
-        <div class="modal-body" id="menu-rules">
+        <div class="modal-body menu-rules-inline" id="menu-rules">
           <div class="rule-item" data-board-rule="flat">
             <span class="rule-badge rule-classic">2048</span>
             <div>
@@ -214,6 +193,52 @@
               <strong data-i18n="ruleMultTitle">Multiplicadores y combos</strong>
               <p data-i18n="ruleMultDesc">Choca contra ×2 para duplicar una ficha y encadena fusiones para sumar combo.</p>
             </div>
+          </div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-section">
+          <span class="menu-group-title" data-i18n="groupPreferences">Preferencias</span>
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="language">Idioma</span>
+            <div class="mode-switch" id="lang-switch" role="tablist" aria-label="Idioma de la interfaz">
+              <button type="button" class="mode-option is-active" data-lang="es" role="tab" aria-selected="true">
+                ES
+              </button>
+              <button type="button" class="mode-option" data-lang="en" role="tab" aria-selected="false">
+                EN
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="theme">Tema</span>
+            <div class="mode-switch" id="theme-switch" role="tablist" aria-label="Tema de la interfaz">
+              <button type="button" class="mode-option is-active" data-theme="auto" data-i18n="themeAuto" role="tab" aria-selected="true">
+                Auto
+              </button>
+              <button type="button" class="mode-option" data-theme="light" data-i18n="themeLight" role="tab" aria-selected="false">
+                Claro
+              </button>
+              <button type="button" class="mode-option" data-theme="dark" data-i18n="themeDark" role="tab" aria-selected="false">
+                Oscuro
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="sound">Sonido</span>
+            <button
+              type="button"
+              class="ios-switch is-on"
+              id="sound-switch"
+              role="switch"
+              aria-checked="true"
+              aria-label="Alternar sonido"
+            >
+              <span class="ios-switch-thumb"></span>
+            </button>
           </div>
         </div>
       </div>
