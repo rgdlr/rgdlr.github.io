@@ -39,8 +39,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <style>html,body{color:#1d1d1f;background:#fff;height:100%;margin:0;overflow:hidden}@media (prefers-color-scheme:dark){html,body{color:#f5f5f7;background:#000}}[hidden]{display:none!important}</style>
-    <script type="module" crossorigin src="./assets/index-Beww0OqP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DBDRcur1.css">
+    <script type="module" crossorigin src="./assets/index-q2f8wpHf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D4FSyN7p.css">
   </head>
   <body>
     <div class="app-shell">
@@ -56,6 +56,7 @@
               type="button"
               class="primary-pill-btn"
               id="restart-btn"
+              data-i18n="newGame"
             >
               Nuevo
             </button>
@@ -79,12 +80,12 @@
       <main class="stage-area">
         <div class="score-strip" aria-live="polite">
           <div class="score-metric">
-            <span class="stat-label">Puntos</span>
+            <span class="stat-label" data-i18n="score">Puntos</span>
             <span class="stat-value" id="score-value">0</span>
           </div>
           <span class="score-divider" aria-hidden="true"></span>
           <div class="score-metric">
-            <span class="stat-label">Récord</span>
+            <span class="stat-label" data-i18n="best">Récord</span>
             <span class="stat-value" id="best-value">0</span>
           </div>
         </div>
@@ -115,7 +116,7 @@
     <div class="modal-backdrop" id="menu-modal" hidden>
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="menu-title">
         <div class="modal-header">
-          <h2 id="menu-title">Opciones</h2>
+          <h2 id="menu-title" data-i18n="options">Opciones</h2>
           <button type="button" class="icon-btn" id="menu-close" aria-label="Cerrar">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -126,19 +127,43 @@
 
         <div class="menu-section">
           <div class="menu-row">
-            <span class="menu-label">Modo</span>
-            <div class="mode-switch" role="tablist" aria-label="Modo de juego">
-              <button type="button" class="mode-option" data-mode="classic" role="tab" aria-selected="false">
+            <span class="menu-label" data-i18n="language">Idioma</span>
+            <div class="mode-switch" id="lang-switch" role="tablist" aria-label="Idioma de la interfaz">
+              <button type="button" class="mode-option is-active" data-lang="es" role="tab" aria-selected="true">
+                ES
+              </button>
+              <button type="button" class="mode-option" data-lang="en" role="tab" aria-selected="false">
+                EN
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="board">Tablero</span>
+            <div class="mode-switch" id="board-switch" role="tablist" aria-label="Tipo de tablero">
+              <button type="button" class="mode-option is-active" data-board="flat" data-i18n="boardFlat" role="tab" aria-selected="true">
+                Plano
+              </button>
+              <button type="button" class="mode-option" data-board="cube" data-i18n="boardCube" role="tab" aria-selected="false">
+                Cubo
+              </button>
+            </div>
+          </div>
+
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="rules">Reglas</span>
+            <div class="mode-switch" id="ruleset-switch" role="tablist" aria-label="Reglas del juego">
+              <button type="button" class="mode-option" data-ruleset="classic" data-i18n="rulesClassic" role="tab" aria-selected="false">
                 Clásico
               </button>
-              <button type="button" class="mode-option is-active" data-mode="arcade" role="tab" aria-selected="true">
+              <button type="button" class="mode-option is-active" data-ruleset="arcade" data-i18n="rulesArcade" role="tab" aria-selected="true">
                 Arcade
               </button>
             </div>
           </div>
 
           <div class="menu-row">
-            <span class="menu-label">Sonido</span>
+            <span class="menu-label" data-i18n="sound">Sonido</span>
             <button
               type="button"
               class="ios-switch is-on"
@@ -154,26 +179,40 @@
 
         <div class="menu-divider"></div>
 
-        <div class="modal-body">
-          <div class="rule-item">
+        <div class="modal-body" id="menu-rules">
+          <div class="rule-item" data-board-rule="flat">
             <span class="rule-badge rule-classic">2048</span>
             <div>
-              <strong>Fusión clásica</strong>
-              <p>Desliza para mover todas las fichas. Las iguales se fusionan.</p>
+              <strong data-i18n="ruleFlatTitle">Tablero 4×4</strong>
+              <p data-i18n="ruleFlatDesc">Desliza con las flechas, WASD o el dedo para fusionar fichas iguales hasta 2048.</p>
             </div>
           </div>
-          <div class="rule-item">
+          <div class="rule-item" data-board-rule="cube" hidden>
+            <span class="rule-badge rule-cube">↻</span>
+            <div>
+              <strong data-i18n="ruleCubeTitle">Cubo de 6 caras (2×2)</strong>
+              <p data-i18n="ruleCubeDesc">Desliza sobre el cubo para cruzar aristas. Arrastra fuera, usa clic derecho o Shift + flechas para girarlo.</p>
+            </div>
+          </div>
+          <div class="rule-item" data-ruleset-rule="classic" hidden>
+            <span class="rule-badge rule-classic">2+4</span>
+            <div>
+              <strong data-i18n="ruleClassicTitle">Reglas clásicas</strong>
+              <p data-i18n="ruleClassicDesc">Solo aparecen fichas 2 y 4, sin potenciadores ni multiplicadores de puntos.</p>
+            </div>
+          </div>
+          <div class="rule-item" data-ruleset-rule="arcade">
             <span class="rule-badge rule-bomb">💣</span>
             <div>
-              <strong>Bombas de impacto</strong>
-              <p>En Arcade, choca una bomba contra cualquier ficha para destruirla.</p>
+              <strong data-i18n="ruleBombTitle">Bombas de impacto</strong>
+              <p data-i18n="ruleBombDesc">Choca una bomba contra cualquier ficha al deslizar para destruirla y liberar espacio.</p>
             </div>
           </div>
-          <div class="rule-item">
+          <div class="rule-item" data-ruleset-rule="arcade">
             <span class="rule-badge rule-mult">×2</span>
             <div>
-              <strong>Multiplicadores y combos</strong>
-              <p>Choca contra ×2 para duplicar una ficha y encadena fusiones para sumar combo.</p>
+              <strong data-i18n="ruleMultTitle">Multiplicadores y combos</strong>
+              <p data-i18n="ruleMultDesc">Choca contra ×2 para duplicar una ficha y encadena fusiones para sumar combo.</p>
             </div>
           </div>
         </div>
@@ -185,8 +224,8 @@
         <h2 id="status-title">¡Has llegado a 2048!</h2>
         <p class="status-subtitle" id="status-subtitle">Puntuación final: 0</p>
         <div class="status-actions">
-          <button type="button" class="secondary-pill-btn" id="continue-btn" hidden>Seguir jugando</button>
-          <button type="button" class="primary-pill-btn" id="status-restart-btn">Nueva partida</button>
+          <button type="button" class="secondary-pill-btn" id="continue-btn" data-i18n="continuePlaying" hidden>Seguir jugando</button>
+          <button type="button" class="primary-pill-btn" id="status-restart-btn" data-i18n="newGameLong">Nueva partida</button>
         </div>
       </div>
     </div>
