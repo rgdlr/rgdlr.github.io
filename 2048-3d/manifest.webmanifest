@@ -1,0 +1,26 @@
+{
+  "name": "2048 3D",
+  "short_name": "2048 3D",
+  "description": "El clásico 2048 en 3D con modo Clásico y modo Arcade con bombas de impacto, multiplicadores ×2 y combos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0071e3",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
