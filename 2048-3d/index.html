@@ -11,7 +11,7 @@
       name="description"
       content="Juega al clásico 2048 en 3D interactivo con modo Clásico y modo Arcade con bombas de impacto, multiplicadores ×2, combos y efectos visuales."
     />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#ebebf0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -38,15 +38,15 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <style>html,body{color:#1d1d1f;background:#fff;height:100%;margin:0;overflow:hidden}@media (prefers-color-scheme:dark){html:not([data-theme=light]),html:not([data-theme=light]) body{color:#f5f5f7;background:#000}}html[data-theme=dark],html[data-theme=dark] body{color:#f5f5f7;background:#000}[hidden]{display:none!important}</style>
+    <style>html,body{color:#1d1d1f;background:#ebebf0;height:100%;margin:0;overflow:hidden}@media (prefers-color-scheme:dark){html:not([data-theme=light]),html:not([data-theme=light]) body{color:#f5f5f7;background:#000}}html[data-theme=dark],html[data-theme=dark] body{color:#f5f5f7;background:#000}[hidden]{display:none!important}</style>
     <script>
       try {
         var t = localStorage.getItem('2048_3d_theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-CNdFz7Km.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-rFDrCqPS.css">
+    <script type="module" crossorigin src="./assets/index-Dkss-5cc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BsbfR48I.css">
   </head>
   <body>
     <div class="app-shell">
@@ -249,6 +249,7 @@
         <h2 id="status-title">¡Has llegado a 2048!</h2>
         <p class="status-subtitle" id="status-subtitle">Puntuación final: 0</p>
         <div class="status-actions">
+          <button type="button" class="secondary-pill-btn" id="view-board-btn" data-i18n="viewBoard">Ver tablero</button>
           <button type="button" class="secondary-pill-btn" id="continue-btn" data-i18n="continuePlaying" hidden>Seguir jugando</button>
           <button type="button" class="primary-pill-btn" id="status-restart-btn" data-i18n="newGameLong">Nueva partida</button>
         </div>
