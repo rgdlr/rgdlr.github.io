@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zenkit — High-craft web UI for AI coding agents</title>
+  <meta name="description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security." />
+  <link rel="canonical" href="https://rgdlr.github.io/zenkit/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="zenkit — High-craft web UI for AI coding agents" />
+  <meta property="og:description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rgdlr.github.io/zenkit/" />
+  <meta property="og:site_name" content="zenkit" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/rgdlr/zenkit/main/assets/banner.jpg" />
+  <meta property="og:image:alt" content="zenkit — Minimalist AI agent plugin for high-craft web UI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="zenkit — High-craft web UI for AI coding agents" />
+  <meta name="twitter:description" content="Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO, accessibility, Core Web Vitals, and security." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/rgdlr/zenkit/main/assets/banner.jpg" />
+  <style>
+    :root {
+      --container-sm: 720px;
+      --gutter-mobile: 16px;
+      --gutter-desktop: 24px;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --ink: #1d1d1f;
+      --ink-secondary: #6e6e73;
+      --hairline: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-ink: #ffffff;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-glass: rgba(28, 28, 30, 0.82);
+        --ink: #f5f5f7;
+        --ink-secondary: #98989d;
+        --hairline: rgba(255, 255, 255, 0.1);
+        --hairline-strong: rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      padding: 8px 14px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-sm);
+      margin-inline: auto;
+      padding-inline: var(--gutter-mobile);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: var(--gutter-desktop);
+      }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-link {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      min-height: 44px;
+      padding-inline: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-link:hover {
+      color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--surface);
+    }
+
+    .nav-menu[hidden] {
+      display: none;
+    }
+
+    .nav-menu {
+      position: fixed;
+      inset: 56px 0 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.32);
+      overscroll-behavior: contain;
+    }
+
+    .nav-menu-panel {
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px var(--gutter-mobile) 20px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav-menu-panel a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 10px;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .nav-menu-panel a:hover {
+      background: var(--surface);
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        position: absolute;
+        inset: calc(100% + 8px) var(--gutter-desktop) auto auto;
+        background: transparent;
+      }
+
+      .nav-menu-panel {
+        width: 220px;
+        padding: 6px;
+        border: 1px solid var(--hairline-strong);
+        border-radius: var(--radius-md);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+      }
+
+      .nav-menu-panel a {
+        min-height: 40px;
+        font-size: 0.875rem;
+      }
+    }
+
+    .section {
+      padding-block: 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    .hero {
+      padding-top: 72px;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 84px;
+      }
+
+      .hero {
+        padding-top: 96px;
+        padding-bottom: 88px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.125rem, 5vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: 1.375rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+
+    .lead {
+      margin: 0 0 32px;
+      font-size: 1.125rem;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .mode-button {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-button[aria-pressed="true"] {
+      background: var(--bg);
+      color: var(--ink);
+      border-color: var(--hairline);
+    }
+
+    .install-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 6px 6px 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+    }
+
+    .install-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-button {
+      min-width: 72px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s var(--ease-spring), border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-button[data-copied="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-button:active {
+      transform: scale(0.96);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.15s var(--ease-spring), opacity 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      opacity: 0.92;
+    }
+
+    .primary-cta:active {
+      transform: scale(0.96);
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .secondary-link:hover {
+      color: var(--ink);
+    }
+
+    .pipeline-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 4px 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .pipeline-row:last-child {
+      border-bottom: none;
+    }
+
+    .pipeline-step {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pipeline-scope {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pipeline-detail {
+      grid-column: 2;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .pipeline-note {
+      margin: 14px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px 32px;
+    }
+
+    @media (min-width: 768px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature-item h3 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .feature-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .steps {
+      display: grid;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .step-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 14px 16px 14px 0;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .comparison-table th {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+    }
+
+    .faq-list details {
+      border-top: 1px solid var(--hairline);
+      padding-block: 18px;
+    }
+
+    .faq-list details:last-child {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .faq-list summary {
+      cursor: pointer;
+      font-weight: 500;
+      list-style: none;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: '+';
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .faq-list details[open] summary::after {
+      content: '−';
+      color: var(--accent);
+    }
+
+    .faq-list p {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .closing p {
+      margin: 0 0 24px;
+      color: var(--ink-secondary);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding-block: 36px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <img class="brand-icon" src="../assets/logo.svg" alt="" width="22" height="22" />
+        <span>zenkit</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h14M3 14h14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-menu" id="site-menu" role="dialog" aria-label="Menu" hidden>
+        <nav class="nav-menu-panel" aria-label="Primary">
+          <a href="#workflow">Workflow</a>
+          <a href="#skills">Capabilities</a>
+          <a href="#quick-start">Quick Start</a>
+          <a href="#modes">Install Modes</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>High-craft web UI for AI coding agents.</h1>
+        <p class="lead">Code hygiene rules and eight modular skills for fast, accessible, mobile-first interfaces.</p>
+        <div class="mode-switch" role="group" aria-label="Install mode">
+          <button class="mode-button" type="button" data-command="npx skills add rgdlr/zenkit" aria-pressed="true">Skills only</button>
+          <button class="mode-button" type="button" data-command="curl -fsSL https://raw.githubusercontent.com/rgdlr/zenkit/main/install.sh | bash" aria-pressed="false">Full plugin</button>
+        </div>
+        <div class="install-bar">
+          <code id="install-command">npx skills add rgdlr/zenkit</code>
+          <button class="copy-button" type="button" data-copy-target="install-command">Copy</button>
+        </div>
+        <span class="sr-only" id="copy-status" aria-live="polite"></span>
+        <div class="actions">
+          <a class="primary-cta" href="#workflow">Explore Workflow</a>
+          <a class="secondary-link" href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+            </svg>
+            <span>View on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="container">
+        <h2>Proportional Workflow</h2>
+        <ol class="pipeline-list">
+          <li class="pipeline-row">
+            <span class="pipeline-step">01</span>
+            <span class="pipeline-scope">zenkit-landing</span>
+            <span class="pipeline-detail">Structure and section blueprint (landing pages only)</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">02</span>
+            <span class="pipeline-scope">zenkit-ui &amp; zenkit-ux</span>
+            <span class="pipeline-detail">Fixed 720px/1080px shell, calm states, and instant feedback</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">03</span>
+            <span class="pipeline-scope">zenkit-metadata</span>
+            <span class="pipeline-detail">Per-route SEO, Open Graph, and JSON-LD</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">04</span>
+            <span class="pipeline-scope">zenkit-accessibility</span>
+            <span class="pipeline-detail">WCAG AA contrast, landmarks, and keyboard focus</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">05</span>
+            <span class="pipeline-scope">zenkit-performance</span>
+            <span class="pipeline-detail">Core Web Vitals, code splitting, and media budgets</span>
+          </li>
+          <li class="pipeline-row">
+            <span class="pipeline-step">06</span>
+            <span class="pipeline-scope">zenkit-audit &amp; zenkit-verify</span>
+            <span class="pipeline-detail">Security scan, clean build, and viewport QA</span>
+          </li>
+        </ol>
+        <p class="pipeline-note">Targeted component edits run <code>zenkit-ui</code>, <code>zenkit-ux</code>, and <code>zenkit-accessibility</code> only.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <h2>What zenkit Enforces</h2>
+        <div class="feature-grid">
+          <article class="feature-item">
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2"/>
+                <path d="M3 8h14"/>
+              </svg>
+              <span>Fixed 720px / 1080px Shell</span>
+            </h3>
+            <p>Consistent mobile-first layouts with 1px hairlines.</p>
+          </article>
+          <article class="feature-item">
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 6L3 10l4 4M13 6l4 4-4 4"/>
+              </svg>
+              <span>Zero-Comment Hygiene</span>
+            </h3>
+            <p>English symbols, semantic HTML, KISS, and SOLID.</p>
+          </article>
+          <article class="feature-item">
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="4.5" r="1.5"/>
+                <path d="M4.5 7.5h11M10 7.5v4.5l-2.5 5M10 12l2.5 5"/>
+              </svg>
+              <span>WCAG AA &amp; Metadata</span>
+            </h3>
+            <p>Keyboard focus control, JSON-LD, and 1200×630 previews.</p>
+          </article>
+          <article class="feature-item">
+            <h3>
+              <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2.5l6 2.5v4.5c0 3.8-2.5 6.8-6 8-3.5-1.2-6-4.2-6-8V5l6-2.5z"/>
+                <path d="M7.5 10l1.8 1.8 3.4-3.6"/>
+              </svg>
+              <span>Core Web Vitals &amp; Audit</span>
+            </h3>
+            <p>Strict LCP/INP/CLS targets and static security checks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quick-start">
+      <div class="container">
+        <h2>Quick Start</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-index">01</span>
+            <div>
+              <h3>Install</h3>
+              <p>Pick skills only or the full plugin with always-on rules.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-index">02</span>
+            <div>
+              <h3>Build</h3>
+              <p>Your agent loads only the skills each task requires.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-index">03</span>
+            <div>
+              <h3>Verify</h3>
+              <p>Run <code>quick-audit.sh</code> and <code>zenkit-verify</code> before shipping.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="container">
+        <h2>Install Modes</h2>
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Mode</th>
+                <th>Skills</th>
+                <th>AGENTS.md</th>
+                <th>Supported Agents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Skills only</td>
+                <td>8 skills</td>
+                <td>Optional</td>
+                <td>Any skills CLI agent</td>
+              </tr>
+              <tr>
+                <td>Full plugin</td>
+                <td>8 skills</td>
+                <td>Included</td>
+                <td>Antigravity, Claude, OpenCode, Codex, Pi, Cursor</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Which AI agents are supported?</summary>
+            <p>Antigravity and Claude Code natively, plus OpenCode, Codex CLI, Pi, and Cursor.</p>
+          </details>
+          <details>
+            <summary>Does zenkit-landing run on every edit?</summary>
+            <p>No. It activates only when building a landing page or invoked directly.</p>
+          </details>
+          <details>
+            <summary>Can each project keep its own palette?</summary>
+            <p>Yes. Layout rules stay strict while colors and typography adapt per project.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <div class="container">
+        <h2>Ship calmer interfaces.</h2>
+        <p>Open source under the MIT License.</p>
+        <div class="actions">
+          <a class="primary-cta" href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">Get zenkit on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>v1.0.0 · MIT License · Built by rgdlr</span>
+      <div class="footer-links">
+        <a href="https://github.com/rgdlr/zenkit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/rgdlr/zenkit/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const modeButtons = document.querySelectorAll('.mode-button');
+    const installCode = document.getElementById('install-command');
+    const copyButtons = document.querySelectorAll('[data-copy-target]');
+    const copyStatus = document.getElementById('copy-status');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteMenu = document.getElementById('site-menu');
+
+    modeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        modeButtons.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', 'true');
+        if (installCode && button.dataset.command) {
+          installCode.textContent = button.dataset.command;
+        }
+      });
+    });
+
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        if (!target || !navigator.clipboard) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          button.textContent = 'Copied';
+          button.dataset.copied = 'true';
+          if (copyStatus) copyStatus.textContent = 'Copied to clipboard';
+          setTimeout(() => {
+            button.textContent = 'Copy';
+            delete button.dataset.copied;
+            if (copyStatus) copyStatus.textContent = '';
+          }, 1600);
+        } catch {
+          if (copyStatus) copyStatus.textContent = 'Copy failed';
+        }
+      });
+    });
+
+    if (menuToggle && siteMenu) {
+      const closeMenu = () => {
+        siteMenu.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.focus();
+      };
+
+      menuToggle.addEventListener('click', () => {
+        if (siteMenu.hidden) {
+          siteMenu.hidden = false;
+          menuToggle.setAttribute('aria-expanded', 'true');
+          const firstLink = siteMenu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        } else {
+          closeMenu();
+        }
+      });
+
+      siteMenu.addEventListener('click', (event) => {
+        if (event.target === siteMenu || event.target.closest('a')) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!siteMenu.hidden && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !siteMenu.hidden) {
+          closeMenu();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
