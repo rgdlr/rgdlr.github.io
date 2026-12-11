@@ -1,6 +1,6 @@
 import { BoxGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "../three.module.js";
 
-const boxGeometry = new BoxGeometry(1, 1, 1);
+const boxGeometry = new BoxGeometry(0.55, 0.55, 0.55);
 
 const meshBasicMaterial = new MeshBasicMaterial({ color: 0xffffff });
 export const basicBox = new Mesh(boxGeometry, meshBasicMaterial);
