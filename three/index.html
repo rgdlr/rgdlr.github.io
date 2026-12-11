@@ -1,26 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>three</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Three.js — Interactive 3D Character Demo</title>
+    <meta
+      name="description"
+      content="Interactive Three.js 3D character and animation demo with keyboard, drag-to-rotate, and touch movement controls."
+    />
+    <link rel="canonical" href="https://rgdlr.github.io/three/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Three.js Demo" />
+    <meta property="og:title" content="Three.js — Interactive 3D Character Demo" />
+    <meta
+      property="og:description"
+      content="Interactive Three.js 3D character and animation demo with keyboard, drag-to-rotate, and touch movement controls."
+    />
+    <meta property="og:url" content="https://rgdlr.github.io/three/" />
+    <meta property="og:image" content="https://rgdlr.github.io/three/og-image.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Three.js Demo: minimalist geometric 3D cube icon on dark background"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Three.js — Interactive 3D Character Demo" />
+    <meta
+      name="twitter:description"
+      content="Interactive Three.js 3D character and animation demo with keyboard and touch controls."
+    />
+    <meta name="twitter:image" content="https://rgdlr.github.io/three/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Three.js Demo",
+        "description": "Interactive Three.js 3D character and animation demo with keyboard and touch movement controls.",
+        "url": "https://rgdlr.github.io/three/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "en"
+      }
+    </script>
+
     <link rel="stylesheet" href="./src/index.css" />
     <script type="module" src="./src/index.js"></script>
   </head>
   <body>
     <header class="header">
-      <a class="header__link" href="https://threejs.org" target="_blank">three.js</a>
-      ·
-      <a class="header__link" href="https://www.mixamo.com/" target="_blank">mixamo.com</a>
+      <nav class="container header__nav" aria-label="References">
+        <a class="header__link" href="https://threejs.org" target="_blank" rel="noopener noreferrer">
+          three.js
+        </a>
+        <span class="header__sep" aria-hidden="true">·</span>
+        <a class="header__link" href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">
+          mixamo.com
+        </a>
+      </nav>
     </header>
+    <div id="scene-status" class="scene-status" role="status" aria-live="polite">
+      Loading 3D character…
+    </div>
+    <button
+      id="cube-prompt"
+      class="cube-prompt"
+      type="button"
+      hidden
+      aria-label="Interact with cube (E)"
+    >
+      <kbd class="cube-prompt__key">E</kbd>
+      <span id="cube-prompt-label">Rotar cubo</span>
+    </button>
     <footer class="controls">
-      <div class="controls__movements">
-        <button class="controls__movement controls__movement--w">w</button>
-        <button class="controls__movement controls__movement--w">r</button>
-        <button class="controls__movement controls__movement--a">a</button>
-        <button class="controls__movement controls__movement--s">s</button>
-        <button class="controls__movement controls__movement--d">d</button>
+      <div class="controls__movements" role="group" aria-label="Movement controls">
+        <button
+          type="button"
+          class="controls__movement controls__movement--w"
+          data-key="w"
+          aria-label="Move forward (W)"
+        >
+          W
+        </button>
+        <button
+          type="button"
+          class="controls__movement controls__movement--a"
+          data-key="a"
+          aria-label="Strafe left (A)"
+        >
+          A
+        </button>
+        <button
+          type="button"
+          class="controls__movement controls__movement--s"
+          data-key="s"
+          aria-label="Move backward (S)"
+        >
+          S
+        </button>
+        <button
+          type="button"
+          class="controls__movement controls__movement--d"
+          data-key="d"
+          aria-label="Strafe right (D)"
+        >
+          D
+        </button>
       </div>
     </footer>
   </body>
