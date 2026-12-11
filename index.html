@@ -180,7 +180,14 @@
 		.path-list li[hidden] {
 			display: none;
 		}
+		.path-row {
+			display: flex;
+			align-items: center;
+			gap: var(--space-2);
+		}
 		.path-list a {
+			flex: 1;
+			min-width: 0;
 			display: flex;
 			align-items: center;
 			gap: var(--space-3);
@@ -192,6 +199,98 @@
 			font-size: 0.9375rem;
 			border-radius: var(--radius-sm);
 			transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--ease-spring);
+		}
+		.meta-toggle {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 44px;
+			height: 44px;
+			flex-shrink: 0;
+			margin-right: 2px;
+			padding: 0;
+			border: 0;
+			border-radius: var(--radius-sm);
+			background: transparent;
+			color: var(--ink-tertiary);
+			cursor: pointer;
+			transition: color 0.2s ease, transform 0.15s var(--ease-spring);
+		}
+		.meta-toggle::before {
+			content: "";
+			position: absolute;
+			inset: 6px;
+			border-radius: 8px;
+			background: transparent;
+			transition: background-color 0.2s ease;
+		}
+		.meta-toggle:hover {
+			color: var(--ink);
+		}
+		.meta-toggle:hover::before {
+			background: var(--surface);
+		}
+		.meta-toggle:active {
+			transform: scale(0.94);
+		}
+		.meta-toggle:focus-visible {
+			outline: 2px solid var(--accent-fg);
+			outline-offset: -4px;
+		}
+		.chevron {
+			position: relative;
+			transition: transform 0.2s var(--ease-spring);
+		}
+		.meta-toggle[aria-expanded="true"] {
+			color: var(--accent-fg);
+		}
+		.meta-toggle[aria-expanded="true"] .chevron {
+			transform: rotate(180deg);
+		}
+		.meta-panel {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-2);
+			padding: 0 var(--space-2) var(--space-4) calc(var(--space-2) + 20px + var(--space-3));
+		}
+		.meta-panel[hidden] {
+			display: none;
+		}
+		.meta-panel > * {
+			max-width: 480px;
+		}
+		.meta-image {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 1200 / 630;
+			object-fit: cover;
+			border-radius: var(--radius-sm);
+			border: 1px solid var(--hairline);
+			background: var(--surface);
+			margin-bottom: 4px;
+		}
+		.meta-image[hidden] {
+			display: none;
+		}
+		.meta-title {
+			margin: 0;
+			font-size: 1rem;
+			font-weight: 600;
+			line-height: 1.35;
+			letter-spacing: -0.015em;
+			color: var(--ink);
+		}
+		.meta-desc {
+			margin: 0;
+			font-size: 0.875rem;
+			line-height: 1.5;
+			color: var(--ink-secondary);
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
 		}
 		.path-list a:hover {
 			background: var(--surface);
@@ -225,16 +324,6 @@
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-		}
-		.arrow {
-			color: var(--ink-tertiary);
-			flex-shrink: 0;
-			transition: transform 0.15s var(--ease-spring), color 0.2s ease;
-		}
-		.path-list a:hover .arrow,
-		.path-list a:focus-visible .arrow {
-			color: var(--accent-fg);
-			transform: translateX(2px);
 		}
 		.empty-state {
 			display: flex;
@@ -275,30 +364,30 @@
 	<main class="container">
 		<nav aria-label="Paths">
 			<ul class="path-list">
-			<li data-path="2048-3d"><a href="./2048-3d/"><img class="icon" src="./2048-3d/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">2048-3d</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="ambimix"><a href="./ambimix/"><img class="icon" src="./ambimix/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">ambimix</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="brujula-20261129"><a href="./brujula-20261129/"><img class="icon" src="./brujula-20261129/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">brujula-20261129</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="css"><a href="./css/"><img class="icon" src="./portfolio/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">css</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="dirploy"><a href="./dirploy/"><img class="icon" src="./dirploy/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">dirploy</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="ec-calendar"><a href="./ec-calendar/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">ec-calendar</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="fluid-loading"><a href="./fluid-loading/"><img class="icon" src="./fluid-loading/favicon.jpg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">fluid-loading</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="fried-brain"><a href="./fried-brain/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">fried-brain</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="hesit8mad"><a href="./hesit8mad/"><img class="icon" src="./hesit8mad/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">hesit8mad</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="hidden-cards"><a href="./hidden-cards/"><img class="icon" src="./hidden-cards/icon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">hidden-cards</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="javascript"><a href="./javascript/"><img class="icon" src="./portfolio/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">javascript</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="jobarcelona-spoonacular"><a href="./jobarcelona-spoonacular/"><img class="icon" src="./jobarcelona-spoonacular/assets/jobarcelona.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">jobarcelona-spoonacular</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="mediamarkt-store-touchpoints"><a href="./mediamarkt-store-touchpoints/"><img class="icon" src="./mediamarkt-store-touchpoints/assets/favicon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">mediamarkt-store-touchpoints</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="movieland"><a href="./movieland/"><img class="icon" src="./movieland/favicon.ico" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">movieland</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="party"><a href="./party/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">party</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="podmanager"><a href="./podmanager/"><img class="icon" src="./podmanager/podmanager.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">podmanager</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="portfolio"><a href="./portfolio/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">portfolio</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="prompt"><a href="./prompt/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">prompt</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="reveel"><a href="./reveel/"><img class="icon" src="./reveel/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">reveel</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="sqlite-studio"><a href="./sqlite-studio/"><img class="icon" src="./sqlite-studio/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">sqlite-studio</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="three"><a href="./three/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">three</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="unhealthy"><a href="./unhealthy/"><img class="icon" src="./unhealthy/logo-kygw735p.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">unhealthy</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="web-components"><a href="./web-components/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">web-components</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-			<li data-path="zenkit"><a href="./zenkit/"><img class="icon" src="./zenkit/assets/logo.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">zenkit</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+			<li data-path="2048-3d" data-search="2048-3d 2048 3d — clásico y arcade juega al clásico 2048 en 3d interactivo con modo clásico y modo arcade con bombas de impacto, multiplicadores ×2, combos y efectos visuales."><div class="path-row"><a href="./2048-3d/"><img class="icon" src="./2048-3d/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">2048-3d</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-0" aria-label="2048-3d"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-0" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/2048-3d/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">2048 3D — Clásico y Arcade</p><p class="meta-desc">Juega al clásico 2048 en 3D interactivo con modo Clásico y modo Arcade con bombas de impacto, multiplicadores ×2, combos y efectos visuales.</p></div></li>
+			<li data-path="ambimix" data-search="ambimix ambimix — mezclador de sonidos ambientales mezclador de sonidos ambientales procedural en tiempo real para concentración, relajación y sueño. 15 paisajes sonoros estéreo sin archivos externos ni fatiga auditiva."><div class="path-row"><a href="./ambimix/"><img class="icon" src="./ambimix/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">ambimix</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-1" aria-label="ambimix"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-1" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/ambimix/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">AmbiMix — Mezclador de Sonidos Ambientales</p><p class="meta-desc">Mezclador de sonidos ambientales procedural en tiempo real para concentración, relajación y sueño. 15 paisajes sonoros estéreo sin archivos externos ni fatiga auditiva.</p></div></li>
+			<li data-path="brujula-20261129" data-search="brujula-20261129 brújula 29-n · descubre tu afinidad programática cuestionario interactivo paso a paso para calcular tu afinidad programática con los principales partidos de españa en las elecciones generales del 29-n de 2026."><div class="path-row"><a href="./brujula-20261129/"><img class="icon" src="./brujula-20261129/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">brujula-20261129</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-2" aria-label="brujula-20261129"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-2" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/brujula-20261129/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">Brújula 29-N · Descubre tu afinidad programática</p><p class="meta-desc">Cuestionario interactivo paso a paso para calcular tu afinidad programática con los principales partidos de España en las elecciones generales del 29-N de 2026.</p></div></li>
+			<li data-path="css" data-search="css css"><div class="path-row"><a href="./css/"><img class="icon" src="./portfolio/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">css</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-3" aria-label="css"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-3" class="meta-panel" hidden><p class="meta-title">CSS</p></div></li>
+			<li data-path="dirploy" data-search="dirploy dirploy — publish static builds to github pages publish static build artifacts from any private or public github repository into an isolated directory of your github.io user site."><div class="path-row"><a href="./dirploy/"><img class="icon" src="./dirploy/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">dirploy</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-4" aria-label="dirploy"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-4" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/dirploy/banner.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">Dirploy — Publish static builds to GitHub Pages</p><p class="meta-desc">Publish static build artifacts from any private or public GitHub repository into an isolated directory of your github.io user site.</p></div></li>
+			<li data-path="ec-calendar" data-search="ec-calendar calendario"><div class="path-row"><a href="./ec-calendar/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">ec-calendar</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-5" aria-label="ec-calendar"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-5" class="meta-panel" hidden><p class="meta-title">Calendario</p></div></li>
+			<li data-path="fluid-loading" data-search="fluid-loading fluid loading — layout-aware skeleton &amp; morphing engine for react a layout-aware loading transition engine for react and the dom. measures real layouts in-flight, smoothly morphs geometry, displays structural skeleton bones, and eliminates layout shifts (0.00 cls)."><div class="path-row"><a href="./fluid-loading/"><img class="icon" src="./fluid-loading/favicon.jpg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">fluid-loading</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-6" aria-label="fluid-loading"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-6" class="meta-panel" hidden><img class="meta-image" data-src="./fluid-loading/banner.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">Fluid Loading — Layout-Aware Skeleton &amp; Morphing Engine for React</p><p class="meta-desc">A layout-aware loading transition engine for React and the DOM. Measures real layouts in-flight, smoothly morphs geometry, displays structural skeleton bones, and eliminates layout shifts (0.00 CLS).</p></div></li>
+			<li data-path="fried-brain" data-search="fried-brain cerebro frito"><div class="path-row"><a href="./fried-brain/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">fried-brain</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-7" aria-label="fried-brain"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-7" class="meta-panel" hidden><p class="meta-title">CEREBRO FRITO</p></div></li>
+			<li data-path="hesit8mad" data-search="hesit8mad hesit8 mad · filmmaker"><div class="path-row"><a href="./hesit8mad/"><img class="icon" src="./hesit8mad/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">hesit8mad</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-8" aria-label="hesit8mad"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-8" class="meta-panel" hidden><p class="meta-title">Hesit8 Mad · Filmmaker</p></div></li>
+			<li data-path="hidden-cards" data-search="hidden-cards 26 cartas ocultas — juego de deducción deduce las 4 cartas ocultas entre 26 cartas dinámicas (1–26, a–z, 4 figuras y 4 colores) usando pistas lógicas. comparte partidas y reta por código o qr."><div class="path-row"><a href="./hidden-cards/"><img class="icon" src="./hidden-cards/icon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">hidden-cards</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-9" aria-label="hidden-cards"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-9" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/hidden-cards/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">26 Cartas Ocultas — Juego de deducción</p><p class="meta-desc">Deduce las 4 cartas ocultas entre 26 cartas dinámicas (1–26, A–Z, 4 figuras y 4 colores) usando pistas lógicas. Comparte partidas y reta por código o QR.</p></div></li>
+			<li data-path="javascript" data-search="javascript javascript"><div class="path-row"><a href="./javascript/"><img class="icon" src="./portfolio/images/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">javascript</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-10" aria-label="javascript"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-10" class="meta-panel" hidden><p class="meta-title">Javascript</p></div></li>
+			<li data-path="jobarcelona-spoonacular" data-search="jobarcelona-spoonacular jobarcelona - spoonacular"><div class="path-row"><a href="./jobarcelona-spoonacular/"><img class="icon" src="./jobarcelona-spoonacular/assets/jobarcelona.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">jobarcelona-spoonacular</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-11" aria-label="jobarcelona-spoonacular"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-11" class="meta-panel" hidden><p class="meta-title">JOBarcelona - Spoonacular</p></div></li>
+			<li data-path="mediamarkt-store-touchpoints" data-search="mediamarkt-store-touchpoints mediamarkt apps - store touchpoints"><div class="path-row"><a href="./mediamarkt-store-touchpoints/"><img class="icon" src="./mediamarkt-store-touchpoints/assets/favicon.png" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">mediamarkt-store-touchpoints</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-12" aria-label="mediamarkt-store-touchpoints"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-12" class="meta-panel" hidden><p class="meta-title">MediaMarkt Apps - Store Touchpoints</p></div></li>
+			<li data-path="movieland" data-search="movieland movieland web site created using create-react-app"><div class="path-row"><a href="./movieland/"><img class="icon" src="./movieland/favicon.ico" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">movieland</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-13" aria-label="movieland"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-13" class="meta-panel" hidden><p class="meta-title">movieland</p><p class="meta-desc">Web site created using create-react-app</p></div></li>
+			<li data-path="party" data-search="party party"><div class="path-row"><a href="./party/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">party</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-14" aria-label="party"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-14" class="meta-panel" hidden><p class="meta-title">Party</p></div></li>
+			<li data-path="podmanager" data-search="podmanager podmanager — native web gui for podman a fast, lightweight, and modern web gui for podman containers, pods, images, volumes, and networks. rootless, daemon-free, and under 30 mb ram."><div class="path-row"><a href="./podmanager/"><img class="icon" src="./podmanager/podmanager.webp" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">podmanager</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-15" aria-label="podmanager"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-15" class="meta-panel" hidden><img class="meta-image" data-src="./podmanager/dashboard.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">Podmanager — Native Web GUI for Podman</p><p class="meta-desc">A fast, lightweight, and modern Web GUI for Podman containers, pods, images, volumes, and networks. Rootless, daemon-free, and under 30 MB RAM.</p></div></li>
+			<li data-path="portfolio" data-search="portfolio ai-enabled full stack software engineer rodrigo g. es un ingeniero de software full stack asistido por ia, cofundador en madrid y especialista en crear productos digitales uniendo código, inteligencia artificial y negocio."><div class="path-row"><a href="./portfolio/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">portfolio</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-16" aria-label="portfolio"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-16" class="meta-panel" hidden><p class="meta-title">AI-Enabled Full Stack Software Engineer</p><p class="meta-desc">Rodrigo G. es un Ingeniero de Software Full Stack Asistido por IA, cofundador en Madrid y especialista en crear productos digitales uniendo código, inteligencia artificial y negocio.</p></div></li>
+			<li data-path="prompt" data-search="prompt generador de especificaciones full-stack"><div class="path-row"><a href="./prompt/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">prompt</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-17" aria-label="prompt"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-17" class="meta-panel" hidden><p class="meta-title">Generador de Especificaciones Full-Stack</p></div></li>
+			<li data-path="reveel" data-search="reveel reveel reveel — rasca el fotograma o póster en 3d y adivina la película."><div class="path-row"><a href="./reveel/"><img class="icon" src="./reveel/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">reveel</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-18" aria-label="reveel"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-18" class="meta-panel" hidden><img class="meta-image" data-src="./reveel/og-image.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">Reveel</p><p class="meta-desc">Reveel — Rasca el fotograma o póster en 3D y adivina la película.</p></div></li>
+			<li data-path="sqlite-studio" data-search="sqlite-studio sqlite-studio — zero-dependency sqlite cli &amp; web ui ultra-lightweight, zero-runtime-dependency sqlite studio cli and web ui powered by node.js built-in node:sqlite. browse, query, and export."><div class="path-row"><a href="./sqlite-studio/"><img class="icon" src="./sqlite-studio/favicon.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">sqlite-studio</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-19" aria-label="sqlite-studio"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-19" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/sqlite-studio/og.png" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">sqlite-studio — Zero-dependency SQLite CLI &amp; web UI</p><p class="meta-desc">Ultra-lightweight, zero-runtime-dependency SQLite studio CLI and web UI powered by Node.js built-in node:sqlite. Browse, query, and export.</p></div></li>
+			<li data-path="three" data-search="three three"><div class="path-row"><a href="./three/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">three</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-20" aria-label="three"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-20" class="meta-panel" hidden><p class="meta-title">three</p></div></li>
+			<li data-path="unhealthy" data-search="unhealthy unhealthy"><div class="path-row"><a href="./unhealthy/"><img class="icon" src="./unhealthy/logo-kygw735p.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">unhealthy</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-21" aria-label="unhealthy"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-21" class="meta-panel" hidden><p class="meta-title">Unhealthy</p></div></li>
+			<li data-path="web-components" data-search="web-components web components"><div class="path-row"><a href="./web-components/"><svg class="icon fallback" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">web-components</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-22" aria-label="web-components"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-22" class="meta-panel" hidden><p class="meta-title">Web Components</p></div></li>
+			<li data-path="zenkit" data-search="zenkit zenkit — high-craft web ui for ai coding agents always-on code hygiene rules and eight modular skills for mobile-first web ui, ux, seo metadata, wcag aa accessibility, core web vitals, and security."><div class="path-row"><a href="./zenkit/"><img class="icon" src="./zenkit/assets/logo.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><svg class="icon fallback" hidden width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 3.5h4l1.5 1.5h5.5v7.5h-11z"/></svg><span class="path">zenkit</span></a><button class="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-23" aria-label="zenkit"><svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></div><div id="meta-23" class="meta-panel" hidden><img class="meta-image" data-src="https://rgdlr.github.io/zenkit/assets/banner.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"><p class="meta-title">zenkit — High-craft web UI for AI coding agents</p><p class="meta-desc">Always-on code hygiene rules and eight modular skills for mobile-first web UI, UX, SEO metadata, WCAG AA accessibility, Core Web Vitals, and security.</p></div></li>
 			</ul>
 		</nav>
 		<div id="empty-state" class="empty-state" role="status" hidden>
@@ -319,13 +408,33 @@
 			const q = raw.trim().toLowerCase();
 			let visible = 0;
 			for (const item of items) {
-				const match = q === '' || item.dataset.path.toLowerCase().includes(q);
+				const haystack = item.dataset.search || item.dataset.path.toLowerCase();
+				const match = q === '' || haystack.includes(q);
 				item.hidden = !match;
 				if (match) visible++;
 			}
 			clearButton.hidden = raw === '';
 			countEl.textContent = q === '' ? String(total) : visible + '/' + total;
 			emptyState.hidden = visible > 0;
+		}
+
+		for (const toggle of document.querySelectorAll('.meta-toggle')) {
+			toggle.addEventListener('click', () => {
+				const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+				if (!panel) return;
+				const expanded = toggle.getAttribute('aria-expanded') === 'true';
+				toggle.setAttribute('aria-expanded', String(!expanded));
+				panel.hidden = expanded;
+				if (!expanded) {
+					const img = panel.querySelector('.meta-image');
+					if (img && img.dataset.src && !img.src) {
+						img.addEventListener('error', () => {
+							img.hidden = true;
+						}, { once: true });
+						img.src = img.dataset.src;
+					}
+				}
+			});
 		}
 
 		function showFallback(img) {
