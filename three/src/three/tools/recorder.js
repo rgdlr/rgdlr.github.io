@@ -1,52 +1,65 @@
-export const FRAME_RATE = 25;
-export const FRAME_RATE_IN_MS = 1000 / FRAME_RATE;
-
-export const intervalRecorder = (callback, { frameRateInMs } = {}) => {
-  setInterval(callback, frameRateInMs ?? FRAME_RATE_IN_MS);
-};
-
 export class Recorder {
-  #flag;
+  #running;
   #callbacks;
+  #lastTime;
+  #frameId;
 
   constructor() {
-    this.#flag = false;
+    this.#running = false;
     this.#callbacks = [];
+    this.#lastTime = 0;
+    this.#frameId = null;
+    document.addEventListener("visibilitychange", this.#handleVisibilityChange);
   }
 
+  #handleVisibilityChange = () => {
+    if (!document.hidden && this.#running) {
+      this.#lastTime = performance.now();
+    }
+  };
+
   add(callback) {
-    const callbackIndex = this.#callbacks.indexOf(callback);
-    if (callbackIndex > -1) {
+    if (this.#callbacks.includes(callback)) {
       return;
     }
     this.#callbacks.push(callback);
   }
 
   remove(callback) {
-    const callbackIndex = this.#callbacks.indexOf(callback);
-    if (callbackIndex > -1) {
-      this.#callbacks.splice(callbackIndex, 1);
+    const index = this.#callbacks.indexOf(callback);
+    if (index > -1) {
+      this.#callbacks.splice(index, 1);
     }
   }
 
-  run = () => {
-    if (!this.#flag) {
+  run = (now = performance.now()) => {
+    if (!this.#running) {
       return;
     }
-    this.#callbacks.forEach((callback) => callback());
-    window.requestAnimationFrame(this.run);
+    if (!document.hidden) {
+      const rawDelta = (now - this.#lastTime) / 1000;
+      const deltaTime = Math.min(Math.max(rawDelta, 0), 0.1);
+      this.#lastTime = now;
+      this.#callbacks.forEach((callback) => callback(deltaTime));
+    }
+    this.#frameId = window.requestAnimationFrame(this.run);
   };
 
   start() {
-    if (this.#flag) {
+    if (this.#running) {
       return;
     }
-    this.#flag = true;
-    this.run();
+    this.#running = true;
+    this.#lastTime = performance.now();
+    this.#frameId = window.requestAnimationFrame(this.run);
   }
 
   stop() {
-    this.#flag = false;
+    this.#running = false;
+    if (this.#frameId !== null) {
+      window.cancelAnimationFrame(this.#frameId);
+      this.#frameId = null;
+    }
   }
 }
 
