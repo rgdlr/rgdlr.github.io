@@ -1,0 +1,18 @@
+{
+  "name": "Cerebro Frito",
+  "short_name": "Cerebro Frito",
+  "description": "Desafío Stroop rápido de reflejos y dirección para móvil y teclado.",
+  "start_url": "/fried-brain/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
