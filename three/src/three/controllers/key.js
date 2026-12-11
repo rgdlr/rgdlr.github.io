@@ -1,25 +1,23 @@
 import { keyListener } from "../tools/key-listener.js";
 
 export class KeyController {
-  peerId;
   state;
   keyListener;
 
-  constructor(peerId) {
-    this.peerId = peerId;
+  constructor() {
     this.state = null;
     this.keyListener = keyListener;
   }
 
-  setKeyListener(keyListener) {
-    this.keyListener = keyListener;
+  setKeyListener(listener) {
+    this.keyListener = listener;
   }
 
   init(characterController) {
     this.state = characterController.state;
-    this.state["translation"] = { x: 0, y: 0 };
-    this.state["rotation"] = { y: 0 };
-    this.state["angle"] = { y: 0 };
+    this.state.translation = { x: 0, y: 0 };
+    this.state.rotation = { y: 0 };
+    this.state.angle = { y: 0 };
   }
 
   tick() {
@@ -28,10 +26,10 @@ export class KeyController {
     this.state.rotation.y = 0;
     this.state.angle.y = 0;
 
-    if (this.keyListener.isPressed(["w", "W"])) {
+    if (this.keyListener.isPressed(["w", "W", "ArrowUp"])) {
       this.state.translation.y = 1;
     }
-    if (this.keyListener.isPressed(["s", "S"])) {
+    if (this.keyListener.isPressed(["s", "S", "ArrowDown"])) {
       this.state.translation.y = -1;
     }
     if (this.keyListener.isPressed(["a", "A"])) {
@@ -40,13 +38,6 @@ export class KeyController {
     if (this.keyListener.isPressed(["d", "D"])) {
       this.state.translation.x = -1;
     }
-
-    // if (this.keyListener.isPressed("ArrowUp")) {
-    //   this.state.angle.y = 1;
-    // }
-    // if (this.keyListener.isPressed("ArrowDown")) {
-    //   this.state.angle.y = -1;
-    // }
     if (this.keyListener.isPressed("ArrowLeft")) {
       this.state.rotation.y = 1;
     }

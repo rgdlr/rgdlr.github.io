@@ -24,15 +24,18 @@ export class CharacterController {
   }
 
   start() {
+    if (!this.character) {
+      return;
+    }
     Object.keys(this.controllers).forEach((key) => {
       this.controllers[key].init(this);
     });
     recorder.add(this.tick);
   }
 
-  tick = () => {
+  tick = (deltaTime) => {
     Object.keys(this.controllers).forEach((key) => {
-      this.controllers[key].tick();
+      this.controllers[key].tick(deltaTime);
     });
   };
 }

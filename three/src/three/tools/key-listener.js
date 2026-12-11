@@ -1,76 +1,139 @@
 export class KeyListener {
   keys;
   caster;
-  controls;
+  #boundControlButtons;
+  #dragging;
+  #activePointerId;
+  #lastPointerX;
+  #dragDeltaX;
 
   constructor(caster) {
     this.keys = {};
-    this.caster = caster || console.log;
-
-    const controls = document.querySelector(".controls");
-    const w = controls.querySelector("controls__move--w");
-    const a = controls.querySelector("controls__move--a");
-    const s = controls.querySelector("controls__move--s");
-    const d = controls.querySelector("controls__move--d");
-
-    this.controls = { controls, w, a, s, d };
+    this.caster = caster || (() => {});
+    this.#boundControlButtons = [];
+    this.#dragging = false;
+    this.#activePointerId = null;
+    this.#lastPointerX = 0;
+    this.#dragDeltaX = 0;
   }
 
   setCaster(caster) {
     this.caster = caster;
   }
 
-  keyDown = (event) => {
-    // event.preventDefault();
-    // event.stopPropagation();
-    if (this.keys[event.key]) {
+  setKeyState(key, pressed) {
+    if (!key || Boolean(this.keys[key]) === pressed) {
       return;
     }
-    this.keys[event.key] = true;
-    this.caster([event.key, true, this.keys]);
+    this.keys[key] = pressed;
+    this.caster([key, pressed, this.keys]);
+  }
+
+  keyDown = (event) => {
+    this.setKeyState(event.key, true);
   };
 
   keyUp = (event) => {
-    // event.preventDefault();
-    // event.stopPropagation();
-    this.keys[event.key] = false;
-    this.caster([event.key, false, this.keys]);
+    this.setKeyState(event.key, false);
   };
 
-  touchStart = (event) => {
-    if (this.keys[event.target.innerText]) {
+  clearKeys = () => {
+    Object.keys(this.keys).forEach((key) => {
+      if (this.keys[key]) {
+        this.keys[key] = false;
+      }
+    });
+    this.#dragging = false;
+    this.#activePointerId = null;
+  };
+
+  #handleControlDown = (event) => {
+    const key = event.currentTarget.dataset.key;
+    event.preventDefault();
+    event.stopPropagation();
+    this.setKeyState(key, true);
+  };
+
+  #handleControlUp = (event) => {
+    const key = event.currentTarget.dataset.key;
+    event.stopPropagation();
+    this.setKeyState(key, false);
+  };
+
+  #handleScenePointerDown = (event) => {
+    if (event.target.closest(".controls, .header")) {
       return;
     }
-    this.keys[event.target.innerText] = true;
-    this.caster([event.target.innerText, true, this.keys]);
+    if (event.button !== 0 && event.pointerType === "mouse") {
+      return;
+    }
+    this.#dragging = true;
+    this.#activePointerId = event.pointerId;
+    this.#lastPointerX = event.clientX;
   };
 
-  touchEnd = (event) => {
-    this.keys[event.target.innerText] = false;
-    this.caster([event.target.innerText, false, this.keys]);
+  #handleScenePointerMove = (event) => {
+    if (!this.#dragging || event.pointerId !== this.#activePointerId) {
+      return;
+    }
+    this.#dragDeltaX += event.clientX - this.#lastPointerX;
+    this.#lastPointerX = event.clientX;
   };
+
+  #handleScenePointerUp = (event) => {
+    if (event.pointerId !== this.#activePointerId) {
+      return;
+    }
+    this.#dragging = false;
+    this.#activePointerId = null;
+  };
+
+  consumeDragX() {
+    const delta = this.#dragDeltaX;
+    this.#dragDeltaX = 0;
+    return delta;
+  }
 
   isPressed(keys) {
-    return Array.isArray(keys) ? keys.some((key) => this.keys[key]) : this.keys[keys];
+    return Array.isArray(keys) ? keys.some((key) => this.keys[key]) : Boolean(this.keys[keys]);
   }
 
   start() {
     this.stop();
     window.addEventListener("keydown", this.keyDown);
     window.addEventListener("keyup", this.keyUp);
-    window.addEventListener("mousedown", this.touchStart);
-    window.addEventListener("mouseup", this.touchEnd);
-    window.addEventListener("touchstart", this.touchStart);
-    window.addEventListener("touchend", this.touchEnd);
+    window.addEventListener("blur", this.clearKeys);
+    window.addEventListener("pointerdown", this.#handleScenePointerDown);
+    window.addEventListener("pointermove", this.#handleScenePointerMove);
+    window.addEventListener("pointerup", this.#handleScenePointerUp);
+    window.addEventListener("pointercancel", this.#handleScenePointerUp);
+
+    const buttons = document.querySelectorAll(".controls__movement[data-key]");
+    buttons.forEach((button) => {
+      button.addEventListener("pointerdown", this.#handleControlDown);
+      button.addEventListener("pointerup", this.#handleControlUp);
+      button.addEventListener("pointercancel", this.#handleControlUp);
+      button.addEventListener("pointerleave", this.#handleControlUp);
+      this.#boundControlButtons.push(button);
+    });
   }
 
   stop() {
     window.removeEventListener("keydown", this.keyDown);
     window.removeEventListener("keyup", this.keyUp);
-    window.removeEventListener("mousedown", this.touchStart);
-    window.removeEventListener("mouseup", this.touchEnd);
-    window.removeEventListener("touchstart", this.touchStart);
-    window.removeEventListener("touchend", this.touchEnd);
+    window.removeEventListener("blur", this.clearKeys);
+    window.removeEventListener("pointerdown", this.#handleScenePointerDown);
+    window.removeEventListener("pointermove", this.#handleScenePointerMove);
+    window.removeEventListener("pointerup", this.#handleScenePointerUp);
+    window.removeEventListener("pointercancel", this.#handleScenePointerUp);
+
+    this.#boundControlButtons.forEach((button) => {
+      button.removeEventListener("pointerdown", this.#handleControlDown);
+      button.removeEventListener("pointerup", this.#handleControlUp);
+      button.removeEventListener("pointercancel", this.#handleControlUp);
+      button.removeEventListener("pointerleave", this.#handleControlUp);
+    });
+    this.#boundControlButtons = [];
   }
 }
 

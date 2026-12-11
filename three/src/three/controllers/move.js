@@ -1,14 +1,12 @@
 export class MoveController {
-  peerId;
   state;
   character;
   speed;
 
-  constructor(peerId) {
-    this.peerId = peerId;
+  constructor() {
     this.state = null;
     this.character = null;
-    this.speed = 0.05;
+    this.speed = 3;
   }
 
   init(characterController) {
@@ -16,24 +14,22 @@ export class MoveController {
     this.character = characterController.character;
   }
 
-  tick() {
+  tick(deltaTime = 1 / 60) {
+    const { x, y } = this.state.translation;
+    if (x === 0 && y === 0) {
+      return;
+    }
     const { position, rotation } = this.character;
-    if (this.state.translation.y === 1) {
-      position.x += Math.sin(rotation.y) * this.speed;
-      position.z += Math.cos(rotation.y) * this.speed;
-    }
-    if (this.state.translation.y === -1) {
-      position.x -= Math.sin(rotation.y) * this.speed;
-      position.z -= Math.cos(rotation.y) * this.speed;
-    }
-    if (this.state.translation.x === 1) {
-      position.x += Math.sin(rotation.y + Math.PI / 2) * this.speed;
-      position.z += Math.cos(rotation.y + Math.PI / 2) * this.speed;
-    }
-    if (this.state.translation.x === -1) {
-      position.x += Math.sin(rotation.y - Math.PI / 2) * this.speed;
-      position.z += Math.cos(rotation.y - Math.PI / 2) * this.speed;
-    }
+    const length = Math.hypot(x, y);
+    const step = (this.speed * deltaTime) / length;
+
+    const forwardX = Math.sin(rotation.y);
+    const forwardZ = Math.cos(rotation.y);
+    const strafeX = Math.sin(rotation.y + Math.PI / 2);
+    const strafeZ = Math.cos(rotation.y + Math.PI / 2);
+
+    position.x += (forwardX * y + strafeX * x) * step;
+    position.z += (forwardZ * y + strafeZ * x) * step;
   }
 }
 

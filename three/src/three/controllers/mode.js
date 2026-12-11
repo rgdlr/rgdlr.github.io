@@ -6,18 +6,16 @@ export const mode = {
 };
 
 export class ModeController {
-  constructor() {}
+  constructor() {
+    this.state = null;
+  }
 
   init(characterController) {
     this.state = characterController.state;
-    this.state["mode"] = mode.IDLE;
+    this.state.mode = mode.IDLE;
   }
-  tick() {
-    // this.state.mode = mode.IDLE;
-    // if (this.keyListener.isPressed("Shift")) {
-    //   this.state.mode = mode.SHOOTER;
-    // }
-  }
+
+  tick() {}
 }
 
 export const modeController = new ModeController();

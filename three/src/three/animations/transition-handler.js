@@ -34,7 +34,6 @@ export class TransitionHandler {
 
   stop() {
     recorder.remove(this.run);
-    console.log("Stopping TransitionHandler from", this.peerId);
   }
 
   onCycleFinished = () => {
@@ -46,7 +45,7 @@ export class TransitionHandler {
   };
 
   action(animationId, timeScale = 1, cycleFlag = false) {
-    if (this.inProgress) {
+    if (this.inProgress || !this.clips[animationId]) {
       return;
     }
     if (cycleFlag) {
