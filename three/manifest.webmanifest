@@ -1,0 +1,18 @@
+{
+  "name": "Three.js Demo",
+  "short_name": "Three.js",
+  "description": "Interactive Three.js 3D character and animation demo with keyboard and touch movement controls.",
+  "start_url": "/three/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
