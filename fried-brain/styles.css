@@ -9,10 +9,10 @@
   --ink-secondary: #515154;
   --hairline: rgba(0, 0, 0, 0.08);
   --hairline-strong: rgba(0, 0, 0, 0.16);
-  --accent: #0066cc;
+  --accent: #15803d;
   --accent-ink: #ffffff;
   --danger: #c41e3a;
-  --game-normal: #15803d;
+  --game-normal: var(--accent);
   --game-inverted: #b91c1c;
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -48,8 +48,6 @@
     --ink-secondary: #a1a1a6;
     --hairline: rgba(255, 255, 255, 0.12);
     --hairline-strong: rgba(255, 255, 255, 0.22);
-    --accent: #0a84ff;
-    --accent-ink: #ffffff;
     --danger: #ff453a;
   }
 }
@@ -156,11 +154,12 @@ button {
   }
 }
 
-.menu-view {
+.menu-view,
+.fail-view {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   padding-block: var(--space-6);
   gap: var(--space-6);
 }
@@ -252,10 +251,64 @@ button {
   color: var(--ink-secondary);
 }
 
-.menu-footer {
+.menu-footer,
+.fail-footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.menu-showcase {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.showcase-item,
+.fail-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mode-badge {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+}
+
+.mode-badge-normal {
+  background-color: var(--game-normal);
+}
+
+.mode-badge-inverted {
+  background-color: var(--game-inverted);
+}
+
+.badge-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.badge-caption-mode {
+  color: var(--ink-secondary);
+}
+
+.badge-caption-direction {
+  color: var(--ink);
 }
 
 .game-view {
@@ -301,7 +354,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) 0;
+  padding-block: var(--space-4);
 }
 
 .game-exit {
@@ -349,7 +402,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
 }
 
 .instruction-label {
@@ -361,13 +414,13 @@ button {
 }
 
 .instruction-pill {
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
   background: rgba(0, 0, 0, 0.72);
-  border: 2px solid #ffffff;
-  font-size: var(--text-2xl);
+  border: 1.5px solid #ffffff;
+  font-size: var(--text-lg);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .game-controls {
@@ -378,35 +431,12 @@ button {
   padding-bottom: var(--space-5);
 }
 
-.direction-pad {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.pad-btn {
-  min-width: 48px;
-  min-height: 48px;
-  border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-}
-
 .game-hint {
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
-}
-
-.fail-view {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: var(--space-6);
-  gap: var(--space-6);
 }
 
 .fail-summary {

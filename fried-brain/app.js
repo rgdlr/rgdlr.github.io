@@ -4,6 +4,7 @@ const CONFIG = {
   TIME_STEP_MS: 100,
   SWIPE_THRESHOLD_PX: 44,
   SWIPE_MAX_DURATION_MS: 500,
+  BEST_SCORE_KEY: "fried-brain-best-score",
 };
 
 const OPPOSITE_DIRECTION = {
@@ -42,9 +43,25 @@ const DIRECTION_PATH = {
   RIGHT: "M5 12h14M12 5l7 7-7 7",
 };
 
+function loadBestScore() {
+  try {
+    const raw = localStorage.getItem(CONFIG.BEST_SCORE_KEY);
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+  } catch (_) {
+    return 0;
+  }
+}
+
+function saveBestScore(score) {
+  try {
+    localStorage.setItem(CONFIG.BEST_SCORE_KEY, String(score));
+  } catch (_) {}
+}
+
 const state = {
   screen: "MENU",
-  bestScore: 0,
+  bestScore: loadBestScore(),
   score: 0,
   challenge: null,
   failReason: "",
@@ -183,6 +200,7 @@ function handleFail(reason) {
   triggerVibration([90, 40, 90, 40, 160]);
   if (state.score > state.bestScore) {
     state.bestScore = state.score;
+    saveBestScore(state.bestScore);
   }
   state.failReason = reason;
   state.screen = "FAIL";
@@ -196,6 +214,22 @@ function exitToMenu() {
   render();
 }
 
+function createModeBadge(direction, isInverted, size = 34) {
+  const badge = createElement(
+    "div",
+    `mode-badge ${isInverted ? "mode-badge-inverted" : "mode-badge-normal"}`
+  );
+  badge.appendChild(createArrowSvg(direction, size));
+  return badge;
+}
+
+function createBadgeCaption(modeText, directionText) {
+  const caption = createElement("div", "badge-caption");
+  caption.appendChild(createElement("span", "badge-caption-mode", modeText));
+  caption.appendChild(createElement("span", "badge-caption-direction", directionText));
+  return caption;
+}
+
 function renderMenu() {
   const wrapper = createElement("section", "container menu-view view-enter");
 
@@ -206,10 +240,24 @@ function renderMenu() {
     createElement(
       "p",
       "brand-subtitle",
-      "Desliza o pulsa la flecha indicada. En rojo, haz lo contrario."
+      "Desliza o usa las flechas. En rojo, haz lo contrario."
     )
   );
   wrapper.appendChild(header);
+
+  const showcase = createElement("div", "menu-showcase");
+  showcase.setAttribute("aria-hidden", "true");
+  const modes = [
+    { direction: "UP", inverted: false, mode: "Sigue", target: "Arriba" },
+    { direction: "DOWN", inverted: true, mode: "Al revés", target: "Arriba" },
+  ];
+  modes.forEach((itemData) => {
+    const item = createElement("div", "showcase-item");
+    item.appendChild(createModeBadge(itemData.direction, itemData.inverted));
+    item.appendChild(createBadgeCaption(itemData.mode, itemData.target));
+    showcase.appendChild(item);
+  });
+  wrapper.appendChild(showcase);
 
   const footer = createElement("footer", "menu-footer");
   if (state.bestScore > 0) {
@@ -257,29 +305,16 @@ function renderGame() {
   const arrowBadge = createElement("div", "arrow-badge");
   arrowBadge.appendChild(createArrowSvg(state.challenge.direction, 76));
   stage.appendChild(arrowBadge);
+  gameView.appendChild(stage);
 
+  const controls = createElement("footer", "container game-controls");
   const instructionBlock = createElement("div", "instruction-block");
   instructionBlock.appendChild(createElement("p", "instruction-label", "Instrucción"));
   instructionBlock.appendChild(
     createElement("p", "instruction-pill", isInverted ? "¡AL REVÉS!" : "SIGUE")
   );
-  stage.appendChild(instructionBlock);
-  gameView.appendChild(stage);
-
-  const controls = createElement("footer", "container game-controls");
-  const pad = createElement("div", "direction-pad");
-  ["LEFT", "UP", "DOWN", "RIGHT"].forEach((dir) => {
-    const btn = createElement("button", "btn pad-btn");
-    btn.type = "button";
-    btn.setAttribute("aria-label", DIRECTION_LABEL[dir]);
-    btn.appendChild(createArrowSvg(dir, 22));
-    btn.addEventListener("click", () => handleDirectionInput(dir));
-    pad.appendChild(btn);
-  });
-  controls.appendChild(pad);
-  controls.appendChild(
-    createElement("p", "game-hint", "Desliza, usa las flechas o pulsa un botón")
-  );
+  controls.appendChild(instructionBlock);
+  controls.appendChild(createElement("p", "game-hint", "Desliza o usa las flechas"));
   gameView.appendChild(controls);
 
   gameView.addEventListener("touchstart", handleTouchStart, { passive: true });
@@ -304,10 +339,27 @@ function renderFail() {
   summary.appendChild(createElement("p", "brand-subtitle", "Puntos obtenidos"));
   wrapper.appendChild(summary);
 
+  if (state.challenge) {
+    const isInverted = state.challenge.type === "INVERTED";
+    const expectedDirection = isInverted
+      ? OPPOSITE_DIRECTION[state.challenge.direction]
+      : state.challenge.direction;
+    const recap = createElement("div", "fail-recap");
+    recap.appendChild(createModeBadge(state.challenge.direction, isInverted));
+    recap.appendChild(
+      createBadgeCaption(
+        isInverted ? "Al revés" : "Sigue",
+        `Era ${DIRECTION_LABEL[expectedDirection]}`
+      )
+    );
+    wrapper.appendChild(recap);
+  }
+
+  const footer = createElement("footer", "fail-footer");
   const meta = createElement("div", "record-row");
-  meta.appendChild(createElement("span", "section-heading", "Récord"));
+  meta.appendChild(createElement("span", "section-heading", "Mejor marca"));
   meta.appendChild(createElement("span", "record-value", `${state.bestScore} pts`));
-  wrapper.appendChild(meta);
+  footer.appendChild(meta);
 
   const actions = createElement("div", "fail-actions");
   const retryBtn = createElement("button", "btn btn-primary", "Reintentar");
@@ -320,7 +372,8 @@ function renderFail() {
 
   actions.appendChild(retryBtn);
   actions.appendChild(menuBtn);
-  wrapper.appendChild(actions);
+  footer.appendChild(actions);
+  wrapper.appendChild(footer);
 
   app.appendChild(wrapper);
   retryBtn.focus();
