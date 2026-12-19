@@ -1,0 +1,19 @@
+{
+  "name": "Party",
+  "short_name": "Party",
+  "description": "Juego de cartas rápido con retos, verdades y pruebas para grupos.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
