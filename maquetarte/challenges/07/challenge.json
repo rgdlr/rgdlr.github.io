@@ -1,0 +1,42 @@
+{
+  "id": "07",
+  "dayIndex": 7,
+  "answer": "Hijos de la ruina, vol. 2 - EP",
+  "artist": "Natos y Waor & Recycled J",
+  "aliases": [
+    "Natos y Waor & Recycled J - Hijos de la ruina, vol. 2 - EP",
+    "Hijos de la ruina, vol. 2 - EP Natos y Waor & Recycled J",
+    "Hijos de la ruina, vol. 2 - EP"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "07/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "07/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "07/cover-model.glb",
+    "coverFrontImg": "07/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Carretera",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/8d/12/078d1224-78cd-5126-a8d3-12a0ee9d2a17/mzaf_1854779800872453437.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2016,
+    "trackCount": 6,
+    "cachedAt": "2026-12-18T21:24:47.638Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "06",
+  "dayIndex": 6,
+  "answer": "Innadiflames",
+  "artist": "Fyahbwoy",
+  "aliases": [
+    "Fyahbwoy - Innadiflames",
+    "Innadiflames Fyahbwoy",
+    "Innadiflames"
+  ],
+  "genre": "Reggae",
+  "language": "es",
+  "sceneTag": "ES_REGGAE_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "06/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "06/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "06/cover-model.glb",
+    "coverFrontImg": "06/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Intro",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/21/63/d82163aa-a891-269e-1050-7ad6c7d284b9/mzaf_2339931573303017948.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2009,
+    "trackCount": 14,
+    "cachedAt": "2026-12-18T21:24:46.874Z"
+  }
+}

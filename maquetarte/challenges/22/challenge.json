@@ -1,0 +1,42 @@
+{
+  "id": "22",
+  "dayIndex": 22,
+  "answer": "Música para Enfermos",
+  "artist": "Toteking",
+  "aliases": [
+    "Toteking - Música para Enfermos",
+    "Música para Enfermos Toteking",
+    "Música para Enfermos"
+  ],
+  "genre": "Hip-hop",
+  "language": "es",
+  "sceneTag": "ES_HIP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "22/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "22/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "22/cover-model.glb",
+    "coverFrontImg": "22/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Música para Enfermos",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/30/40/04/304004c7-35f3-aa8a-5d8b-529229c60585/mzaf_9859627072628924540.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2004,
+    "trackCount": 14,
+    "cachedAt": "2026-12-18T21:25:01.648Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "10",
+  "dayIndex": 10,
+  "answer": "Ansia Viva",
+  "artist": "DELLAFUENTE",
+  "aliases": [
+    "DELLAFUENTE - Ansia Viva",
+    "Ansia Viva DELLAFUENTE",
+    "Ansia Viva"
+  ],
+  "genre": "Rap alternativo",
+  "language": "es",
+  "sceneTag": "ES_RAP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "10/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "10/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "10/cover-model.glb",
+    "coverFrontImg": "10/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Jaquetona",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/83/38/07833888-fca7-b69b-2c6c-e84b2f07a6fa/mzaf_8643474406791048986.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2016,
+    "trackCount": 13,
+    "cachedAt": "2026-12-18T21:24:50.303Z"
+  }
+}

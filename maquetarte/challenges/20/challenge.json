@@ -1,0 +1,42 @@
+{
+  "id": "20",
+  "dayIndex": 20,
+  "answer": "Melancholia",
+  "artist": "Piezas & Jayder",
+  "aliases": [
+    "Piezas & Jayder - Melancholia",
+    "Melancholia Piezas & Jayder",
+    "Melancholia"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "20/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "20/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "20/cover-model.glb",
+    "coverFrontImg": "20/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Huir o Morir",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/da/50/5ada50d9-6203-9fef-fa6b-5f8209e06ae6/mzaf_4455811980260012324.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2015,
+    "trackCount": 15,
+    "cachedAt": "2026-12-18T21:24:58.757Z"
+  }
+}

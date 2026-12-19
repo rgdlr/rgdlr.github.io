@@ -1,0 +1,42 @@
+{
+  "id": "18",
+  "dayIndex": 18,
+  "answer": "No Encajes",
+  "artist": "Kaze",
+  "aliases": [
+    "Kaze - No Encajes",
+    "No Encajes Kaze",
+    "No Encajes"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "18/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "18/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "18/cover-model.glb",
+    "coverFrontImg": "18/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Venga Lo Que Venga",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a0/71/0d/a0710de1-547f-fa8f-44ed-5f25e0d6c02d/mzaf_13113624813378074785.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2016,
+    "trackCount": 17,
+    "cachedAt": "2026-12-18T21:24:56.805Z"
+  }
+}

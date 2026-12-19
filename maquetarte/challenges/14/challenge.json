@@ -1,0 +1,42 @@
+{
+  "id": "14",
+  "dayIndex": 14,
+  "answer": "Sobre Los Márgenes",
+  "artist": "Sharif",
+  "aliases": [
+    "Sharif - Sobre Los Márgenes",
+    "Sobre Los Márgenes Sharif",
+    "Sobre Los Márgenes"
+  ],
+  "genre": "Urbano latino",
+  "language": "es",
+  "sceneTag": "ES_URBANO_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "14/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "14/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "14/cover-model.glb",
+    "coverFrontImg": "14/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Credo",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/b8/4c/c5b84cae-f025-c4fa-7c78-666eb9c42fe5/mzaf_3263038580156974147.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2013,
+    "trackCount": 15,
+    "cachedAt": "2026-12-18T21:24:54.050Z"
+  }
+}

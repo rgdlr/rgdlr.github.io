@@ -1,0 +1,134 @@
+{
+  "title": "MAQUETARTE",
+  "market": "es-urban",
+  "startDate": "2026-12-01",
+  "timezone": "Europe/Madrid",
+  "itemCount": 25,
+  "challenges": [
+    {
+      "id": "01",
+      "dayIndex": 1,
+      "path": "01/challenge.json"
+    },
+    {
+      "id": "02",
+      "dayIndex": 2,
+      "path": "02/challenge.json"
+    },
+    {
+      "id": "03",
+      "dayIndex": 3,
+      "path": "03/challenge.json"
+    },
+    {
+      "id": "04",
+      "dayIndex": 4,
+      "path": "04/challenge.json"
+    },
+    {
+      "id": "05",
+      "dayIndex": 5,
+      "path": "05/challenge.json"
+    },
+    {
+      "id": "06",
+      "dayIndex": 6,
+      "path": "06/challenge.json"
+    },
+    {
+      "id": "07",
+      "dayIndex": 7,
+      "path": "07/challenge.json"
+    },
+    {
+      "id": "08",
+      "dayIndex": 8,
+      "path": "08/challenge.json"
+    },
+    {
+      "id": "09",
+      "dayIndex": 9,
+      "path": "09/challenge.json"
+    },
+    {
+      "id": "10",
+      "dayIndex": 10,
+      "path": "10/challenge.json"
+    },
+    {
+      "id": "11",
+      "dayIndex": 11,
+      "path": "11/challenge.json"
+    },
+    {
+      "id": "12",
+      "dayIndex": 12,
+      "path": "12/challenge.json"
+    },
+    {
+      "id": "13",
+      "dayIndex": 13,
+      "path": "13/challenge.json"
+    },
+    {
+      "id": "14",
+      "dayIndex": 14,
+      "path": "14/challenge.json"
+    },
+    {
+      "id": "15",
+      "dayIndex": 15,
+      "path": "15/challenge.json"
+    },
+    {
+      "id": "16",
+      "dayIndex": 16,
+      "path": "16/challenge.json"
+    },
+    {
+      "id": "17",
+      "dayIndex": 17,
+      "path": "17/challenge.json"
+    },
+    {
+      "id": "18",
+      "dayIndex": 18,
+      "path": "18/challenge.json"
+    },
+    {
+      "id": "19",
+      "dayIndex": 19,
+      "path": "19/challenge.json"
+    },
+    {
+      "id": "20",
+      "dayIndex": 20,
+      "path": "20/challenge.json"
+    },
+    {
+      "id": "21",
+      "dayIndex": 21,
+      "path": "21/challenge.json"
+    },
+    {
+      "id": "22",
+      "dayIndex": 22,
+      "path": "22/challenge.json"
+    },
+    {
+      "id": "23",
+      "dayIndex": 23,
+      "path": "23/challenge.json"
+    },
+    {
+      "id": "24",
+      "dayIndex": 24,
+      "path": "24/challenge.json"
+    },
+    {
+      "id": "25",
+      "dayIndex": 25,
+      "path": "25/challenge.json"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "08",
+  "dayIndex": 8,
+  "answer": "Vivir para Contarlo/Haciendo Lo Nuestro",
+  "artist": "Violadores del Verso",
+  "aliases": [
+    "Violadores del Verso - Vivir para Contarlo",
+    "Vivir para Contarlo",
+    "Vivir para Contarlo/Haciendo Lo Nuestro"
+  ],
+  "genre": "Urbano latino",
+  "language": "es",
+  "sceneTag": "ES_RAP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "08/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "08/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "08/cover-model.glb",
+    "coverFrontImg": "08/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Vivir para Contarlo",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/45/0e/b9450e91-8d5a-6a64-dd83-aaced7e7e62c/mzaf_1032305761473445007.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "trackCount": 6,
+    "releaseYear": 2006,
+    "cachedAt": "2026-12-18T21:24:48.433Z"
+  }
+}

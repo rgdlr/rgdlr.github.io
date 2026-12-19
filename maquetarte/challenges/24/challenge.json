@@ -1,0 +1,42 @@
+{
+  "id": "24",
+  "dayIndex": 24,
+  "answer": "Cosas Que Contarte",
+  "artist": "Morodo",
+  "aliases": [
+    "Morodo - Cosas Que Contarte",
+    "Cosas Que Contarte Morodo",
+    "Cosas Que Contarte"
+  ],
+  "genre": "Reggae",
+  "language": "es",
+  "sceneTag": "ES_REGGAE_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "24/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "24/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "24/cover-model.glb",
+    "coverFrontImg": "24/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Apertura (feat. Dahani)",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/3e/e8/f33ee8ff-b1de-a6b9-b5c7-f83756ca7fc3/mzaf_9050474632194634936.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2004,
+    "trackCount": 16,
+    "cachedAt": "2026-12-18T21:25:03.393Z"
+  }
+}

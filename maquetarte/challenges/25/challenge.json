@@ -1,0 +1,42 @@
+{
+  "id": "25",
+  "dayIndex": 25,
+  "answer": "Mejor Que el Silencio",
+  "artist": "Nach",
+  "aliases": [
+    "Nach - Mejor Que el Silencio",
+    "Mejor Que el Silencio Nach",
+    "Mejor Que el Silencio"
+  ],
+  "genre": "Urbano latino",
+  "language": "es",
+  "sceneTag": "ES_URBANO_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "25/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "25/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "25/cover-model.glb",
+    "coverFrontImg": "25/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Hambre de Victoria",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/14/bf/4a14bf45-51c6-0939-13fa-8a4a9935724c/mzaf_14603587128793723841.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2011,
+    "trackCount": 18,
+    "cachedAt": "2026-12-18T21:24:53.109Z"
+  }
+}

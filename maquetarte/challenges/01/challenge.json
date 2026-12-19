@@ -1,0 +1,42 @@
+{
+  "id": "01",
+  "dayIndex": 1,
+  "answer": "Catarsis",
+  "artist": "Natos y Waor",
+  "aliases": [
+    "Natos y Waor - Catarsis",
+    "Catarsis Natos y Waor",
+    "Catarsis"
+  ],
+  "genre": "Rap",
+  "language": "es",
+  "sceneTag": "ES_RAP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "01/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "01/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "01/cover-model.glb",
+    "coverFrontImg": "01/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Pupilas Dilatadas",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e2/27/38/e2273810-6362-a4d4-eabe-00bdf632c1b0/mzaf_7909410407308046372.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "trackCount": 9,
+    "releaseYear": 2012,
+    "cachedAt": "2026-12-18T21:24:42.297Z"
+  }
+}

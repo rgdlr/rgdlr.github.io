@@ -1,0 +1,42 @@
+{
+  "id": "04",
+  "dayIndex": 4,
+  "answer": "Poesía Difusa",
+  "artist": "Nach",
+  "aliases": [
+    "Nach - Poesía Difusa",
+    "Poesía Difusa Nach",
+    "Poesía Difusa"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "04/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "04/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "04/cover-model.glb",
+    "coverFrontImg": "04/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "El Regreso",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/ef/5f/70ef5f18-1516-06b4-6ad0-93d804827271/mzaf_5137887612510630491.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2003,
+    "trackCount": 18,
+    "cachedAt": "2026-12-18T21:24:45.164Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "23",
+  "dayIndex": 23,
+  "answer": "Bruja",
+  "artist": "Mala Rodríguez",
+  "aliases": [
+    "Mala Rodríguez - Bruja",
+    "Bruja Mala Rodríguez",
+    "Bruja"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "23/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "23/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "23/cover-model.glb",
+    "coverFrontImg": "23/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Quién Manda (feat. Rapsusklei)",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/17/62/d21762fb-2012-cb34-4158-7fe5b8c2fa2f/mzaf_4223851817572799961.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2013,
+    "trackCount": 13,
+    "cachedAt": "2026-12-18T21:25:02.540Z"
+  }
+}

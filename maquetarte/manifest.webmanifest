@@ -1,0 +1,16 @@
+{
+  "name": "MAQUETARTE",
+  "short_name": "MAQUETARTE",
+  "description": "Juego diario de adivinanza y colección 3D de portadas de música urbana española.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "03",
+  "dayIndex": 3,
+  "answer": "El Círculo",
+  "artist": "Kase.O",
+  "aliases": [
+    "Kase.O - El Círculo",
+    "El Círculo Kase.O",
+    "El Círculo"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_RAP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "03/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "03/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "03/cover-model.glb",
+    "coverFrontImg": "03/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Intro (El Círculo)",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/e9/62/35e962a7-199e-0026-e3b0-735bea86fe5d/mzaf_10194152957576311933.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "trackCount": 17,
+    "releaseYear": 2016,
+    "cachedAt": "2026-12-18T21:24:44.302Z"
+  }
+}

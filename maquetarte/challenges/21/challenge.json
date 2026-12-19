@@ -1,0 +1,42 @@
+{
+  "id": "21",
+  "dayIndex": 21,
+  "answer": "Vicios y Virtudes",
+  "artist": "Violadores del Verso",
+  "aliases": [
+    "Violadores del Verso - Vicios y Virtudes",
+    "Vicios y Virtudes Violadores del Verso",
+    "Vicios y Virtudes"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "21/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "21/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "21/cover-model.glb",
+    "coverFrontImg": "21/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Introducción",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/ea/25/e3ea25e9-549d-4de5-c06e-e418b26d98c3/mzaf_6994162686555235817.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2001,
+    "trackCount": 15,
+    "cachedAt": "2026-12-18T21:24:59.669Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "15",
+  "dayIndex": 15,
+  "answer": "Doble Vida",
+  "artist": "Sho-Hai",
+  "aliases": [
+    "Sho-Hai - Doble Vida",
+    "Doble Vida Sho-Hai",
+    "Doble Vida"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "15/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "15/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "15/cover-model.glb",
+    "coverFrontImg": "15/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Entro",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/98/9e/b5989e23-0336-b74b-3cd9-4e616e254739/mzaf_16399769234179235426.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2011,
+    "trackCount": 15,
+    "cachedAt": "2026-12-18T21:24:54.968Z"
+  }
+}

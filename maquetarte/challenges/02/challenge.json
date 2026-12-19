@@ -1,0 +1,42 @@
+{
+  "id": "02",
+  "dayIndex": 2,
+  "answer": "SFDK: 2005",
+  "artist": "SFDK",
+  "aliases": [
+    "SFDK - SFDK: 2005",
+    "2005",
+    "SFDK 2005"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_RAP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "02/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "02/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "02/cover-model.glb",
+    "coverFrontImg": "02/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Intro",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1c/ce/c1/1ccec1bc-1a74-91c2-3f4c-3f6680df5299/mzaf_4827686223263460477.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "trackCount": 17,
+    "releaseYear": 2005,
+    "cachedAt": "2026-12-18T21:24:43.273Z"
+  }
+}

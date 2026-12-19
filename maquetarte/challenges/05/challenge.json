@@ -1,0 +1,42 @@
+{
+  "id": "05",
+  "dayIndex": 5,
+  "answer": "El Madrileño",
+  "artist": "C. Tangana",
+  "aliases": [
+    "C. Tangana - El Madrileño",
+    "El Madrileño C. Tangana",
+    "El Madrileño"
+  ],
+  "genre": "Urbano latino",
+  "language": "es",
+  "sceneTag": "ES_URBANO_2020S",
+  "reveals": {
+    "day-1": {
+      "svg": "05/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "05/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "05/cover-model.glb",
+    "coverFrontImg": "05/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Demasiadas Mujeres",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/72/5e/0e725eac-a487-d601-4230-9537619abed4/mzaf_9702701530099147698.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2020s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "trackCount": 13,
+    "releaseYear": 2021,
+    "cachedAt": "2026-12-18T21:24:45.970Z"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "19",
+  "dayIndex": 19,
+  "answer": "Un Día En Suburbia",
+  "artist": "Nach",
+  "aliases": [
+    "Nach - Un Día En Suburbia",
+    "Un Día En Suburbia Nach",
+    "Un Día En Suburbia"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2000S",
+  "reveals": {
+    "day-1": {
+      "svg": "19/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "19/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "19/cover-model.glb",
+    "coverFrontImg": "19/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "Amanece",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/f6/4d/1cf64de7-7373-ecdc-4de5-afef037a1198/mzaf_5914141797835299246.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2000s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2008,
+    "trackCount": 16,
+    "cachedAt": "2026-12-18T21:24:57.738Z"
+  }
+}

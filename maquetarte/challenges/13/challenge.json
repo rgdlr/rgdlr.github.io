@@ -1,0 +1,42 @@
+{
+  "id": "13",
+  "dayIndex": 13,
+  "answer": "Melancolía",
+  "artist": "Rapsusklei",
+  "aliases": [
+    "Rapsusklei - Melancolía",
+    "Melancolía Rapsusklei",
+    "Melancolía"
+  ],
+  "genre": "Hip-hop/Rap",
+  "language": "es",
+  "sceneTag": "ES_HIP_2010S",
+  "reveals": {
+    "day-1": {
+      "svg": "13/day-1.svg",
+      "diffNote": "Boceto técnico vectorial."
+    },
+    "day-2": {
+      "png": "13/day-2.png",
+      "diffNote": "Vista isométrica."
+    }
+  },
+  "collectionAssets": {
+    "coverModelGlb": "13/cover-model.glb",
+    "coverFrontImg": "13/front.jpg",
+    "audioPreviews": [
+      {
+        "title": "A Fuego",
+        "src": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/54/81/8a5481b7-513c-fac0-6ffd-0c897f6a0bf3/mzaf_17651124061035922554.plus.aac.p.m4a"
+      }
+    ]
+  },
+  "musicMeta": {
+    "decade": "2010s",
+    "country": "ESP",
+    "format": "LP / Digital",
+    "releaseYear": 2014,
+    "trackCount": 12,
+    "cachedAt": "2026-12-18T21:24:52.243Z"
+  }
+}
