@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MAQUETARTE</title>
+    <script>
+      (function () {
+        var segments = window.location.pathname.split("/").filter(Boolean);
+        var base = segments.length > 0 ? "/" + segments[0] + "/" : "/";
+        try {
+          window.sessionStorage.setItem(
+            "maquetarte-redirect",
+            window.location.pathname + window.location.search
+          );
+        } catch (e) {}
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

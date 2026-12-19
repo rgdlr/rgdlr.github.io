@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_RAP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "01/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "01/day-2.png",
+    "model": {
+      "png": "01/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "01/cover-model.glb",
-    "coverFrontImg": "01/front.jpg",
+    "coverModelGlb": "01/model.glb",
+    "coverFrontImg": "01/cover.jpg",
     "audioPreviews": [
       {
         "title": "Pupilas Dilatadas",

@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "13/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "13/day-2.png",
+    "model": {
+      "png": "13/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "13/cover-model.glb",
-    "coverFrontImg": "13/front.jpg",
+    "coverModelGlb": "13/model.glb",
+    "coverFrontImg": "13/cover.jpg",
     "audioPreviews": [
       {
         "title": "A Fuego",

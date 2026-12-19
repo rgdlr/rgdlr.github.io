@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "23/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "23/day-2.png",
+    "model": {
+      "png": "23/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "23/cover-model.glb",
-    "coverFrontImg": "23/front.jpg",
+    "coverModelGlb": "23/model.glb",
+    "coverFrontImg": "23/cover.jpg",
     "audioPreviews": [
       {
         "title": "Quién Manda (feat. Rapsusklei)",

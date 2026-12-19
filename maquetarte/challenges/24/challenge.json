@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_REGGAE_2000S",
   "reveals": {
-    "day-1": {
-      "svg": "24/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "24/day-2.png",
+    "model": {
+      "png": "24/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "24/cover-model.glb",
-    "coverFrontImg": "24/front.jpg",
+    "coverModelGlb": "24/model.glb",
+    "coverFrontImg": "24/cover.jpg",
     "audioPreviews": [
       {
         "title": "Apertura (feat. Dahani)",

@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "20/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "20/day-2.png",
+    "model": {
+      "png": "20/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "20/cover-model.glb",
-    "coverFrontImg": "20/front.jpg",
+    "coverModelGlb": "20/model.glb",
+    "coverFrontImg": "20/cover.jpg",
     "audioPreviews": [
       {
         "title": "Huir o Morir",

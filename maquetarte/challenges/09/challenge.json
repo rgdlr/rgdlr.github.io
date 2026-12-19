@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_URBANO_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "09/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "09/day-2.png",
+    "model": {
+      "png": "09/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "09/cover-model.glb",
-    "coverFrontImg": "09/front.jpg",
+    "coverModelGlb": "09/model.glb",
+    "coverFrontImg": "09/cover.jpg",
     "audioPreviews": [
       {
         "title": "Héroe",

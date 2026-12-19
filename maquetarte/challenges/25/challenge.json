@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_URBANO_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "25/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "25/day-2.png",
+    "model": {
+      "png": "25/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "25/cover-model.glb",
-    "coverFrontImg": "25/front.jpg",
+    "coverModelGlb": "25/model.glb",
+    "coverFrontImg": "25/cover.jpg",
     "audioPreviews": [
       {
         "title": "Hambre de Victoria",

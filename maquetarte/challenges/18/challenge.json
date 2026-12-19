@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "18/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "18/day-2.png",
+    "model": {
+      "png": "18/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "18/cover-model.glb",
-    "coverFrontImg": "18/front.jpg",
+    "coverModelGlb": "18/model.glb",
+    "coverFrontImg": "18/cover.jpg",
     "audioPreviews": [
       {
         "title": "Venga Lo Que Venga",

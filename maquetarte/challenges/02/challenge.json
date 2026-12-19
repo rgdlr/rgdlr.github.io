@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_RAP_2000S",
   "reveals": {
-    "day-1": {
-      "svg": "02/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "02/day-2.png",
+    "model": {
+      "png": "02/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "02/cover-model.glb",
-    "coverFrontImg": "02/front.jpg",
+    "coverModelGlb": "02/model.glb",
+    "coverFrontImg": "02/cover.jpg",
     "audioPreviews": [
       {
         "title": "Intro",

@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2000S",
   "reveals": {
-    "day-1": {
-      "svg": "21/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "21/day-2.png",
+    "model": {
+      "png": "21/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "21/cover-model.glb",
-    "coverFrontImg": "21/front.jpg",
+    "coverModelGlb": "21/model.glb",
+    "coverFrontImg": "21/cover.jpg",
     "audioPreviews": [
       {
         "title": "Introducción",

@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_URBANO_2020S",
   "reveals": {
-    "day-1": {
-      "svg": "05/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "05/day-2.png",
+    "model": {
+      "png": "05/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "05/cover-model.glb",
-    "coverFrontImg": "05/front.jpg",
+    "coverModelGlb": "05/model.glb",
+    "coverFrontImg": "05/cover.jpg",
     "audioPreviews": [
       {
         "title": "Demasiadas Mujeres",

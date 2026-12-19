@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2000S",
   "reveals": {
-    "day-1": {
-      "svg": "22/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "22/day-2.png",
+    "model": {
+      "png": "22/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "22/cover-model.glb",
-    "coverFrontImg": "22/front.jpg",
+    "coverModelGlb": "22/model.glb",
+    "coverFrontImg": "22/cover.jpg",
     "audioPreviews": [
       {
         "title": "Música para Enfermos",

@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_RAP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "10/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "10/day-2.png",
+    "model": {
+      "png": "10/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "10/cover-model.glb",
-    "coverFrontImg": "10/front.jpg",
+    "coverModelGlb": "10/model.glb",
+    "coverFrontImg": "10/cover.jpg",
     "audioPreviews": [
       {
         "title": "Jaquetona",

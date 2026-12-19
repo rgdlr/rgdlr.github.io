@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2010S",
   "reveals": {
-    "day-1": {
-      "svg": "15/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "15/day-2.png",
+    "model": {
+      "png": "15/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "15/cover-model.glb",
-    "coverFrontImg": "15/front.jpg",
+    "coverModelGlb": "15/model.glb",
+    "coverFrontImg": "15/cover.jpg",
     "audioPreviews": [
       {
         "title": "Entro",

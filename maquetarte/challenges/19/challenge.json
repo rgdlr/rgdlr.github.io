@@ -12,18 +12,14 @@
   "language": "es",
   "sceneTag": "ES_HIP_2000S",
   "reveals": {
-    "day-1": {
-      "svg": "19/day-1.svg",
-      "diffNote": "Boceto técnico vectorial."
-    },
-    "day-2": {
-      "png": "19/day-2.png",
+    "model": {
+      "png": "19/model.png",
       "diffNote": "Vista isométrica."
     }
   },
   "collectionAssets": {
-    "coverModelGlb": "19/cover-model.glb",
-    "coverFrontImg": "19/front.jpg",
+    "coverModelGlb": "19/model.glb",
+    "coverFrontImg": "19/cover.jpg",
     "audioPreviews": [
       {
         "title": "Amanece",
