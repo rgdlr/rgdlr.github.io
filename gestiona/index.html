@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="gestiona: organiza tus proyectos y tareas de forma simple, privada y directa desde tu navegador." />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="gestiona" />
+  <title>gestiona — Organizador de Proyectos</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h6' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='21.5' cy='21' r='2.5' fill='%23818cf8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <div class="sticky top-0 z-20 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6">
+      <header id="app-header" class="flex items-center gap-3 py-2.5">
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none">
+              <path d="M7 10h18M7 16h12M7 22h7" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-white dark:text-slate-900" />
+              <circle cx="22.5" cy="22" r="3" fill="#818cf8" />
+            </svg>
+          </div>
+          <h1 id="app-title" class="text-lg font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap transition-opacity duration-200">
+            gestiona
+          </h1>
+        </div>
+
+        <div class="flex-1 min-w-0 flex justify-end">
+          <div id="search-container" class="relative w-28 sm:w-40 transition-all duration-200">
+            <input id="search-input" type="search" placeholder="Buscar..."
+              class="w-full h-[44px] pl-9 pr-3 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative shrink-0">
+          <button id="btn-more-menu" type="button" aria-label="Menú principal" aria-expanded="false"
+            class="h-[44px] w-[44px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+            </svg>
+          </button>
+
+          <div id="more-menu"
+            class="hidden absolute right-0 mt-1.5 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2 z-30 space-y-1">
+            <button id="btn-open-new-project" type="button"
+              class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+              Nuevo proyecto
+            </button>
+
+            <div class="pt-1 border-t border-slate-100 dark:border-slate-800">
+              <div class="relative">
+                <select id="filter-select" aria-label="Filtrar por estado"
+                  class="appearance-none w-full text-left pl-3 pr-8 py-2 rounded-xl text-sm font-medium bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition cursor-pointer">
+                </select>
+                <svg class="w-4 h-4 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
+              <button id="btn-export" type="button"
+                class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                Guardar copia
+              </button>
+              <label class="block w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                Cargar copia
+                <input id="input-import" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <div class="max-w-lg md:max-w-3xl mx-auto px-4 sm:px-6 py-4">
+    <main>
+      <div id="projects-grid" class="flex flex-col gap-2.5"></div>
+
+      <div id="empty-state" class="hidden text-center py-10 px-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+        <p class="text-sm font-medium text-slate-700 dark:text-slate-300">No hay proyectos aquí</p>
+        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Abre el menú «•••» para crear uno.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="modal-title" class="text-lg font-semibold text-slate-900 dark:text-white">Nuevo proyecto</h2>
+        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" aria-label="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="project-form" class="space-y-4">
+        <input type="hidden" id="project-id" />
+        <div>
+          <label for="project-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nombre</label>
+          <input id="project-name" type="text" required maxlength="100" placeholder="Ej. Rediseño web personal"
+            class="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+        </div>
+
+        <div>
+          <label for="project-desc" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Descripción (opcional)</label>
+          <textarea id="project-desc" rows="2" maxlength="300" placeholder="Objetivo breve del proyecto..."
+            class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="project-status" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Estado inicial</label>
+          <div class="relative">
+            <select id="project-status"
+              class="appearance-none w-full h-[44px] pl-3.5 pr-9 text-base sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition cursor-pointer">
+              <option value="backlog">Pendientes (Sin empezar)</option>
+              <option value="in_progress">En curso</option>
+              <option value="paused">En pausa</option>
+              <option value="completed">Completado</option>
+            </select>
+            <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="project-start-date" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Fecha de inicio</label>
+            <input id="project-start-date" type="date"
+              class="w-full h-[44px] px-3.5 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+          </div>
+          <div>
+            <label for="project-end-date" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Fecha de fin (opcional)</label>
+            <input id="project-end-date" type="date"
+              class="w-full h-[44px] px-3.5 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button id="btn-delete-in-modal" type="button"
+            class="hidden h-[44px] px-3.5 text-sm font-medium rounded-xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-slate-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer">
+            Eliminar
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="btn-cancel-modal" type="button"
+              class="h-[44px] px-4 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit"
+              class="h-[44px] px-4 text-sm font-semibold rounded-xl border border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition cursor-pointer">
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+      <h3 class="text-base font-semibold text-slate-900 dark:text-white">Confirmar acción</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-400 mt-2"></p>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="btn-confirm-cancel" type="button"
+          class="h-[44px] px-4 text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btn-confirm-ok" type="button"
+          class="h-[44px] px-4 text-sm font-semibold rounded-xl border border-rose-600 bg-rose-600 text-white hover:bg-rose-500 transition cursor-pointer">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl text-sm font-medium shadow-lg bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition"></div>
+
+  <script>
+    const PROJECT_STATUSES = {
+      backlog: {
+        label: 'Pendientes',
+        badgeClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+      },
+      in_progress: {
+        label: 'En curso',
+        badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300',
+      },
+      paused: {
+        label: 'En pausa',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300',
+      },
+      completed: {
+        label: 'Completado',
+        badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
+      },
+    };
+
+    const STORAGE_KEY = 'zenprojects_data_v1';
+
+    const generateId = () =>
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+    class LocalStorageProjectRepository {
+      constructor(storageKey = STORAGE_KEY) {
+        this.storageKey = storageKey;
+      }
+
+      loadAll() {
+        try {
+          const raw = localStorage.getItem(this.storageKey);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error('Error leyendo localStorage:', err);
+          return [];
+        }
+      }
+
+      saveAll(projects) {
+        try {
+          localStorage.setItem(this.storageKey, JSON.stringify(projects));
+          return true;
+        } catch (err) {
+          console.error('Error guardando en localStorage:', err);
+          return false;
+        }
+      }
+    }
+
+    class ProjectService {
+      constructor(repository) {
+        this.repository = repository;
+        this.projects = this.repository.loadAll();
+      }
+
+      getAll() {
+        return this.projects;
+      }
+
+      _persist() {
+        return this.repository.saveAll(this.projects);
+      }
+
+      addProject({ name, description = '', status = 'backlog', startDate = '', endDate = '' }) {
+        const project = {
+          id: generateId(),
+          name: name.trim(),
+          description: description.trim(),
+          status: PROJECT_STATUSES[status] ? status : 'backlog',
+          startDate: startDate || '',
+          endDate: endDate || '',
+          createdAt: Date.now(),
+          tasks: [],
+        };
+        this.projects.unshift(project);
+        this._persist();
+        return project;
+      }
+
+      updateProject(id, updates) {
+        const project = this.projects.find((p) => p.id === id);
+        if (!project) return null;
+        if (typeof updates.name === 'string') project.name = updates.name.trim();
+        if (typeof updates.description === 'string') project.description = updates.description.trim();
+        if (updates.status && PROJECT_STATUSES[updates.status]) project.status = updates.status;
+        if (typeof updates.startDate === 'string') project.startDate = updates.startDate;
+        if (typeof updates.endDate === 'string') project.endDate = updates.endDate;
+        this._persist();
+        return project;
+      }
+
+      deleteProject(id) {
+        this.projects = this.projects.filter((p) => p.id !== id);
+        this._persist();
+      }
+
+      addTask(projectId, title) {
+        const project = this.projects.find((p) => p.id === projectId);
+        if (!project || !title.trim()) return null;
+        const task = { id: generateId(), title: title.trim(), done: false };
+        project.tasks.push(task);
+        this._persist();
+        return task;
+      }
+
+      toggleTask(projectId, taskId) {
+        const project = this.projects.find((p) => p.id === projectId);
+        if (!project) return null;
+        const task = project.tasks.find((t) => t.id === taskId);
+        if (!task) return null;
+        task.done = !task.done;
+        this._persist();
+        return task;
+      }
+
+      deleteTask(projectId, taskId) {
+        const project = this.projects.find((p) => p.id === projectId);
+        if (!project) return;
+        project.tasks = project.tasks.filter((t) => t.id !== taskId);
+        this._persist();
+      }
+
+      replaceAll(newProjects) {
+        if (!Array.isArray(newProjects)) throw new Error('Formato de datos inválido');
+        this.projects = newProjects;
+        this._persist();
+      }
+    }
+
+    class ProjectAppUI {
+      constructor(service) {
+        this.service = service;
+        this.currentFilter = 'all';
+        this.searchQuery = '';
+        this.expandedProjectId = null;
+        this.pendingConfirmCallback = null;
+
+        this._cacheElements();
+        this._bindEvents();
+        this.render();
+      }
+
+      _cacheElements() {
+        this.filterSelect = document.getElementById('filter-select');
+        this.projectsGrid = document.getElementById('projects-grid');
+        this.emptyState = document.getElementById('empty-state');
+        this.appTitle = document.getElementById('app-title');
+        this.searchContainer = document.getElementById('search-container');
+        this.searchInput = document.getElementById('search-input');
+
+        this.btnMoreMenu = document.getElementById('btn-more-menu');
+        this.moreMenu = document.getElementById('more-menu');
+
+        this.projectModal = document.getElementById('project-modal');
+        this.modalTitle = document.getElementById('modal-title');
+        this.projectForm = document.getElementById('project-form');
+        this.projectIdInput = document.getElementById('project-id');
+        this.projectNameInput = document.getElementById('project-name');
+        this.projectDescInput = document.getElementById('project-desc');
+        this.projectStatusInput = document.getElementById('project-status');
+        this.projectStartDateInput = document.getElementById('project-start-date');
+        this.projectEndDateInput = document.getElementById('project-end-date');
+        this.btnDeleteInModal = document.getElementById('btn-delete-in-modal');
+
+        this.confirmModal = document.getElementById('confirm-modal');
+        this.confirmMessage = document.getElementById('confirm-message');
+        this.btnConfirmCancel = document.getElementById('btn-confirm-cancel');
+        this.btnConfirmOk = document.getElementById('btn-confirm-ok');
+
+        this.toastEl = document.getElementById('toast');
+      }
+
+      _closeMoreMenu() {
+        this.moreMenu.classList.add('hidden');
+        this.btnMoreMenu.setAttribute('aria-expanded', 'false');
+      }
+
+      _bindEvents() {
+        document.getElementById('btn-open-new-project').addEventListener('click', () => {
+          this._closeMoreMenu();
+          this.openModal();
+        });
+        document.getElementById('btn-close-modal').addEventListener('click', () => this.closeModal());
+        document.getElementById('btn-cancel-modal').addEventListener('click', () => this.closeModal());
+        this.projectForm.addEventListener('submit', (e) => this._handleProjectSubmit(e));
+        this.btnDeleteInModal.addEventListener('click', () => {
+          const id = this.projectIdInput.value;
+          const name = this.projectNameInput.value;
+          if (!id) return;
+          this.openConfirm(`¿Eliminar "${name}" y todas sus tareas?`, () => {
+            this.service.deleteProject(id);
+            if (this.expandedProjectId === id) this.expandedProjectId = null;
+            this.closeModal();
+            this.showToast('Proyecto eliminado');
+            this.render();
+          });
+        });
+
+        this.btnConfirmCancel.addEventListener('click', () => this.closeConfirm());
+        this.btnConfirmOk.addEventListener('click', () => {
+          const callback = this.pendingConfirmCallback;
+          this.closeConfirm();
+          if (typeof callback === 'function') callback();
+        });
+
+        this.projectModal.addEventListener('click', (e) => {
+          if (e.target === this.projectModal) this.closeModal();
+        });
+        this.confirmModal.addEventListener('click', (e) => {
+          if (e.target === this.confirmModal) this.closeConfirm();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          if (!this.confirmModal.classList.contains('hidden')) {
+            this.closeConfirm();
+          } else if (!this.projectModal.classList.contains('hidden')) {
+            this.closeModal();
+          }
+          this._closeMoreMenu();
+        });
+
+        this.btnMoreMenu.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = this.moreMenu.classList.toggle('hidden');
+          this.btnMoreMenu.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.addEventListener('click', () => this._closeMoreMenu());
+        this.moreMenu.addEventListener('click', (e) => e.stopPropagation());
+
+        this.searchInput.addEventListener('focus', () => {
+          this.appTitle.classList.add('hidden');
+          this.searchContainer.classList.remove('w-28', 'sm:w-40');
+          this.searchContainer.classList.add('w-full');
+        });
+        this.searchInput.addEventListener('blur', () => {
+          if (!this.searchInput.value.trim()) {
+            this.searchContainer.classList.remove('w-full');
+            this.searchContainer.classList.add('w-28', 'sm:w-40');
+            this.appTitle.classList.remove('hidden');
+          }
+        });
+        this.searchInput.addEventListener('input', (e) => {
+          this.searchQuery = e.target.value.trim().toLowerCase();
+          this.renderProjects();
+        });
+
+        this.filterSelect.addEventListener('change', (e) => {
+          this.currentFilter = e.target.value;
+          this._closeMoreMenu();
+          this.renderProjects();
+        });
+
+        document.getElementById('btn-export').addEventListener('click', () => this._exportJson());
+        document.getElementById('input-import').addEventListener('change', (e) => this._importJson(e));
+      }
+
+      openModal(project = null) {
+        if (project) {
+          this.modalTitle.textContent = 'Editar proyecto';
+          this.projectIdInput.value = project.id;
+          this.projectNameInput.value = project.name;
+          this.projectDescInput.value = project.description || '';
+          this.projectStatusInput.value = project.status;
+          this.projectStartDateInput.value = project.startDate || '';
+          this.projectEndDateInput.value = project.endDate || '';
+          this.btnDeleteInModal.classList.remove('hidden');
+        } else {
+          this.modalTitle.textContent = 'Nuevo proyecto';
+          this.projectForm.reset();
+          this.projectIdInput.value = '';
+          this.projectStatusInput.value = this.currentFilter !== 'all' ? this.currentFilter : 'backlog';
+          this.projectStartDateInput.value = new Date().toISOString().slice(0, 10);
+          this.projectEndDateInput.value = '';
+          this.btnDeleteInModal.classList.add('hidden');
+        }
+        this.projectModal.classList.remove('hidden');
+        this.projectModal.classList.add('flex');
+        setTimeout(() => this.projectNameInput.focus(), 50);
+      }
+
+      closeModal() {
+        this.projectModal.classList.add('hidden');
+        this.projectModal.classList.remove('flex');
+      }
+
+      openConfirm(message, onConfirm) {
+        this.confirmMessage.textContent = message;
+        this.pendingConfirmCallback = onConfirm;
+        this.confirmModal.classList.remove('hidden');
+        this.confirmModal.classList.add('flex');
+      }
+
+      closeConfirm() {
+        this.confirmModal.classList.add('hidden');
+        this.confirmModal.classList.remove('flex');
+        this.pendingConfirmCallback = null;
+      }
+
+      showToast(message) {
+        this.toastEl.textContent = message;
+        this.toastEl.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => this.toastEl.classList.add('hidden'), 2400);
+      }
+
+      _handleProjectSubmit(e) {
+        e.preventDefault();
+        const id = this.projectIdInput.value;
+        const payload = {
+          name: this.projectNameInput.value,
+          description: this.projectDescInput.value,
+          status: this.projectStatusInput.value,
+          startDate: this.projectStartDateInput.value,
+          endDate: this.projectEndDateInput.value,
+        };
+
+        if (!payload.name.trim()) return;
+
+        if (payload.startDate && payload.endDate && payload.endDate < payload.startDate) {
+          this.showToast('La fecha de fin no puede ser anterior al inicio');
+          return;
+        }
+
+        if (id) {
+          this.service.updateProject(id, payload);
+          this.showToast('Proyecto actualizado');
+        } else {
+          this.service.addProject(payload);
+          this.showToast('Proyecto creado');
+        }
+
+        this.closeModal();
+        this.render();
+      }
+
+      _exportJson() {
+        try {
+          const data = JSON.stringify(this.service.getAll(), null, 2);
+          const blob = new Blob([data], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `gestiona-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          this._closeMoreMenu();
+          this.showToast('Copia guardada');
+        } catch (err) {
+          console.error(err);
+          this.showToast('No se pudo guardar la copia');
+        }
+      }
+
+      _normalizeImportedProjects(parsed) {
+        return parsed
+          .filter((p) => p && typeof p === 'object' && typeof p.name === 'string' && p.name.trim())
+          .map((p) => ({
+            id: typeof p.id === 'string' && p.id ? p.id : generateId(),
+            name: p.name.trim().slice(0, 100),
+            description: typeof p.description === 'string' ? p.description.trim().slice(0, 300) : '',
+            status: PROJECT_STATUSES[p.status] ? p.status : 'backlog',
+            startDate: typeof p.startDate === 'string' ? p.startDate : '',
+            endDate: typeof p.endDate === 'string' ? p.endDate : '',
+            createdAt: typeof p.createdAt === 'number' ? p.createdAt : Date.now(),
+            tasks: Array.isArray(p.tasks)
+              ? p.tasks
+                  .filter((t) => t && typeof t === 'object' && typeof t.title === 'string' && t.title.trim())
+                  .map((t) => ({
+                    id: typeof t.id === 'string' && t.id ? t.id : generateId(),
+                    title: t.title.trim().slice(0, 140),
+                    done: Boolean(t.done),
+                  }))
+              : [],
+          }));
+      }
+
+      _importJson(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error('Debe ser una lista de proyectos');
+
+            this.service.replaceAll(this._normalizeImportedProjects(parsed));
+            this.expandedProjectId = null;
+            this._closeMoreMenu();
+            this.render();
+            this.showToast('Copia cargada correctamente');
+          } catch (err) {
+            console.error(err);
+            this.showToast('El archivo no es válido');
+          } finally {
+            event.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      _escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      render() {
+        this.renderFilters();
+        this.renderProjects();
+      }
+
+      renderFilters() {
+        const projects = this.service.getAll();
+        const counts = { all: projects.length };
+        Object.keys(PROJECT_STATUSES).forEach((k) => {
+          counts[k] = projects.filter((p) => p.status === k).length;
+        });
+
+        const options = [
+          { key: 'all', label: 'Todos' },
+          ...Object.entries(PROJECT_STATUSES).map(([key, meta]) => ({ key, label: meta.label })),
+        ];
+
+        this.filterSelect.innerHTML = options
+          .map(
+            (opt) =>
+              `<option value="${opt.key}" ${this.currentFilter === opt.key ? 'selected' : ''}>${opt.label} (${counts[opt.key] || 0})</option>`
+          )
+          .join('');
+      }
+
+      renderProjects() {
+        let projects = this.service.getAll();
+
+        if (this.currentFilter !== 'all') {
+          projects = projects.filter((p) => p.status === this.currentFilter);
+        }
+
+        if (this.searchQuery) {
+          projects = projects.filter(
+            (p) =>
+              p.name.toLowerCase().includes(this.searchQuery) ||
+              (p.description || '').toLowerCase().includes(this.searchQuery) ||
+              p.tasks.some((t) => t.title.toLowerCase().includes(this.searchQuery))
+          );
+        }
+
+        if (projects.length === 0) {
+          this.projectsGrid.innerHTML = '';
+          this.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        this.emptyState.classList.add('hidden');
+        this.projectsGrid.innerHTML = projects.map((p) => this._buildProjectCard(p)).join('');
+
+        projects.forEach((project) => this._bindProjectCardEvents(project));
+      }
+
+      _bindProjectCardEvents(project) {
+        const card = this.projectsGrid.querySelector(`[data-project-id="${project.id}"]`);
+        if (!card) return;
+
+        const toggleExpand = () => {
+          this.expandedProjectId = this.expandedProjectId === project.id ? null : project.id;
+          this.renderProjects();
+        };
+        card.querySelector('.btn-toggle-detail')?.addEventListener('click', toggleExpand);
+        card.querySelector('.btn-toggle-chevron')?.addEventListener('click', toggleExpand);
+
+        card.querySelector('.btn-edit')?.addEventListener('click', () => {
+          this.openModal(project);
+        });
+
+        card.querySelector('.task-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = e.target.querySelector('input');
+          const title = input.value.trim();
+          if (!title) return;
+          this.service.addTask(project.id, title);
+          this.renderProjects();
+          const updatedCard = this.projectsGrid.querySelector(`[data-project-id="${project.id}"]`);
+          updatedCard?.querySelector('.task-form input')?.focus();
+        });
+
+        card.querySelectorAll('.task-checkbox').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            this.service.toggleTask(project.id, cb.dataset.taskId);
+            this.renderProjects();
+          });
+        });
+
+        card.querySelectorAll('.btn-delete-task').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.service.deleteTask(project.id, btn.dataset.taskId);
+            this.renderProjects();
+          });
+        });
+      }
+
+      _buildProjectCard(project) {
+        const meta = PROJECT_STATUSES[project.status] || PROJECT_STATUSES.backlog;
+        const total = project.tasks.length;
+        const done = project.tasks.filter((t) => t.done).length;
+        const progress = total === 0 ? 0 : Math.round((done / total) * 100);
+        const isExpanded = this.expandedProjectId === project.id;
+
+        const tasksHtml =
+          project.tasks.length === 0
+            ? `<p class="text-xs text-slate-400 dark:text-slate-500 py-2">Sin tareas aún.</p>`
+            : project.tasks
+                .map(
+                  (t) => `
+                <li class="group flex items-center justify-between gap-2 py-2 px-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                  <label class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer">
+                    <input type="checkbox" class="task-checkbox w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                      data-task-id="${t.id}" ${t.done ? 'checked' : ''} />
+                    <span class="text-sm truncate ${
+                      t.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-700 dark:text-slate-200'
+                    }">${this._escapeHtml(t.title)}</span>
+                  </label>
+                  <button type="button" data-task-id="${t.id}" aria-label="Eliminar tarea"
+                    class="btn-delete-task opacity-50 group-hover:opacity-100 p-1.5 rounded-lg text-slate-400 hover:text-rose-500 cursor-pointer transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </li>`
+                )
+                .join('');
+
+        return `
+          <article data-project-id="${project.id}"
+            class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 transition overflow-hidden">
+
+            <div class="flex items-center hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+              <button type="button" aria-expanded="${isExpanded}"
+                class="btn-toggle-detail flex-1 min-w-0 text-left pl-4 sm:pl-5 pr-2 py-4 flex items-center justify-between gap-3 cursor-pointer">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2.5">
+                    <h2 class="text-[15px] font-medium text-slate-900 dark:text-white truncate">
+                      ${this._escapeHtml(project.name)}
+                    </h2>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-medium shrink-0 ${meta.badgeClass}">
+                      ${meta.label}
+                    </span>
+                  </div>
+                  <div class="mt-2.5 flex items-center gap-2.5">
+                    <div class="w-full max-w-[140px] h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-slate-900 dark:bg-white transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+                    <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500 tabular-nums">${done}/${total}</span>
+                  </div>
+                </div>
+              </button>
+
+              <div class="flex items-center gap-1 pr-3 sm:pr-4 shrink-0">
+                <button type="button" aria-label="Editar proyecto"
+                  class="btn-edit p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                  </svg>
+                </button>
+                <button type="button" aria-label="${isExpanded ? 'Contraer proyecto' : 'Desplegar proyecto'}"
+                  class="btn-toggle-chevron p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                  <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}"
+                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            ${
+              isExpanded
+                ? `
+            <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+              <ul class="space-y-0.5">
+                ${tasksHtml}
+              </ul>
+
+              <form class="task-form flex gap-2">
+                <input type="text" placeholder="Añadir tarea..." required maxlength="140"
+                  class="flex-1 min-w-0 h-[44px] px-3.5 text-base sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+                <button type="submit"
+                  class="h-[44px] px-4 text-sm font-semibold rounded-xl border border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition cursor-pointer shrink-0">
+                  Añadir
+                </button>
+              </form>
+            </div>`
+                : ''
+            }
+          </article>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const repository = new LocalStorageProjectRepository();
+      const service = new ProjectService(repository);
+      new ProjectAppUI(service);
+    });
+  </script>
+</body>
+</html>
