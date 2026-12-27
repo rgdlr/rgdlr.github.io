@@ -436,13 +436,13 @@ function animateCountUp(el) {
   if (Number.isNaN(target) || target <= 0) {
     return;
   }
-  const duration = 900;
+  const duration = 1900;
   const start = performance.now();
   el.textContent = "0";
 
   function frame(now) {
     const t = clamp((now - start) / duration, 0, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
+    const eased = 1 - Math.pow(1 - t, 2.4);
     el.textContent = String(Math.round(target * eased));
     if (t < 1) {
       window.requestAnimationFrame(frame);
@@ -464,7 +464,7 @@ if (!prefersReducedMotion && "IntersectionObserver" in window && countUpEls.leng
         }
       });
     },
-    { threshold: 0.4 },
+    { threshold: 0.25 },
   );
   countUpEls.forEach((el) => countObserver.observe(el));
 }
