@@ -1,9 +1,9 @@
-const CACHE_NAME = 'kauze-v1';
+const CACHE_NAME = 'kauze-v2';
 const BASE = '/kauze';
 const PRECACHE_URLS = [
   `${BASE}/`,
+  `${BASE}/roadmap/`,
   `${BASE}/projects/`,
-  `${BASE}/review/`,
   `${BASE}/settings/`,
   `${BASE}/about/`,
   `${BASE}/icon.svg`,
