@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>2048 — Puzzle clásico de fichas</title>
+    <meta
+      name="description"
+      content="Juega a 2048, el puzzle clásico de fichas deslizantes. Une números iguales hasta alcanzar la ficha 2048."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rgdlr.github.io/games/2048/" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="2048 — Puzzle clásico de fichas" />
+    <meta
+      property="og:description"
+      content="Une fichas con el mismo número para llegar a 2048. Rápido, minimalista y adaptable a móvil y escritorio."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rgdlr.github.io/games/2048/" />
+    <meta property="og:site_name" content="2048" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="https://rgdlr.github.io/games/2048/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="2048 — Tablero minimalista con fichas deslizantes de números."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2048 — Puzzle clásico de fichas" />
+    <meta
+      name="twitter:description"
+      content="Une fichas con el mismo número para llegar a 2048. Rápido, minimalista y adaptable a móvil y escritorio."
+    />
+    <meta name="twitter:image" content="https://rgdlr.github.io/games/2048/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="2048 — Tablero minimalista con fichas deslizantes de números."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "2048",
+        "description": "Juega a 2048, el puzzle clásico de fichas deslizantes. Une números iguales hasta alcanzar la ficha 2048.",
+        "url": "https://rgdlr.github.io/games/2048/",
+        "image": "https://rgdlr.github.io/games/2048/og-image.png",
+        "inLanguage": "es",
+        "genre": "Puzzle",
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    </script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <h1 class="topbar-title">2048</h1>
+        <button
+          type="button"
+          class="icon-btn"
+          id="menu-btn"
+          aria-label="Abrir menú"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="game-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="page-main game-stage">
+        <section
+          class="board-section"
+          aria-label="Tablero de 2048"
+        >
+          <div class="board" id="board" role="application" aria-roledescription="tablero de juego" aria-describedby="board-instructions">
+            <div class="grid-layer" aria-hidden="true"></div>
+            <div class="tile-layer" id="tile-layer" aria-live="off"></div>
+          </div>
+          <p class="sr-only" id="board-instructions">
+            Usa las flechas del teclado o las teclas W, A, S y D para deslizar las fichas. Pulsa Z para deshacer o R para reiniciar.
+          </p>
+          <p class="sr-only" id="status-announcer" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <div class="floating-dock-wrap">
+          <div class="floating-dock" aria-label="Marcador y acciones">
+            <span class="dock-stat">
+              <span id="score-label">Puntos</span>
+              <strong id="score-value" aria-labelledby="score-label">0</strong>
+              <span class="score-delta" id="score-delta" aria-hidden="true"></span>
+            </span>
+            <button
+              type="button"
+              class="btn btn-secondary btn-compact"
+              id="undo-dock-btn"
+              aria-label="Deshacer último movimiento"
+              disabled
+            >
+              Deshacer
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <p class="footer-note">Desliza o usa flechas para llegar a <strong>2048</strong>.</p>
+      </footer>
+    </div>
+
+    <dialog class="menu-sheet" id="game-menu" aria-label="Menú de 2048">
+      <div class="menu-stats">
+        <div class="menu-stat">
+          <span class="menu-stat-label">Mejor puntuación</span>
+          <span class="menu-stat-value" id="best-value">0</span>
+        </div>
+      </div>
+      <nav class="menu-list" aria-label="Opciones del juego">
+        <button type="button" class="menu-item" id="restart-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13 8a5 5 0 1 1-1.46-3.54L13 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 2.5V6H9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Reiniciar partida</span>
+        </button>
+        <a class="menu-item" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Volver a Juegos</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <dialog class="modal" id="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+      <div class="modal-content">
+        <h2 class="modal-title" id="dialog-title"></h2>
+        <p class="modal-message" id="dialog-message"></p>
+        <div class="modal-actions" id="dialog-actions"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

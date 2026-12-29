@@ -1,0 +1,131 @@
+.board-section {
+  width: 100%;
+  max-width: min(100%, 480px);
+  margin-inline: auto;
+}
+
+.m24-card {
+  width: 100%;
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-board);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.num-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.tile-btn {
+  appearance: none;
+  border: 1.5px solid transparent;
+  min-height: 80px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: transform 140ms var(--ease-spring), border-color 140ms ease,
+    background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.tile-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.tile-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tile-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.operator-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.op-btn {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms var(--ease-spring), background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.op-btn.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.op-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.steps-list:empty {
+  display: none;
+}
+
+.feedback {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+}
+
+.m24-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+}

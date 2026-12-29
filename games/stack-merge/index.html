@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Stack Merge — Apila y fusiona bloques</title>
+    <meta
+      name="description"
+      content="Juega a Stack Merge: deja caer bloques numéricos en columnas, combina los iguales en cadena y alcanza el número más alto."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rgdlr.github.io/games/stack-merge/" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Stack Merge — Apila y fusiona bloques" />
+    <meta
+      property="og:description"
+      content="Deja caer bloques numéricos en columnas, combina los iguales en cadena y alcanza el número más alto."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rgdlr.github.io/games/stack-merge/" />
+    <meta property="og:site_name" content="Juegos" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="https://rgdlr.github.io/games/stack-merge/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Stack Merge — Columnas de bloques numéricos para apilar y fusionar." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stack Merge — Apila y fusiona bloques" />
+    <meta
+      name="twitter:description"
+      content="Deja caer bloques numéricos en columnas, combina los iguales en cadena y alcanza el número más alto."
+    />
+    <meta name="twitter:image" content="https://rgdlr.github.io/games/stack-merge/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../2048/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <h1 class="topbar-title">Stack Merge</h1>
+        <button
+          type="button"
+          class="icon-btn"
+          id="menu-btn"
+          aria-label="Abrir menú"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="game-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5.5h13M2.5 12.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="page-main game-stage">
+        <div class="floating-dock-wrap">
+          <div class="floating-dock floating-dock-queue" aria-label="Partida en progreso">
+            <span class="dock-stat">
+              Máx. <strong id="max-value">2</strong>
+            </span>
+            <div class="queue">
+              <div class="queue-slot">
+                <span class="queue-label">Actual</span>
+                <span class="preview-tile" id="current-tile" data-value="2">2</span>
+              </div>
+              <div class="queue-slot">
+                <span class="queue-label">Sig.</span>
+                <span class="preview-tile preview-tile-next" id="next-tile" data-value="2">2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="board-section" aria-label="Tablero de Stack Merge">
+          <div class="board" id="board" role="group" aria-label="5 columnas por 6 filas"></div>
+          <p class="combo-note" id="combo-note" aria-hidden="true"></p>
+          <p class="sr-only" id="status-announcer" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <div class="floating-dock-wrap">
+          <div class="floating-dock" aria-label="Marcador y acciones">
+            <span class="dock-stat">
+              <span id="score-label">Puntos</span>
+              <strong id="score-value" aria-labelledby="score-label">0</strong>
+            </span>
+            <button
+              type="button"
+              class="btn btn-secondary btn-compact"
+              id="undo-dock-btn"
+              aria-label="Deshacer último movimiento"
+              disabled
+            >
+              Deshacer
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <p>Toca una columna o pulsa 1–5 para apilar y fusionar bloques iguales.</p>
+      </footer>
+    </div>
+
+    <dialog class="menu-sheet" id="game-menu" aria-label="Menú de Stack Merge">
+      <div class="menu-stats">
+        <div class="menu-stat">
+          <span class="menu-stat-label">Mejor puntuación</span>
+          <span class="menu-stat-value" id="best-value">0</span>
+        </div>
+      </div>
+      <nav class="menu-list" aria-label="Opciones del juego">
+        <button type="button" class="menu-item" id="restart-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13 8a5 5 0 1 1-1.46-3.54L13 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 2.5V6H9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Reiniciar partida</span>
+        </button>
+        <a class="menu-item" href="../">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Volver a Juegos</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <dialog class="modal" id="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-message">
+      <div class="modal-content">
+        <h2 class="modal-title" id="dialog-title"></h2>
+        <p class="modal-message" id="dialog-message"></p>
+        <div class="modal-actions" id="dialog-actions"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

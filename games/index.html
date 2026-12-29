@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Juegos — Colección minimalista</title>
+    <meta
+      name="description"
+      content="Colección minimalista de 12 juegos de lógica, cálculo y habilidad para jugar al instante en el navegador, sin anuncios ni rastreadores."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rgdlr.github.io/games/" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Juegos — Colección minimalista" />
+    <meta
+      property="og:description"
+      content="Colección minimalista de 12 juegos web: 2048, Cateno, Stack Merge, Sort, Tetris, Flow Free, Connect, Cifras, Maze, Make 24, KenKen y Futoshiki."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rgdlr.github.io/games/" />
+    <meta property="og:site_name" content="Juegos" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:image" content="https://rgdlr.github.io/games/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Colección minimalista de 12 juegos para navegador." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Juegos — Colección minimalista" />
+    <meta
+      name="twitter:description"
+      content="12 clásicos de lógica, cálculo y habilidad para jugar en el navegador sin anuncios ni rastreadores."
+    />
+    <meta name="twitter:image" content="https://rgdlr.github.io/games/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./2048/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./shared.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./home.js"></script>
+  </head>
+  <body class="landing-body">
+    <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="currentColor" />
+            <circle cx="9" cy="9" r="2.2" fill="var(--bg)" />
+            <circle cx="15" cy="9" r="2.2" fill="var(--accent)" />
+            <circle cx="9" cy="15" r="2.2" fill="var(--accent)" />
+            <circle cx="15" cy="15" r="2.2" fill="var(--bg)" />
+          </svg>
+          <h1 class="brand-title">Juegos</h1>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="home-catalog" aria-label="Lista de juegos">
+        <div class="container">
+          <ul class="game-grid">
+            <li class="game-item">
+              <a class="game-card" href="./2048/" data-game="2048" data-glow="#e5b82e">
+                <span class="game-badge game-badge-2048" aria-hidden="true">2048</span>
+                <div class="game-copy">
+                  <h2 class="game-name">2048</h2>
+                  <p class="game-description">Une fichas iguales.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./cateno/" data-game="cateno" data-glow="#8e8e93">
+                <span class="game-badge game-badge-cateno" aria-hidden="true">C</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Cateno</h2>
+                  <p class="game-description">Reacciones en cadena.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./stack-merge/" data-game="stack-merge" data-glow="#0071e3">
+                <span class="game-badge game-badge-stack" aria-hidden="true">SM</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Stack Merge</h2>
+                  <p class="game-description">Apila y fusiona.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./sort/" data-game="sort" data-glow="#2e8b57">
+                <span class="game-badge game-badge-sort" aria-hidden="true">S</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Sort</h2>
+                  <p class="game-description">Ordena los tubos.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./tetris/" data-game="tetris" data-glow="#7a52cc">
+                <span class="game-badge game-badge-tetris" aria-hidden="true">T</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Tetris</h2>
+                  <p class="game-description">Encaja las piezas.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./flow-free/" data-game="flow-free" data-glow="#c93b2b">
+                <span class="game-badge game-badge-flow" aria-hidden="true">F</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Flow Free</h2>
+                  <p class="game-description">Conecta las parejas.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./connect/" data-game="connect" data-glow="#1a8f9a">
+                <span class="game-badge game-badge-connect" aria-hidden="true">Co</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Connect</h2>
+                  <p class="game-description">Un solo trazo.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./cifras/" data-game="cifras" data-glow="#f28c38">
+                <span class="game-badge game-badge-cifras" aria-hidden="true">C</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Cifras</h2>
+                  <p class="game-description">Cálculo exacto.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./maze/" data-game="maze" data-glow="#636366">
+                <span class="game-badge game-badge-maze" aria-hidden="true">M</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Maze</h2>
+                  <p class="game-description">Encuentra la salida.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./make-24/" data-game="make-24" data-glow="#e5c158">
+                <span class="game-badge game-badge-24" aria-hidden="true">24</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Make 24</h2>
+                  <p class="game-description">Llega a 24.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./kenken/" data-game="kenken" data-glow="#48484a">
+                <span class="game-badge game-badge-kenken" aria-hidden="true">K</span>
+                <div class="game-copy">
+                  <h2 class="game-name">KenKen</h2>
+                  <p class="game-description">Jaulas numéricas.</p>
+                </div>
+              </a>
+            </li>
+            <li class="game-item">
+              <a class="game-card" href="./futoshiki/" data-game="futoshiki" data-glow="#4f6d7a">
+                <span class="game-badge game-badge-futoshiki" aria-hidden="true">&lt;</span>
+                <div class="game-copy">
+                  <h2 class="game-name">Futoshiki</h2>
+                  <p class="game-description">Desigualdades.</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sin anuncios ni rastreadores · rgdlr</span>
+      </div>
+    </footer>
+  </body>
+</html>

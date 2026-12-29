@@ -1,0 +1,240 @@
+:root {
+  --col-hover: rgba(0, 0, 0, 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --col-hover: rgba(255, 255, 255, 0.045);
+  }
+}
+
+.board-section {
+  position: relative;
+  width: 100%;
+  max-width: min(100%, 400px, calc((100dvh - 260px) * 5 / 6));
+  margin-inline: auto;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-board);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 768px) {
+  .board {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+.column {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .column {
+    gap: 8px;
+  }
+}
+
+.column:hover:not(:disabled) {
+  background: var(--col-hover);
+}
+
+.column:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.column:disabled {
+  cursor: default;
+}
+
+.cell {
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 4.4vw, 1.4375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: var(--tile-bg, var(--surface-cell));
+  color: var(--tile-fg, var(--ink));
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cell[data-digits="3"] {
+  font-size: clamp(0.875rem, 3.8vw, 1.1875rem);
+}
+
+.cell[data-digits="4"] {
+  font-size: clamp(0.75rem, 3.2vw, 1rem);
+}
+
+.cell[data-target="drop"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cell[data-target="merge"] {
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.cell.is-dropped {
+  animation: block-drop 160ms var(--ease-spring);
+}
+
+.cell.is-merged {
+  animation: block-merge 200ms var(--ease-spring);
+}
+
+[data-value="2"] {
+  --tile-bg: #f8f7f4;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="4"] {
+  --tile-bg: #efe8dc;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="8"] {
+  --tile-bg: #f2b179;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="16"] {
+  --tile-bg: #f59563;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="32"] {
+  --tile-bg: #c93b2b;
+  --tile-fg: #ffffff;
+}
+
+[data-value="64"] {
+  --tile-bg: #a62617;
+  --tile-fg: #ffffff;
+}
+
+[data-value="128"] {
+  --tile-bg: #e5c158;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="256"] {
+  --tile-bg: #e0b338;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="512"] {
+  --tile-bg: #d9a31e;
+  --tile-fg: #1d1d1f;
+}
+
+[data-value="1024"] {
+  --tile-bg: #0071e3;
+  --tile-fg: #ffffff;
+}
+
+[data-value="2048"] {
+  --tile-bg: #1d1d1f;
+  --tile-fg: #f5d362;
+}
+
+[data-value="super"] {
+  --tile-bg: #141416;
+  --tile-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-value="2"] {
+    --tile-bg: #3a3a3c;
+    --tile-fg: #f5f5f7;
+  }
+
+  [data-value="4"] {
+    --tile-bg: #4f4a43;
+    --tile-fg: #f5f5f7;
+  }
+
+  [data-value="1024"] {
+    --tile-bg: #0a84ff;
+    --tile-fg: #0b0b0c;
+  }
+
+  [data-value="2048"] {
+    --tile-bg: #f5d362;
+    --tile-fg: #1d1d1f;
+  }
+
+  [data-value="super"] {
+    --tile-bg: #ffffff;
+    --tile-fg: #1d1d1f;
+  }
+}
+
+.combo-note {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.combo-note:empty {
+  display: none;
+}
+
+@keyframes block-drop {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes block-merge {
+  0% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
