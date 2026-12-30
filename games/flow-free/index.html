@@ -79,8 +79,10 @@
 
         <section class="board-section" aria-label="Tablero de Flow Free">
           <div class="flow-board" id="board" role="application" aria-label="Cuadrícula para conectar parejas">
-            <div class="grid-layer" id="grid-layer"></div>
-            <svg class="pipe-layer" id="pipe-layer" aria-hidden="true"></svg>
+            <div class="board-canvas">
+              <div class="grid-layer" id="grid-layer"></div>
+              <svg class="pipe-layer" id="pipe-layer" aria-hidden="true"></svg>
+            </div>
           </div>
           <p class="sr-only" id="status-announcer" aria-live="polite" aria-atomic="true"></p>
         </section>

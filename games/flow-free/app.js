@@ -39,6 +39,7 @@ const { closeMenu } = initGameMenu(menuBtn, menuDialogEl);
 
 let state = loadGameState();
 let levelData = getLevelData(state.level);
+let cellElements = [];
 let activeColor = 0;
 let activePointerId = null;
 
@@ -54,6 +55,7 @@ function buildGrid() {
   gridEl.style.gridTemplateColumns = `repeat(${levelData.size}, 1fr)`;
   gridEl.style.gridTemplateRows = `repeat(${levelData.size}, 1fr)`;
 
+  cellElements = [];
   const fragment = document.createDocumentFragment();
   for (let r = 0; r < levelData.size; r += 1) {
     for (let c = 0; c < levelData.size; c += 1) {
@@ -70,27 +72,46 @@ function buildGrid() {
         dot.setAttribute("aria-label", `Punto ${meta.name}`);
         cell.appendChild(dot);
       }
+      cellElements.push(cell);
       fragment.appendChild(cell);
     }
   }
   gridEl.replaceChildren(fragment);
-  svgEl.setAttribute("viewBox", `0 0 ${levelData.size * 100} ${levelData.size * 100}`);
 }
 
 function renderPipes() {
+  const gridRect = gridEl.getBoundingClientRect();
+  if (gridRect.width === 0 || gridRect.height === 0) return;
+
+  svgEl.setAttribute("viewBox", `0 0 ${gridRect.width} ${gridRect.height}`);
+
+  const sampleCell = cellElements[0];
+  const strokeWidth = sampleCell
+    ? sampleCell.getBoundingClientRect().width * 0.38
+    : (gridRect.width / levelData.size) * 0.38;
+
   const fragment = document.createDocumentFragment();
   for (const colorId of levelData.colorIds) {
     const list = state.paths[colorId];
     if (!list || list.length < 2) continue;
     const meta = getFlowMeta(colorId);
     const points = list
-      .map((pt) => `${pt.col * 100 + 50},${pt.row * 100 + 50}`)
+      .map((pt) => {
+        const cell = cellElements[pt.row * levelData.size + pt.col];
+        if (!cell) return null;
+        const cellRect = cell.getBoundingClientRect();
+        const cx = cellRect.left - gridRect.left + cellRect.width / 2;
+        const cy = cellRect.top - gridRect.top + cellRect.height / 2;
+        return `${cx},${cy}`;
+      })
+      .filter(Boolean)
       .join(" ");
+    if (!points) continue;
     const polyline = document.createElementNS(SVG_NS, "polyline");
     polyline.setAttribute("points", points);
     polyline.setAttribute("fill", "none");
     polyline.setAttribute("stroke", meta.color);
-    polyline.setAttribute("stroke-width", "38");
+    polyline.setAttribute("stroke-width", String(strokeWidth));
     polyline.setAttribute("stroke-linecap", "round");
     polyline.setAttribute("stroke-linejoin", "round");
     polyline.setAttribute(
@@ -305,3 +326,9 @@ window.addEventListener("pointercancel", finishDrag);
 undoDockBtn.addEventListener("click", undoMove);
 restartBtn.addEventListener("click", restartLevel);
 window.addEventListener("keydown", handleKeyDown);
+
+if (typeof ResizeObserver === "function") {
+  new ResizeObserver(renderPipes).observe(gridEl);
+} else {
+  window.addEventListener("resize", renderPipes);
+}
