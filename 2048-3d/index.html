@@ -50,8 +50,8 @@
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-CTkynAQK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bi4VKDtX.css">
+    <script type="module" crossorigin src="./assets/index-BvqBr4iF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvIStz2f.css">
   </head>
   <body>
     <div class="app-shell">
@@ -63,19 +63,6 @@
           </div>
 
           <div class="hud-actions">
-            <button
-              type="button"
-              class="icon-btn"
-              id="undo-btn"
-              aria-label="Deshacer último movimiento"
-              title="Deshacer"
-              disabled
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 14 4 9l5-5" />
-                <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-              </svg>
-            </button>
             <button
               type="button"
               class="primary-pill-btn"
@@ -119,16 +106,14 @@
           <span id="combo-text">Combo ×2</span>
         </div>
 
-        <div class="canvas-stage" id="canvas-stage" aria-busy="true">
-          <div class="stage-loader" id="stage-loader" role="status" aria-live="polite">
-            <div class="loader-grid" aria-hidden="true">
+        <div class="canvas-stage" id="canvas-stage">
+          <div class="stage-loader" id="stage-loader" aria-hidden="true">
+            <div class="loader-grid">
               <span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span>
               <span></span><span></span><span></span><span></span>
             </div>
-            <p class="stage-loader-label" id="stage-loader-label"></p>
-            <button type="button" class="secondary-pill-btn stage-retry-btn" id="stage-retry-btn" hidden></button>
           </div>
         </div>
         <div class="popups-layer" id="popups-layer" aria-hidden="true"></div>
